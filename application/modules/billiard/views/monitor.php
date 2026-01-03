@@ -298,7 +298,7 @@ body .live-clock{
       var html = '';
       cards.forEach(function(c){
         var count = parseInt(c.booking_count||0,10);
-        html += '<div class="col-12 col-md-6">';
+        html += '<div class="tv-card-col col-6">';
         html +=   '<div class="card-box mt-3" style="position:relative; padding-top:46px; padding-bottom:64px;">';
         html +=     '<div class="meja-ribbon"><span>'+esc(c.nama_meja)+'</span></div>';
         html +=     '<div class="book-count">'+count+' booking</div>';
