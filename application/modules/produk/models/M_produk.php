@@ -20,7 +20,6 @@ class M_produk extends CI_Model {
     /** Ambil daftar kategori aktif untuk filter */
     public function get_categories(){
         $this->db->reset_query();
-         $this->db->where_in('id', [1, 2]);
         return $this->db->order_by('nama','ASC')
             ->get_where('kategori_produk', ['is_active'=>1])->result();
     }
@@ -134,6 +133,16 @@ public function count_reviews($produk_id){
     $this->db->where('p.is_active', 1);
     $this->db->where('(kp.is_active IS NULL OR kp.is_active = 1)');
     $this->db->where('(kps.is_active IS NULL OR kps.is_active = 1)');
+     // ===============================
+    // 🔹 FILTER KATEGORI (FIX FINAL)
+    // ===============================
+    if (!empty($filters['kategori'])) {
+        // Jika user klik kategori tertentu (termasuk kategori 3)
+        $this->db->where('p.kategori_id', (int)$filters['kategori']);
+    } else {
+        // Default: hanya kategori publik (1 & 2)
+        $this->db->where_in('p.kategori_id', [1, 2]);
+    }
 
     // Keyword
   if (!empty($filters['q'])){
@@ -221,6 +230,17 @@ private function _trending_columns_ready(): bool
     $this->db->where('p.is_active', 1);
     $this->db->where('(kp.is_active IS NULL OR kp.is_active = 1)');
     $this->db->where('(kps.is_active IS NULL OR kps.is_active = 1)');
+
+ // ===============================
+    // 🔹 FILTER KATEGORI (FIX FINAL)
+    // ===============================
+    if (!empty($filters['kategori'])) {
+        // Jika user klik kategori tertentu (termasuk kategori 3)
+        $this->db->where('p.kategori_id', (int)$filters['kategori']);
+    } else {
+        // Default: hanya kategori publik (1 & 2)
+        $this->db->where_in('p.kategori_id', [1, 2]);
+    }
 
     // ===== Keyword =====
  // ===== Keyword =====
