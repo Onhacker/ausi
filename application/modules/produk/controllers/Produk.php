@@ -2302,6 +2302,26 @@ public function submit_order(){
         $harga = (int)$it->harga;
         $nm    = $it->nama ?? ($map_nama[$pid] ?? null);
         $katId = $map_kat[$pid] ?? null;
+             // Ambil kategori
+        $produk = $this->db->select('kategori_id')
+                           ->from('produk')
+                           ->where('id', $pid)
+                           ->limit(1)
+                           ->get()
+                           ->row();
+
+        // ✅ UPDATE STOK HANYA KATEGORI 3
+        if ($produk && (int)$produk->kategori_id === 3) {
+            $this->db->set('stok', 'stok - '.$qty, false)
+                     ->where('id', $pid)
+                     ->where('stok >=', $qty) // proteksi minus
+                     ->update('produk');
+
+            if ($this->db->affected_rows() < 1) {
+                $this->db->trans_rollback();
+                return $this->_json_err('Stok rokok tidak mencukupi.');
+            }
+        }
 
         $rowIns = [
             'pesanan_id'  => $order_id,

@@ -399,9 +399,18 @@ if ($ident && property_exists($ident, 'op_mon_open')) {
         <div class="menu-circle">
           <span class="emoji-icon" data-anim="all">🔥</span>
         </div>
-        <small class="menu-label">Andalang</small>
+        <small class="menu-label">Andalan</small>
       </div>
     </div>
+      <!-- Menambahkan kategori 3 (Rokok) -->
+  <div class="quickmenu-item" data-kategori="3">
+      <div class="qcard">
+          <div class="menu-circle" >
+              <span class="emoji-icon" data-anim="smoke">🚬</span>
+          </div>
+          <small class="menu-label">Rokok</small>
+      </div>
+  </div>
     <div class="quickmenu-item" data-tipe="paket">
       <div class="qcard">
         <div class="menu-circle">

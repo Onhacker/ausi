@@ -601,6 +601,54 @@ public function bulk_mark_paid(array $ids){
         "errors"       => $errors,
     ];
 }
+private function restore_stok_kategori_3(int $order_id): bool
+{
+    // lock pesanan
+    $order = $this->db->select('id, status, stok_returned')
+                      ->from('pesanan')
+                      ->where('id', $order_id)
+                      ->limit(1)
+                      ->get()
+                      ->row();
+
+    if (!$order) return false;
+
+    // ❌ kalau sudah paid atau stok sudah dikembalikan
+    if ($order->status === 'paid' || (int)$order->stok_returned === 1) {
+        return false;
+    }
+
+    // ambil item kategori 3
+    $items = $this->db->select('pi.produk_id, pi.qty')
+                      ->from('pesanan_item pi')
+                      ->join('produk p', 'p.id = pi.produk_id')
+                      ->where('pi.pesanan_id', $order_id)
+                      ->where('p.kategori_id', 3)
+                      ->get()
+                      ->result();
+
+    if (!$items) {
+        // tetap tandai agar tidak dipanggil lagi
+        $this->db->where('id', $order_id)
+                 ->update('pesanan', ['stok_returned' => 1]);
+        return true;
+    }
+
+    foreach ($items as $it) {
+        $this->db->set('stok', 'stok + '.$it->qty, false)
+                 ->where('id', (int)$it->produk_id)
+                 ->update('produk');
+    }
+
+    // tandai sudah dikembalikan
+    $this->db->where('id', $order_id)
+             ->update('pesanan', [
+                 'stok_returned' => 1,
+                 'updated_at'   => date('Y-m-d H:i:s'),
+             ]);
+
+    return true;
+}
 
 
     /** Batalkan (dipanggil controller) */
@@ -611,6 +659,8 @@ public function bulk_mark_paid(array $ids){
     $this->db->trans_begin();
 
     foreach ($ids as $id){
+        // ✅ RESTORE STOK KHUSUS KATEGORI 3
+        $this->restore_stok_kategori_3((int)$id);
         $ok = $this->db->where('id', $id)->update('pesanan', [
             'status'          => 'canceled',
             'tutup_transaksi' => 1,
@@ -668,7 +718,10 @@ public function bulk_delete(array $ids){
             $notfound[] = $id;
             continue;
         }
-
+         // ✅ RESTORE STOK KATEGORI 3 (SELAMA BELUM PAID)
+        if ($existMap[$id] !== 'paid') {
+            $this->restore_stok_kategori_3((int)$id);
+        }
         // HAPUS DETAIL DULU
         $this->db->delete('pesanan_item', ['pesanan_id' => $id]);
 

@@ -20,6 +20,7 @@ class M_produk extends CI_Model {
     /** Ambil daftar kategori aktif untuk filter */
     public function get_categories(){
         $this->db->reset_query();
+         $this->db->where_in('id', [1, 2]);
         return $this->db->order_by('nama','ASC')
             ->get_where('kategori_produk', ['is_active'=>1])->result();
     }
