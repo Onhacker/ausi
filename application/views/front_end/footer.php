@@ -907,7 +907,7 @@ ease; */
     </div>
 
      <div class="quickmobilem-item">
-      <a href="<?= site_url('produk?kategori=3&sub=12&sort=random') ?>" class="qcardfoot d-block text-decoration-none" aria-label="Info Café / Jadwal" data-menuloading="1">
+      <a href="<?= site_url('produk?kategori=3&sub=14&sort=random') ?>" class="qcardfoot d-block text-decoration-none" aria-label="Info Café / Jadwal" data-menuloading="1">
         <div class="menu-circle" style="background:#ADFF2F;"><span class="emoji-icon" aria-hidden="true">🚬</span></div>
         <small class="menu-label">Rokok</small>
       </a>
