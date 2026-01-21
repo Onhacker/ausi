@@ -656,3 +656,12 @@ header {
 .store-badges a + a {
     margin-left: 0.5rem;
 }
+/* 🔥 MATIKAN INTERCEPT SCROLL SAAT MODAL TERTUTUP */
+.modal:not(.show) {
+    pointer-events: none;
+}
+
+.modal.show {
+    pointer-events: auto;
+}
+
