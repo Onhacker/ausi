@@ -664,4 +664,21 @@ header {
 .modal.show {
     pointer-events: auto;
 }
+/* FIX SCROLL PWA */
+.wrapper {
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+body.modal-open {
+    overflow: hidden !important;
+}
+
+/* modal aman */
+.modal:not(.show) {
+    pointer-events: none;
+}
+.modal.show {
+    pointer-events: auto;
+}
 
