@@ -243,6 +243,15 @@ body {
     /*overscroll-behavior-y: none !important;*/
     overscroll-behavior-y:auto !important;
 }
+html, body {
+  height: auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.modal-open {
+  overflow-y: auto !important;
+}
 /*foot*/
 #playstoreBadge img {
     height: 56px;
