@@ -1212,6 +1212,7 @@ $ver  = file_exists(FCPATH.$path) ? filemtime(FCPATH.$path) : time(); // fallbac
       location.reload();
     });
   }
+  
 </script>
 
 </body>

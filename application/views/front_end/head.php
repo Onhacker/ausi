@@ -163,9 +163,10 @@
   }
   #app-scroll{
     height:100%;
+     /*min-height:100vh;*/
     overflow-y:auto;
     -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
+    /*overscroll-behavior:contain;*/
     position:relative;
   }
 
