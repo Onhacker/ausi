@@ -1,6 +1,7 @@
 /* ===== Service Worker (AUSI) — no-504-from-SW ===== */
 
-const CACHE_NAME  = 'ausi-89';                 // ⬅️ bump saat deploy
+
+const CACHE_NAME  = 'ausi-90';                 // ⬅️ bump saat deploy
 const OFFLINE_URL = '/assets/offline.html';
 const SUPPRESS_5XX = true;                     // true = jangan teruskan 5xx asli ke klien
 
@@ -17,7 +18,7 @@ const urlsToCache = [
   '/hal/jadwal', '/scan', '/hal/pengumuman', '/produk', '/review',
   '/hal/review', '/pijat','/ps4',
 
-  '/developer/manifest?v=1',
+  // '/developer/manifest?v=1',
   OFFLINE_URL,
 
   '/assets/admin/js/jquery-3.1.1.min.js',
@@ -121,7 +122,8 @@ self.addEventListener('install', (event) => {
         try {
           if (SKIP_BIG.test(url)) return;
           const res = await fetch(url, { cache: 'reload' });
-          if (res && res.ok) {
+          if (res && res.ok && res.status === 200)
+ {
             await cache.put(url, res.clone());
             const u = new URL(url, self.location.origin);
             if (u.searchParams.has('v')) {
@@ -178,6 +180,14 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   const accept = req.headers.get('accept') || '';
   const sameOrigin = url.origin === self.location.origin;
+  // ===== BYPASS MANIFEST (WAJIB) =====
+if (
+  sameOrigin &&
+  (url.pathname.includes('manifest'))
+) {
+  event.respondWith(fetch(req, { cache: 'no-store' }));
+  return;
+}
 
   // BYPASS manual: tambahkan ?sw-bypass=1 pada URL saat debug
   if (url.searchParams.has('sw-bypass')) return;
@@ -286,7 +296,8 @@ if (sameOrigin && QRIS_BYPASS.some(rx => rx.test(url.pathname))) {
       // Revalidate di belakang layar; simpan hanya res.ok
       const updating = fetch(req, { cache: 'no-store', credentials: 'include' })
         .then(res => {
-          if (res && res.ok) {
+          if (res && res.ok && res.status === 200)
+ {
             c.put(req, res.clone());
             if (hasV) c.put(clean, res.clone());
           }
