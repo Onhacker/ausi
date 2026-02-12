@@ -1,6 +1,5 @@
 /* ===== Service Worker (AUSI) — no-504-from-SW ===== */
 
-
 const CACHE_NAME  = 'ausi-91';                 // ⬅️ bump saat deploy
 const OFFLINE_URL = '/assets/offline.html';
 const SUPPRESS_5XX = true;                     // true = jangan teruskan 5xx asli ke klien
@@ -18,7 +17,7 @@ const urlsToCache = [
   '/hal/jadwal', '/scan', '/hal/pengumuman', '/produk', '/review',
   '/hal/review', '/pijat','/ps4',
 
-  // '/developer/manifest?v=1',
+  '/manifest.json',
   OFFLINE_URL,
 
   '/assets/admin/js/jquery-3.1.1.min.js',
@@ -122,8 +121,7 @@ self.addEventListener('install', (event) => {
         try {
           if (SKIP_BIG.test(url)) return;
           const res = await fetch(url, { cache: 'reload' });
-          if (res && res.ok && res.status === 200)
- {
+          if (res && res.ok) {
             await cache.put(url, res.clone());
             const u = new URL(url, self.location.origin);
             if (u.searchParams.has('v')) {
@@ -163,14 +161,14 @@ self.addEventListener('activate', (event) => {
 });
 
 /* ===== ACTIVATE ===== */
-// self.addEventListener('activate', (event) => {
-//   event.waitUntil((async () => {
-//     const names = await caches.keys();
-//     await Promise.all(names.map((n) => (n === CACHE_NAME ? null : caches.delete(n))));
-//     await self.clients.claim();
-//     console.log('[SW] active', CACHE_NAME);
-//   })());
-// });
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.map((n) => (n === CACHE_NAME ? null : caches.delete(n))));
+    await self.clients.claim();
+    console.log('[SW] active', CACHE_NAME);
+  })());
+});
 
 /* ===== FETCH (no 504) ===== */
 self.addEventListener('fetch', (event) => {
@@ -180,14 +178,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   const accept = req.headers.get('accept') || '';
   const sameOrigin = url.origin === self.location.origin;
-  // ===== BYPASS MANIFEST (WAJIB) =====
-if (
-  sameOrigin &&
-  (url.pathname.includes('manifest'))
-) {
-  event.respondWith(fetch(req, { cache: 'no-store' }));
-  return;
-}
 
   // BYPASS manual: tambahkan ?sw-bypass=1 pada URL saat debug
   if (url.searchParams.has('sw-bypass')) return;
@@ -296,8 +286,7 @@ if (sameOrigin && QRIS_BYPASS.some(rx => rx.test(url.pathname))) {
       // Revalidate di belakang layar; simpan hanya res.ok
       const updating = fetch(req, { cache: 'no-store', credentials: 'include' })
         .then(res => {
-          if (res && res.ok && res.status === 200)
- {
+          if (res && res.ok) {
             c.put(req, res.clone());
             if (hasV) c.put(clean, res.clone());
           }
