@@ -1,11 +1,18 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
-
 class Developer extends MX_Controller {
-	function __construct(){
-		parent::__construct();
+
+    function __construct(){
+        parent::__construct();
+
+        // bypass auth untuk manifest & service worker
+        $uri = $this->uri->uri_string();
+
+        if ($uri == 'developer/manifest' || $uri == 'developer/service_worker') {
+            return;
+        }
+
         $this->output->set_header("X-Robots-Tag: noindex, nofollow", true);
-	}
+    }
 
 	function index(){
         echo "
