@@ -17,7 +17,7 @@ const urlsToCache = [
   '/hal/jadwal', '/scan', '/hal/pengumuman', '/produk', '/review',
   '/hal/review', '/pijat','/ps4',
 
-  '/manifest.json',
+  '/developer/manifest?v=1',
   OFFLINE_URL,
 
   '/assets/admin/js/jquery-3.1.1.min.js',
