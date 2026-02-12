@@ -75,7 +75,10 @@ class Developer extends MX_Controller {
             ]
         ];
 
-        echo json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+         return $this->response
+        ->setContentType('application/json')
+        ->setJSON($manifest);
+        // echo json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 
     }
 
