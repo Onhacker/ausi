@@ -161,14 +161,14 @@ self.addEventListener('activate', (event) => {
 });
 
 /* ===== ACTIVATE ===== */
-self.addEventListener('activate', (event) => {
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names.map((n) => (n === CACHE_NAME ? null : caches.delete(n))));
-    await self.clients.claim();
-    console.log('[SW] active', CACHE_NAME);
-  })());
-});
+// self.addEventListener('activate', (event) => {
+//   event.waitUntil((async () => {
+//     const names = await caches.keys();
+//     await Promise.all(names.map((n) => (n === CACHE_NAME ? null : caches.delete(n))));
+//     await self.clients.claim();
+//     console.log('[SW] active', CACHE_NAME);
+//   })());
+// });
 
 /* ===== FETCH (no 504) ===== */
 self.addEventListener('fetch', (event) => {
