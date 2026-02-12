@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <?php echo "<pre>";
+print_r($_SERVER);
+exit;
+ ?>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=GT-NGMLSJSN"></script>
   <script>
