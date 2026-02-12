@@ -4,24 +4,20 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class MY_Output extends CI_Output
 {
     public function _display($output = '')
-{
-    if ($output == '') {
-        $output = $this->final_output;
+    {
+        // Minify otomatis hanya untuk HTML
+        if ($output == '') {
+            $output = $this->final_output;
+        }
+
+        // Cek konten HTML
+        if ($this->get_content_type() === 'text/html') {
+            // Minify semua <script> dan <style> inline
+            $output = $this->minify_html($output);
+        }
+
+        parent::_display($output);
     }
-
-    $content_type = $this->get_content_type();
-
-    // ❗ JANGAN minify selain HTML
-    if (
-        strpos($content_type, 'text/html') !== false &&
-        strpos($_SERVER['REQUEST_URI'], 'manifest') === false &&
-        strpos($_SERVER['REQUEST_URI'], 'service_worker') === false
-    ) {
-        $output = $this->minify_html($output);
-    }
-
-    parent::_display($output);
-}
 
    private function minify_html($html)
 {
