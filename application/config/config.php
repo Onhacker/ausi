@@ -22,13 +22,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | If you need to allow multiple domains, remember that this file is still
 | a PHP script and you can easily do that on your own.
 |
-// */
-// $config['base_url'] = (isset($_SERVER['HTTPS']) ? "https://" : "http://").$_SERVER['HTTP_HOST'].
-// 						str_replace(basename($_SERVER['SCRIPT_NAME']),"",
-// 						$_SERVER['SCRIPT_NAME']);
-// // $config['base_url'] = 'http://localhost/sidia';
-
-$config['base_url'] = 'https://ausi.co.id/';
+*/
+$config['base_url'] = (isset($_SERVER['HTTPS']) ? "https://" : "http://").$_SERVER['HTTP_HOST'].
+						str_replace(basename($_SERVER['SCRIPT_NAME']),"",
+						$_SERVER['SCRIPT_NAME']);
+// $config['base_url'] = 'http://localhost/sidia';
 
 /*
 |--------------------------------------------------------------------------
@@ -57,8 +55,7 @@ $config['index_page'] = '';
 |
 | WARNING: If you set this to 'PATH_INFO', URIs will always be URL-decoded!
 */
-// $config['uri_protocol']	= 'REQUEST_URI';
-$config['uri_protocol'] = 'PATH_INFO';
+$config['uri_protocol']	= 'REQUEST_URI';
 
 /*
 |--------------------------------------------------------------------------
