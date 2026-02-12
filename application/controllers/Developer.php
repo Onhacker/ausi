@@ -1,18 +1,11 @@
 <?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
 class Developer extends MX_Controller {
-
-    function __construct(){
-        parent::__construct();
-
-        // bypass auth untuk manifest & service worker
-        $uri = $this->uri->uri_string();
-
-        if ($uri == 'developer/manifest' || $uri == 'developer/service_worker') {
-            return;
-        }
-
+	function __construct(){
+		parent::__construct();
         $this->output->set_header("X-Robots-Tag: noindex, nofollow", true);
-    }
+	}
 
 	function index(){
         echo "
@@ -82,9 +75,8 @@ class Developer extends MX_Controller {
             ]
         ];
 
-         header('Content-Type: application/json');
-        echo json_encode($manifest);
-        exit;
+        echo json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+
     }
 
     public function service_worker()
