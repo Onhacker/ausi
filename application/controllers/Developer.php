@@ -75,11 +75,9 @@ class Developer extends MX_Controller {
             ]
         ];
 
-         return $this->response
-        ->setContentType('application/json')
-        ->setJSON($manifest);
-        // echo json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-
+         header('Content-Type: application/json');
+        echo json_encode($manifest);
+        exit;
     }
 
     public function service_worker()
