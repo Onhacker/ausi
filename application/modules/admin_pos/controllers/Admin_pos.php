@@ -342,7 +342,7 @@ public function get_dataa(){
         if ($uname === 'kitchen' || $uname === 'bar') $maxRows = 300; // kitchen/bar cukup sedikit (order aktif)
 
         // kalau status=all, biasanya hasil membengkak → kecilkan
-        if ($status === 'all') $maxRows = min($maxRows, 800);
+        // if ($status === 'all') $maxRows = min($maxRows, 800);
 
         // kalau user memilih "All" (length=-1), tetap batasi
         $dtLen = (int)$this->input->post('length');

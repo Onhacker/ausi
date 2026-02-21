@@ -150,7 +150,10 @@ class M_admin_pos extends CI_Model {
 
 
     /* >>>> TAMBAHAN: batasi ke jendela operasional hari-ini dari tabel identitas <<<< */
-    $this->_apply_today_window();
+    if ($this->session->userdata('admin_username') <> "admin") {
+        $this->_apply_today_window();
+    }
+    
 }
 
 
