@@ -338,7 +338,7 @@ public function get_dataa(){
         $uname = strtolower((string)$this->session->userdata('admin_username'));
 
         $maxRows = 1000;              // kasir/admin default
-        if ($uname === 'admin') $maxRows = 2000;     // admin boleh lebih
+        if ($uname === 'admin') $maxRows = 9000;     // admin boleh lebih
         if ($uname === 'kitchen' || $uname === 'bar') $maxRows = 300; // kitchen/bar cukup sedikit (order aktif)
 
         // kalau status=all, biasanya hasil membengkak → kecilkan
