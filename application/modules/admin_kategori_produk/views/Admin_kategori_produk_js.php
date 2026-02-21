@@ -120,14 +120,27 @@ function sub_loader(){ loader(); }
 function sub_close_loader(){ close_loader(); }
 function sub_reload(){ tableSub.ajax.reload(null,false); }
 
+// function isi_dropdown_kategori(targetSel, withAll){
+//   $.getJSON("<?= site_url('admin_kategori_produk/list_kategori') ?>")
+//     .done(function(rows){
+//       var $el = $(targetSel); $el.empty();
+//       if (withAll) $el.append('<option value="">Semua</option>');
+//       rows.forEach(function(r){ $el.append('<option value="'+r.id+'">'+r.nama+'</option>'); });
+//     });
+// }
+
 function isi_dropdown_kategori(targetSel, withAll){
-  $.getJSON("<?= site_url('admin_kategori_produk/list_kategori') ?>")
+  return $.getJSON("<?= site_url('admin_kategori_produk/list_kategori') ?>")
     .done(function(rows){
-      var $el = $(targetSel); $el.empty();
+      var $el = $(targetSel); 
+      $el.empty();
       if (withAll) $el.append('<option value="">Semua</option>');
-      rows.forEach(function(r){ $el.append('<option value="'+r.id+'">'+r.nama+'</option>'); });
+      rows.forEach(function(r){
+        $el.append('<option value="'+r.id+'">'+r.nama+'</option>');
+      });
     });
 }
+
 
 $(document).ready(function(){
   // init dropdown filter + dropdown modal
@@ -205,7 +218,12 @@ function sub_edit(id=null){
       if (!r.success){ Swal.fire(r.title||'Gagal', r.pesan||'Tidak bisa mengambil data', 'error'); return; }
       const d = r.data;
       $('#sub_id').val(d.id);
-      isi_dropdown_kategori('#sub_kategori_id', false);
+      // isi_dropdown_kategori('#sub_kategori_id', false);
+      isi_dropdown_kategori('#sub_kategori_id', false)
+      .done(function(){
+        $('#sub_kategori_id').val(d.kategori_id);
+      });
+
       setTimeout(function(){ $('#sub_kategori_id').val(d.kategori_id); }, 50);
       $('#sub_nama').val(d.nama);
       $('#sub_deskripsi').val(d.deskripsi);
