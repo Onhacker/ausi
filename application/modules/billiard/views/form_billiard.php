@@ -1616,20 +1616,20 @@ if (voucherCode) {
     const jenis = String(v.jenis || '').toUpperCase();
 
     // ✅ FREE_MAIN: hanya REGULER (double safety, walau server juga cek)
-    if (jenis === 'FREE_MAIN' && mejaKategori && mejaKategori !== 'reguler') {
-      if (window.Swal) {
-        await Swal.fire({
-          title: 'Voucher Tidak Berlaku',
-          text: 'Voucher FREE_MAIN hanya bisa dipakai di meja REGULER.',
-          icon: 'warning'
-        });
-      } else {
-        alert('Voucher FREE_MAIN hanya bisa dipakai di meja REGULER.');
-      }
-      setLoading(false);
-      __isSubmitting = false;
-      return;
-    }
+    // if (jenis === 'FREE_MAIN' && mejaKategori && mejaKategori !== 'reguler') {
+    //   if (window.Swal) {
+    //     await Swal.fire({
+    //       title: 'Voucher Tidak Berlaku',
+    //       text: 'Voucher FREE_MAIN hanya bisa dipakai di meja REGULER.',
+    //       icon: 'warning'
+    //     });
+    //   } else {
+    //     alert('Voucher FREE_MAIN hanya bisa dipakai di meja REGULER.');
+    //   }
+    //   setLoading(false);
+    //   __isSubmitting = false;
+    //   return;
+    // }
 
     if (jenis === 'FREE_MAIN') {
       estimasi = 'Rp 0 (FREE_MAIN valid)';

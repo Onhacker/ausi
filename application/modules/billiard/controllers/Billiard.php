@@ -915,14 +915,14 @@ $kat = strtolower((string)($meja->kategori ?? ''));
 // ====== BRANCH 1: FREE_MAIN -> hanya REGULER ======
 if ($voucher_jenis === 'FREE_MAIN') {
 
-    if ($kat !== 'reguler'){
-      $this->db->trans_rollback();
-      return $this->_json([
-        "success"=>false,
-        "title"=>"Voucher Tidak Berlaku",
-        "pesan"=>"Voucher FREE_MAIN hanya bisa dipakai di meja REGULER."
-      ]);
-    }
+    // if ($kat !== 'reguler'){
+    //   $this->db->trans_rollback();
+    //   return $this->_json([
+    //     "success"=>false,
+    //     "title"=>"Voucher Tidak Berlaku",
+    //     "pesan"=>"Voucher FREE_MAIN hanya bisa dipakai di meja REGULER."
+    //   ]);
+    // }
 
     $voucher_hours = (int)($voucher_row->jam_voucher ?? 1);
     if ($voucher_hours < 1) { $voucher_hours = 1; }
@@ -1327,21 +1327,21 @@ public function preview_voucher()
 
   $jenis = strtoupper((string)($row->jenis ?? 'FREE_MAIN'));
   // ✅ ONLY FREE_MAIN: validasi meja reguler (biar UI konsisten)
-  if ($jenis === 'FREE_MAIN') {
-    $meja_id = (int)($in['meja_id'] ?? 0);
-    if ($meja_id > 0) {
-      // kalau kamu sudah pakai model mbi di controller booking, pakai ini:// sesuaikan nama model kamu bila beda
-      $meja = $this->mbi->get_meja($meja_id);
+  // if ($jenis === 'FREE_MAIN') {
+  //   $meja_id = (int)($in['meja_id'] ?? 0);
+  //   if ($meja_id > 0) {
+  //     // kalau kamu sudah pakai model mbi di controller booking, pakai ini:// sesuaikan nama model kamu bila beda
+  //     $meja = $this->mbi->get_meja($meja_id);
 
-      $kat = strtolower((string)($meja->kategori ?? ''));
-      if ($kat !== 'reguler') {
-        return $this->output->set_output(json_encode([
-          "success"=>false,
-          "pesan"=>"Voucher FREE_MAIN hanya berlaku di meja REGULER."
-        ]));
-      }
-    }
-  }
+  //     $kat = strtolower((string)($meja->kategori ?? ''));
+  //     if ($kat !== 'reguler') {
+  //       return $this->output->set_output(json_encode([
+  //         "success"=>false,
+  //         "pesan"=>"Voucher FREE_MAIN hanya berlaku di meja REGULER. cek"
+  //       ]));
+  //     }
+  //   }
+  // }
 
   // default output
   $out = [
