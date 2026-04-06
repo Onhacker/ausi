@@ -371,9 +371,9 @@ if ($ident && property_exists($ident, 'op_mon_open')) {
     <div class="quickmenu-item" data-kategori="">
       <div class="qcard">
         <div class="menu-circle" >
-          <span class="emoji-icon" data-anim="all">📋</span>
+          <span class="emoji-icon" data-anim="all">🧺</span>
         </div>
-        <small class="menu-label">Semua Menu</small>
+        <small class="menu-label">Semua</small>
       </div>
     </div>
 
@@ -382,7 +382,7 @@ if ($ident && property_exists($ident, 'op_mon_open')) {
         <div class="menu-circle" >
           <span class="emoji-icon" data-anim="food">🍝</span>
         </div>
-        <small class="menu-label">Aneka Makanan</small>
+        <small class="menu-label">Makanan</small>
       </div>
     </div>
 
@@ -391,16 +391,16 @@ if ($ident && property_exists($ident, 'op_mon_open')) {
         <div class="menu-circle" >
           <span class="emoji-icon" data-anim="drink">☕</span>
         </div>
-        <small class="menu-label">Aneka Minuman</small>
+        <small class="menu-label">Minuman</small>
       </div>
     </div>
     <div class="quickmenu-item" data-recommended="1">
       <div class="qcard">
         <div class="menu-circle">
-          <span class="emoji-icon" data-anim="all">🕌</span>
+          <span class="emoji-icon" data-anim="all">👑</span>
 
         </div>
-        <small class="menu-label">Buka Puasa</small>
+        <small class="menu-label">Andalang</small>
       </div>
     </div>
   
@@ -409,7 +409,7 @@ if ($ident && property_exists($ident, 'op_mon_open')) {
         <div class="menu-circle">
           <span class="emoji-icon" data-anim="all">🍱</span>
         </div>
-        <small class="menu-label">Paket Hemat</small>
+        <small class="menu-label">Hemat</small>
       </div>
     </div>
 
@@ -420,7 +420,7 @@ if ($ident && property_exists($ident, 'op_mon_open')) {
           <div class="menu-circle" >
               <span class="emoji-icon" data-anim="smoke">🚬</span>
           </div>
-          <small class="menu-label">Aneka Rokok</small>
+          <small class="menu-label">Rokok</small>
       </div>
   </div>
        <!--  <div class="quickmenu-item" data-action="cart">
