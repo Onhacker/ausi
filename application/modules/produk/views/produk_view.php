@@ -415,14 +415,7 @@ if ($ident && property_exists($ident, 'op_mon_open')) {
 
 
     <!-- Menambahkan kategori 3 (Rokok) -->
-  <div class="quickmenu-item" data-kategori="3">
-      <div class="qcard">
-          <div class="menu-circle" >
-              <span class="emoji-icon" data-anim="smoke">🚬</span>
-          </div>
-          <small class="menu-label">Rokok</small>
-      </div>
-  </div>
+ 
        <!--  <div class="quickmenu-item" data-action="cart">
           <a class="qcard d-block text-decoration-none"
              href="<?= site_url('produk/cart') ?>"

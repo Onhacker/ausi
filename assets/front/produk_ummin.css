@@ -789,7 +789,7 @@
 /* === QUICKMENU: 5 item per baris, full width, tanpa kepotong === */
 .quickmenu-scroll {
     display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 0.5rem !important;          /* sedikit lebih rapat supaya muat */
     overflow: visible !important;    /* jangan dipotong kiri/kanan */
 }
