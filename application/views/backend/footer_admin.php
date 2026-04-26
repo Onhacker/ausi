@@ -770,55 +770,7 @@ if (!function_exists('nav_class')) {
     </div>
   </div>
 </div>
-<link rel="stylesheet" href="<?= base_url('assets/min/toast.min.css?v='.time()) ?>">
-<script>
-window.showToast = function(msg, sub, type){
-  type = type || 'info';
 
-  var el = document.getElementById('gmail-toast');
-
-  if(!el){
-    el = document.createElement('div');
-    el.id = 'gmail-toast';
-    el.className = 'gmail-toast';
-    el.innerHTML =
-      '<div class="trow">' +
-        '<div class="ticon">🔔</div>' +
-        '<div style="min-width:0">' +
-          '<div class="tmsg"></div>' +
-          '<div class="tsub" style="display:none"></div>' +
-        '</div>' +
-        '<div class="tclose">&times;</div>' +
-      '</div>';
-
-    document.body.appendChild(el);
-
-    el.querySelector('.tclose').onclick = function(){
-      el.classList.remove('show');
-      setTimeout(()=>el.style.display='none',200);
-    };
-  }
-
-  el.className = 'gmail-toast ' + type;
-
-  el.querySelector('.tmsg').textContent = msg || '';
-  var subEl = el.querySelector('.tsub');
-
-  if(sub){
-    subEl.style.display = '';
-    subEl.textContent = sub;
-  }else{
-    subEl.style.display = 'none';
-    subEl.textContent = '';
-  }
-
-  el.style.display = 'block';
-
-  requestAnimationFrame(()=>{
-    el.classList.add('show');
-  });
-};
-</script>
 <style>
   .fab-gmail{
     position: fixed;
@@ -858,6 +810,7 @@ $jsFile  = FCPATH.'assets/min/gmail.min.js';
 $cssVer  = is_file($cssFile) ? filemtime($cssFile) : time();
 $jsVer   = is_file($jsFile)  ? filemtime($jsFile)  : time();
 ?>
+<link rel="stylesheet" href="<?= base_url('assets/min/gmai.min.css?v='.$cssVer) ?>">
 <script>
 window.GMAIL_CFG = {
   URL_LIST:   <?= json_encode(site_url('admin_pos/gmail_inbox')) ?>,
@@ -885,7 +838,7 @@ function loadJsOnce(src){
 
 window.openGmailInbox = async function(){
   try{
-    await loadCssOnce("<?= base_url('assets/min/gmai.min.css?v='.$cssVer) ?>");
+    
     await loadJsOnce("<?= base_url('assets/min/gmail.min.js?v='.$jsVer) ?>");
     if (window.gmailInitAndOpen) window.gmailInitAndOpen(window.GMAIL_CFG);
     else $('#gmail-inbox-modal').modal('show');
@@ -913,48 +866,48 @@ window.openGmailInbox = async function(){
 (function(w,$){
   if(!w.jQuery) return;
 
-  // function persistToast(msg, sub, type){
-  //   type = type || 'info';
-  //   var el = document.getElementById('gmail-toast');
-  //   if(!el){
-  //     el = document.createElement('div');
-  //     el.id = 'gmail-toast';
-  //     el.className = 'gmail-toast';
-  //     el.innerHTML =
-  //       '<div class="trow">' +
-  //         '<div class="ticon"><i class="mdi mdi-bell-outline"></i></div>' +
-  //         '<div style="min-width:0">' +
-  //           '<div class="tmsg" id="gmail-toast-msg"></div>' +
-  //           '<div class="tsub" id="gmail-toast-sub" style="display:none"></div>' +
-  //         '</div>' +
-  //         '<div class="tclose" title="Tutup">&times;</div>' +
-  //       '</div>';
-  //     document.body.appendChild(el);
+  function persistToast(msg, sub, type){
+    type = type || 'info';
+    var el = document.getElementById('gmail-toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'gmail-toast';
+      el.className = 'gmail-toast';
+      el.innerHTML =
+        '<div class="trow">' +
+          '<div class="ticon"><i class="mdi mdi-bell-outline"></i></div>' +
+          '<div style="min-width:0">' +
+            '<div class="tmsg" id="gmail-toast-msg"></div>' +
+            '<div class="tsub" id="gmail-toast-sub" style="display:none"></div>' +
+          '</div>' +
+          '<div class="tclose" title="Tutup">&times;</div>' +
+        '</div>';
+      document.body.appendChild(el);
 
-  //     el.querySelector('.tclose').addEventListener('click', function(){
-  //       el.classList.remove('show');
-  //       setTimeout(function(){ el.style.display='none'; }, 150);
-  //     });
-  //   }
+      el.querySelector('.tclose').addEventListener('click', function(){
+        el.classList.remove('show');
+        setTimeout(function(){ el.style.display='none'; }, 150);
+      });
+    }
 
-  //   el.classList.remove('success','info','warn','error');
-  //   el.classList.add(type);
+    el.classList.remove('success','info','warn','error');
+    el.classList.add(type);
 
-  //   document.getElementById('gmail-toast-msg').textContent = msg || '';
-  //   var subEl = document.getElementById('gmail-toast-sub');
-  //   if(sub){
-  //     subEl.style.display = '';
-  //     subEl.textContent = sub;
-  //   } else {
-  //     subEl.style.display = 'none';
-  //     subEl.textContent = '';
-  //   }
+    document.getElementById('gmail-toast-msg').textContent = msg || '';
+    var subEl = document.getElementById('gmail-toast-sub');
+    if(sub){
+      subEl.style.display = '';
+      subEl.textContent = sub;
+    } else {
+      subEl.style.display = 'none';
+      subEl.textContent = '';
+    }
 
-  //   el.style.display='block';
-  //   requestAnimationFrame(function(){ el.classList.add('show'); });
+    el.style.display='block';
+    requestAnimationFrame(function(){ el.classList.add('show'); });
 
-  //   // ✅ tidak ada auto hide
-  // }
+    // ✅ tidak ada auto hide
+  }
 
   var POLL_URL = (w.GMAIL_CFG && w.GMAIL_CFG.URL_POLL) ? w.GMAIL_CFG.URL_POLL : '';
   if(!POLL_URL) return;
@@ -994,11 +947,11 @@ window.openGmailInbox = async function(){
       if(latestId > lastId){
         var selisih = latestId - lastId;
 
-       showToast(
-        '📩 Email baru masuk',
-        selisih + ' pesan baru diterima',
-        'success'
-      );
+        persistToast(
+          '📩 Email baru masuk',
+          selisih + ' pesan baru diterima',
+          'success'
+        );
 
         lastId = latestId;
         localStorage.setItem(key, String(lastId));
