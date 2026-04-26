@@ -922,16 +922,38 @@ window.openGmailInbox = async function(){
       var latestId=parseInt(m.latest_id||0,10)||0;
       var newCount=parseInt(m.new_count||0,10)||0;
 
+      // if(first){
+      //   if(latestId>0){ lastId=latestId; localStorage.setItem(key,String(lastId)); }
+      //   first=false;
+      //   return;
+      // }
+
       if(first){
-        if(latestId>0){ lastId=latestId; localStorage.setItem(key,String(lastId)); }
-        first=false;
+        // hanya set kalau belum ada data sebelumnya
+        if(!localStorage.getItem(key) && latestId > 0){
+          lastId = latestId;
+          localStorage.setItem(key, String(lastId));
+        }
+        first = false;
         return;
       }
 
-      if(newCount>0 && latestId>lastId){
-        persistToast('✅ '+newCount+' email baru masuk', '', 'success');
-        lastId=latestId;
-        localStorage.setItem(key,String(lastId));
+      // if(newCount>0 && latestId>lastId){
+      //   persistToast('✅ '+newCount+' email baru masuk', '', 'success');
+      //   lastId=latestId;
+      //   localStorage.setItem(key,String(lastId));
+      // }
+      if(latestId > lastId){
+        var selisih = latestId - lastId;
+
+        persistToast(
+          '📩 Email baru masuk',
+          selisih + ' pesan baru diterima',
+          'success'
+        );
+
+        lastId = latestId;
+        localStorage.setItem(key, String(lastId));
       }
     });
   }
