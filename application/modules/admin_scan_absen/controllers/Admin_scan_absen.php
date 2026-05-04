@@ -5,6 +5,7 @@ class Admin_scan_absen extends Admin_Controller {
 
     public function __construct(){
         parent::__construct();
+        $this->_allow_camera_permissions_policy();
         $this->load->model('M_admin_scan_absen', 'dm');
 
         if (function_exists('cek_session_akses')) {
@@ -95,6 +96,17 @@ class Admin_scan_absen extends Admin_Controller {
         $res = $this->dm->simpan_absen($id_karyawan, $mode, $fotoPath);
 
         return $this->_json($res);
+    }
+
+    /**
+     * Izinkan akses kamera untuk halaman scanner.
+     * Catatan: jika ada header global yang mengirim camera=(), header global itu tetap harus dihapus/diganti.
+     */
+    private function _allow_camera_permissions_policy(){
+        if (isset($this->output)) {
+            $this->output->set_header('Permissions-Policy: camera=(self), microphone=(), geolocation=()');
+            $this->output->set_header("Feature-Policy: camera 'self'; microphone 'none'; geolocation 'none'");
+        }
     }
 
     private function _sanitize_kode($kode){

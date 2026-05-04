@@ -39,3 +39,28 @@ UPDATE FIX KAMERA NOTALLOWEDERROR
 - Izin kamera hanya diminta setelah user klik tombol Mulai.
 - Jika muncul NotAllowedError, reset izin kamera pada ikon gembok/kamera di kiri URL lalu refresh.
 - Di macOS, cek System Settings > Privacy & Security > Camera, lalu izinkan Chrome/Safari.
+
+
+FIX Permissions-Policy Camera
+=============================
+Jika muncul error:
+[Violation] Permissions policy violation: camera is not allowed in this document
+
+Cek hal berikut:
+1. Pastikan halaman scanner tidak dibuka di iframe. Jika harus iframe, gunakan:
+   <iframe src=".../admin_scan_absen" allow="camera; fullscreen"></iframe>
+
+2. Cek header response di DevTools > Network > admin_scan_absen > Headers.
+   Jangan ada:
+   Permissions-Policy: camera=()
+
+   Gunakan:
+   Permissions-Policy: camera=(self), microphone=(), geolocation=()
+
+3. Jika memakai Apache/.htaccess, contoh:
+   Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+
+4. Jika memakai Nginx, contoh:
+   add_header Permissions-Policy "camera=(self), microphone=(), geolocation=()" always;
+
+5. Jika header global di Admin_Controller/MY_Controller/hook mengirim camera=(), hapus/ganti di sana.

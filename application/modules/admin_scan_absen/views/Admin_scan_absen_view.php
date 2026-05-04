@@ -163,6 +163,7 @@ $csrf_hash = $csrf_on ? $CI->security->get_csrf_hash() : '';
           <div id="cameraHelp" class="alert alert-light border small mt-2 mb-0">
             Klik <b>Mulai</b>, lalu pilih <b>Allow/Izinkan</b> saat browser meminta akses kamera.
           </div>
+          <div id="policyHelp" class="alert alert-warning small mt-2 mb-0 d-none"></div>
         </div>
       </div>
     </div>
@@ -286,6 +287,37 @@ function sfx(kind){
     el.className = 'alert small mt-2 mb-0 ' + (type === 'error' ? 'alert-danger' : (type === 'success' ? 'alert-success' : 'alert-light border'));
     el.innerHTML = html;
   }
+  function showPolicyHelp(html){
+    const el = document.getElementById('policyHelp');
+    if (!el) return;
+    el.classList.remove('d-none');
+    el.innerHTML = html;
+  }
+
+  function checkFrameAndPolicy(){
+    const inFrame = window.top !== window.self;
+    if (inFrame) {
+      showPolicyHelp(`
+        <b>Perhatian:</b> halaman scanner terdeteksi berjalan di dalam <code>iframe</code>.<br>
+        Jika kamera tetap ditolak, buka scanner sebagai halaman langsung atau tambahkan atribut
+        <code>allow="camera; fullscreen"</code> pada iframe.
+      `);
+    }
+
+    if (navigator.permissions && navigator.permissions.query) {
+      try {
+        navigator.permissions.query({name:'camera'}).then(function(p){
+          if (p && p.state === 'denied') {
+            showPolicyHelp(`
+              Izin kamera masih <b>denied</b>. Klik ikon gembok/kamera pada URL, pilih <b>Allow</b>, lalu refresh.
+              Jika muncul <code>Permissions policy violation</code>, cek header server <code>Permissions-Policy</code>.
+            `);
+          }
+        }).catch(function(){});
+      } catch(e){}
+    }
+  }
+
   function cameraPermissionHelp(err){
     const msg = (err && (err.name + ' — ' + err.message)) || 'Permission denied';
     return `<div class="text-left">
@@ -296,6 +328,7 @@ function sfx(kind){
         <li>Ubah <b>Camera</b> menjadi <b>Allow / Izinkan</b>.</li>
         <li>Klik <b>Reload / Refresh</b>, lalu tekan tombol <b>Mulai</b> lagi.</li>
         <li>Jika di Mac, buka <b>System Settings → Privacy & Security → Camera</b>, lalu izinkan browser Chrome/Safari.</li>
+        <li>Jika console menampilkan <code>Permissions policy violation</code>, cek header server: jangan gunakan <code>camera=()</code>; gunakan <code>camera=(self)</code>.</li>
       </ol>
     </div>`;
   }
