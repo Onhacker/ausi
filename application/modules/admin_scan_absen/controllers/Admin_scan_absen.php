@@ -5,22 +5,33 @@ class Admin_scan_absen extends Admin_Controller {
 
     public function __construct(){
         parent::__construct();
-        $this->_allow_camera_permissions_policy();
         $this->load->model('M_admin_scan_absen', 'dm');
+        cek_session_akses(get_class($this), $this->session->userdata('admin_session'));
+    }
 
-        if (function_exists('cek_session_akses')) {
-            cek_session_akses(get_class($this), $this->session->userdata('admin_session'));
+    private function json_exit($payload, int $status = 200, array $headers = []){
+        if (!is_string($payload)) {
+            $payload = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
+        foreach ($headers as $k => $v) {
+            $this->output->set_header($k.': '.$v);
+        }
+        $this->output
+            ->set_status_header($status)
+            ->set_content_type('application/json', 'utf-8')
+            ->set_output($payload)
+            ->_display();
+        exit;
     }
 
     public function index(){
         $data['controller'] = get_class($this);
-        $data['title']      = 'Absensi';
-        $data['subtitle']   = 'Scan Absensi Karyawan';
+        $data['title']      = 'Scan Absensi';
+        $data['subtitle']   = 'Scan QR Absensi Karyawan';
 
         if (isset($this->om) && method_exists($this->om, 'engine_nama_menu')) {
-            $namaMenu = $this->om->engine_nama_menu(get_class($this));
-            if (!empty($namaMenu)) $data['subtitle'] = $namaMenu;
+            $nama_menu = $this->om->engine_nama_menu(get_class($this));
+            if (!empty($nama_menu)) $data['subtitle'] = $nama_menu;
         }
 
         $data['content'] = $this->load->view('Admin_scan_absen_view', $data, true);
@@ -28,37 +39,29 @@ class Admin_scan_absen extends Admin_Controller {
     }
 
     public function cek_qr(){
-        if (!$this->input->is_ajax_request()) {
-            // tetap izinkan fetch biasa, tapi jangan tampilkan HTML
-        }
-
         $kode = trim((string)$this->input->post('kode', true));
-        if ($kode === '') {
-            $kode = trim((string)$this->input->post('qr_token', true));
-        }
+        if ($kode === '') $kode = trim((string)$this->input->post('qr_token', true));
 
         $kode = $this->_sanitize_kode($kode);
         if ($kode === '') {
-            return $this->_json([
-                'ok'  => false,
-                'msg' => 'Kode QR kosong atau tidak valid.'
-            ]);
+            return $this->json_exit(['ok'=>false, 'msg'=>'Kode QR kosong atau tidak valid.'], 400);
         }
 
         $row = $this->dm->get_karyawan_by_token($kode);
         if (!$row) {
-            return $this->_json([
+            return $this->json_exit([
                 'ok'  => false,
                 'msg' => 'Data karyawan tidak ditemukan atau status karyawan tidak aktif.'
-            ]);
+            ], 404);
         }
 
-        return $this->_json([
+        return $this->json_exit([
             'ok'   => true,
-            'msg'  => 'Karyawan ditemukan.',
+            'msg'  => 'Karyawan ditemukan. Silakan ambil foto selfie.',
             'data' => [
                 'id_karyawan'   => (int)$row->id,
                 'kode_karyawan' => (string)$row->kode_karyawan,
+                'kode'          => (string)$row->kode_karyawan,
                 'nama'          => (string)$row->nama,
                 'jabatan'       => (string)$row->jabatan,
                 'no_hp'         => (string)$row->no_hp,
@@ -72,41 +75,27 @@ class Admin_scan_absen extends Admin_Controller {
         $fotoBase64  = (string)$this->input->post('foto_base64');
 
         if ($id_karyawan <= 0) {
-            return $this->_json(['ok' => false, 'msg' => 'ID karyawan tidak valid.']);
+            return $this->json_exit(['ok'=>false, 'msg'=>'ID karyawan tidak valid.'], 400);
         }
-
-        if (!in_array($mode, ['checkin', 'checkout'], true)) {
-            return $this->_json(['ok' => false, 'msg' => 'Mode absen tidak valid.']);
+        if (!in_array($mode, ['checkin','checkout'], true)) {
+            return $this->json_exit(['ok'=>false, 'msg'=>'Mode absensi tidak valid.'], 400);
         }
-
         if (trim($fotoBase64) === '') {
-            return $this->_json(['ok' => false, 'msg' => 'Foto selfie wajib diambil terlebih dahulu.']);
+            return $this->json_exit(['ok'=>false, 'msg'=>'Foto selfie wajib diambil terlebih dahulu.'], 400);
         }
 
-        $karyawan = $this->db->get_where('karyawan', ['id' => $id_karyawan, 'status' => 'aktif'])->row();
+        $karyawan = $this->db->get_where('karyawan', ['id'=>$id_karyawan, 'status'=>'aktif'])->row();
         if (!$karyawan) {
-            return $this->_json(['ok' => false, 'msg' => 'Karyawan tidak ditemukan atau tidak aktif.']);
+            return $this->json_exit(['ok'=>false, 'msg'=>'Karyawan tidak ditemukan atau tidak aktif.'], 404);
         }
 
         $fotoPath = $this->_save_base64_image($fotoBase64, $id_karyawan, $mode);
         if (!$fotoPath) {
-            return $this->_json(['ok' => false, 'msg' => 'Foto selfie gagal disimpan.']);
+            return $this->json_exit(['ok'=>false, 'msg'=>'Foto selfie gagal disimpan. Pastikan folder uploads/absensi/karyawan bisa ditulis.'], 500);
         }
 
         $res = $this->dm->simpan_absen($id_karyawan, $mode, $fotoPath);
-
-        return $this->_json($res);
-    }
-
-    /**
-     * Izinkan akses kamera untuk halaman scanner.
-     * Catatan: jika ada header global yang mengirim camera=(), header global itu tetap harus dihapus/diganti.
-     */
-    private function _allow_camera_permissions_policy(){
-        if (isset($this->output)) {
-            $this->output->set_header('Permissions-Policy: camera=(self), microphone=(), geolocation=()');
-            $this->output->set_header("Feature-Policy: camera 'self'; microphone 'none'; geolocation 'none'");
-        }
+        return $this->json_exit($res, !empty($res['ok']) ? 200 : 409);
     }
 
     private function _sanitize_kode($kode){
@@ -118,25 +107,21 @@ class Admin_scan_absen extends Admin_Controller {
     private function _save_base64_image($base64, $id_karyawan, $mode){
         $base64 = trim((string)$base64);
 
-        if (preg_match('/^data:image\/(png|jpe?g|webp);base64,/i', $base64, $m)) {
+        if (preg_match('/^data:image\/(png|jpe?g|webp);base64,/i', $base64)) {
             $base64 = substr($base64, strpos($base64, ',') + 1);
         }
 
         $binary = base64_decode($base64, true);
-        if ($binary === false || strlen($binary) < 100) {
-            return false;
-        }
+        if ($binary === false || strlen($binary) < 100) return false;
+
+        if (!function_exists('imagecreatefromstring')) return false;
 
         $img = @imagecreatefromstring($binary);
-        if (!$img) {
-            return false;
-        }
+        if (!$img) return false;
 
         $dirRel = 'uploads/absensi/karyawan/'.date('Y').'/'.date('m').'/';
         $dirAbs = FCPATH.$dirRel;
-        if (!is_dir($dirAbs)) {
-            @mkdir($dirAbs, 0775, true);
-        }
+        if (!is_dir($dirAbs)) @mkdir($dirAbs, 0775, true);
         if (!is_dir($dirAbs) || !is_writable($dirAbs)) {
             imagedestroy($img);
             return false;
@@ -150,17 +135,5 @@ class Admin_scan_absen extends Admin_Controller {
         imagedestroy($img);
 
         return $ok ? $pathRel : false;
-    }
-
-    private function _json($arr){
-        if (config_item('csrf_protection')) {
-            $arr['_csrf'] = [
-                'name' => $this->security->get_csrf_token_name(),
-                'hash' => $this->security->get_csrf_hash(),
-            ];
-        }
-        return $this->output
-            ->set_content_type('application/json')
-            ->set_output(json_encode($arr));
     }
 }

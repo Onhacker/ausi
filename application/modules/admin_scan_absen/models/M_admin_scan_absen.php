@@ -34,13 +34,12 @@ class M_admin_scan_absen extends CI_Model {
         if ($row) return $row;
 
         $data = [
-            'jam_masuk'           => '08:00:00',
-            'batas_terlambat'     => '08:15:00',
-            'jam_pulang'          => '17:00:00',
-            'batas_pulang_cepat'  => '16:30:00',
-            'aktif'               => 'ya',
+            'jam_masuk'          => '08:00:00',
+            'batas_terlambat'    => '08:15:00',
+            'jam_pulang'         => '17:00:00',
+            'batas_pulang_cepat' => '16:30:00',
+            'aktif'              => 'ya',
         ];
-
         $this->db->insert($this->tblSetting, $data);
         return (object)$data;
     }
@@ -97,10 +96,7 @@ class M_admin_scan_absen extends CI_Model {
         } elseif ($mode === 'checkout') {
             if (!$absen || empty($absen->jam_masuk)) {
                 $this->db->trans_rollback();
-                return [
-                    'ok'  => false,
-                    'msg' => 'Karyawan belum check-in hari ini. Checkout tidak bisa dilakukan.',
-                ];
+                return ['ok'=>false, 'msg'=>'Karyawan belum check-in hari ini. Checkout tidak bisa dilakukan.'];
             }
 
             if (!empty($absen->jam_pulang)) {
@@ -115,23 +111,22 @@ class M_admin_scan_absen extends CI_Model {
 
             $statusPulang = ($jam < $setting->batas_pulang_cepat) ? 'pulang_cepat' : 'normal';
             $this->db->where('id_absensi', $absen->id_absensi)->update($this->tblAbsensi, [
-                'jam_pulang'     => $jam,
-                'foto_pulang'    => $fotoPath,
-                'status_pulang'  => $statusPulang,
-                'updated_at'     => date('Y-m-d H:i:s'),
+                'jam_pulang'    => $jam,
+                'foto_pulang'   => $fotoPath,
+                'status_pulang' => $statusPulang,
+                'updated_at'    => date('Y-m-d H:i:s'),
             ]);
         } else {
             $this->db->trans_rollback();
-            return ['ok' => false, 'msg' => 'Mode absen tidak valid.'];
+            return ['ok'=>false, 'msg'=>'Mode absen tidak valid.'];
         }
 
         if ($this->db->trans_status() === false) {
             $this->db->trans_rollback();
-            return ['ok' => false, 'msg' => 'Data absensi gagal disimpan.'];
+            return ['ok'=>false, 'msg'=>'Data absensi gagal disimpan.'];
         }
 
         $this->db->trans_commit();
-
         return [
             'ok'      => true,
             'already' => false,
