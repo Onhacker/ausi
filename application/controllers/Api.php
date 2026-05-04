@@ -203,6 +203,12 @@ $children = [];
                 'require' => ['Setting System','admin_setting_web','user'],
             ],
             [
+                'label'   => 'Data Karyawan',
+                'url'     => site_url('admin_karyawan'),
+                'icon'    => 'mdi mdi-table-chair',
+                'require' => ['Karyawan','admin_karyawan'],
+            ],
+            [
                 'label'   => 'Meja Cafe',
                 'url'     => site_url('admin_meja'),
                 'icon'    => 'mdi mdi-table-chair',
@@ -503,6 +509,13 @@ public function get_menu_mobile()
             'url'     => site_url('admin_pengumuman'),
             'icon'    => 'mdi mdi-bullhorn-outline',
             'require' => ['Pengumuman','admin_pengumuman','user'],
+        ],
+        [
+            'id'      => 'admin_karyawan',
+            'label'   => 'Data Karyawan',
+            'url'     => site_url('admin_karyawan'),
+            'icon'    => 'mdi mdi-table-chair',
+            'require' => ['Data Karyawan','admin_karyawan'],
         ],
         [
             'id'      => 'admin_meja',

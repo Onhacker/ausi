@@ -208,6 +208,7 @@ if (!function_exists('nav_class')) {
     user_can_mod(['admin_voucher_cafe']) ||
     user_can_mod(['admin_pos_riwayat']) ||
     user_can_mod(['admin_meja']) ||
+    user_can_mod(['admin_karyawan']) ||
     user_can_mod(['admin_poin']); // <- biar grup Caffe muncul kalau cuma punya akses poin
 
     $showBilliard  =
@@ -289,6 +290,7 @@ if (!function_exists('nav_class')) {
       </a>
     <?php endif; ?>
   </div>
+
   <?php endif; ?>
 
   <!-- ========== Billiard ========== -->
@@ -428,7 +430,12 @@ if (!function_exists('nav_class')) {
       </a>
     <?php endif; ?>
 
-    
+    <?php if (user_can_mod(['admin_karyawan'])): ?>
+      <a id="quick-karyawan-link" href="<?= site_url('admin_karyawan') ?>" class="menu-item">
+        <span class="emoji" aria-hidden="true">🪑</span><span>Data Karyawan</span>
+      </a>
+    <?php endif; ?>
+  </div>
 
 
     <?php if (user_can_mod(['admin_kurir'])): ?>
@@ -522,6 +529,7 @@ if (!function_exists('nav_class')) {
   admin_kategori_produk: { a: document.getElementById("quick-kategori-link") },
   admin_voucher_cafe:    { a: document.getElementById("quick-voucher-cafe-link") }, // <-- TAMBAHAN
   admin_meja:            { a: document.getElementById("quick-meja-link") },
+  admin_karyawan:            { a: document.getElementById("quick-karyawan-link") },
 
   // ===== POS / Transaksi =====
   admin_pos:             { a: document.getElementById("quick-pos-link") },
