@@ -27,6 +27,26 @@ class Api extends MX_Controller {
             'icon'    => 'mdi mdi-chart-areaspline',
             'require' => ['Statistik','dashboard','admin_laporan/chart'],
         ],
+
+        [
+                'label'    => 'Absen',
+                'icon'     => 'mdi mdi-calendar-check',
+                'children' => [
+                    [
+                        'label'   => 'Scan Barcode',
+                        'url'     => site_url('admin_scan_absen'),
+                        'icon'    => 'mdi mdi-qrcode-scan',
+                        'require' => ['Scan Barcode','admin_scan_absen'],
+                    ],
+                    [
+                        'label'   => 'Daftar Hadir',
+                        'url'     => site_url('admin_data_absen'),
+                        'icon'    => 'mdi mdi-account-check',
+                        'require' => ['Data Absen','admin_data_absen','user'],
+                    ],
+                ],
+            ],
+
         [
             'label'    => 'Produk',
             'icon'     => 'mdi mdi-package-variant-closed',
@@ -337,6 +357,20 @@ public function get_menu_mobile()
             'require' => ['Statistik','dashboard','admin_laporan/chart'],
         ],
 
+                [
+            'id'      => 'admin_scan_absen',
+            'label'   => 'Scan Barcode',
+            'url'     => site_url('admin_scan_absen'),
+            'icon'    => 'mdi mdi-qrcode-scan',
+            'require' => ['Scan Barcode','admin_scan_absen'],
+        ],
+        [
+            'id'      => 'admin_data_absen',
+            'label'   => 'Daftar Hadir',
+            'url'     => site_url('admin_data_absen'),
+            'icon'    => 'mdi mdi-account-check',
+            'require' => ['Data Absen','admin_data_absen','user'],
+        ],
         // ===== Produk / Master barang =====
         [
             'id'      => 'admin_produk',

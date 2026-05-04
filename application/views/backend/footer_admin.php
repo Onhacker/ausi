@@ -125,7 +125,8 @@ if (!function_exists('nav_class')) {
         'admin_voucher_cafe*','admin_voucher_kursi_pijat*','admin_ps*','admin_voucher_ps*',
         'admin_monitor*', // NEW: Monitor TV Billiard
         'admin_voucher_billiard*', // <-- ADD INI
-        'admin_produk/statistik_produk*',
+        'admin_produk/statistik_produk*','admin_scan_absen*',
+'admin_data_absen*',
       ];
 
 
@@ -202,6 +203,9 @@ if (!function_exists('nav_class')) {
 <div class="menu-list">
 
   <?php
+  $showAbsen =
+  user_can_mod(['admin_scan_absen']) ||
+  user_can_mod(['admin_data_absen']);
     // helper visibilitas grup
     $showCaffe     =
     user_can_mod(['admin_pos']) ||
@@ -256,7 +260,25 @@ if (!function_exists('nav_class')) {
     <!-- Statistik -->
     
   </div>
+  <!-- ========== Absensi ========== -->
+<?php if ($showAbsen): ?>
+<div class="menu-group" role="group" aria-label="Absensi">
+  <div class="menu-title">Absensi</div>
 
+  <?php if (user_can_mod(['admin_scan_absen'])): ?>
+    <a id="quick-scan-absen-link" href="<?= site_url('admin_scan_absen') ?>" class="menu-item">
+      <span class="emoji" aria-hidden="true">📷</span><span>Scan Barcode</span>
+    </a>
+  <?php endif; ?>
+
+  <?php if (user_can_mod(['admin_data_absen'])): ?>
+    <a id="quick-data-absen-link" href="<?= site_url('admin_data_absen') ?>" class="menu-item">
+      <span class="emoji" aria-hidden="true">✅</span><span>Daftar Hadir</span>
+    </a>
+  <?php endif; ?>
+
+</div>
+<?php endif; ?>
   <!-- ========== Caffe ========== -->
   <?php if ($showCaffe): ?>
   <div class="menu-group" role="group" aria-label="Caffe">
@@ -435,7 +457,7 @@ if (!function_exists('nav_class')) {
         <span class="emoji" aria-hidden="true">🪑</span><span>Data Karyawan</span>
       </a>
     <?php endif; ?>
-  </div>
+  <!-- </div> -->
 
 
     <?php if (user_can_mod(['admin_kurir'])): ?>
@@ -558,6 +580,9 @@ if (!function_exists('nav_class')) {
   admin_voucher_billiard: { a: document.getElementById("quick-voucher-billiard-link") }, // <-- ADD
   statistik_produk: { a: document.getElementById("quick-statistik-produk-link") }, // ✅ NEW
 
+  // ===== Absensi =====
+admin_scan_absen: { a: document.getElementById("quick-scan-absen-link") },
+admin_data_absen: { a: document.getElementById("quick-data-absen-link") },
 
 };
 

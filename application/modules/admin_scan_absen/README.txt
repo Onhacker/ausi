@@ -1,27 +1,30 @@
 MODUL: admin_scan_absen
 
 Alur:
-1. Admin membuka admin_scan_absen.
-2. Klik Mulai untuk membuka scanner QR.
-3. Scan QR kartu karyawan.
-4. Sistem menampilkan modal selfie.
-5. Klik Ambil Foto.
-6. Klik Simpan Absensi.
+Scan QR karyawan -> deteksi karyawan -> kamera selfie -> ambil foto -> simpan check-in/checkout.
 
-Syarat:
-- Tabel karyawan dari modul admin_karyawan sudah ada.
-- Kolom karyawan minimal: id, kode_karyawan, nama, jabatan, no_hp, qr_token, status.
-- Import sql/admin_scan_absen.sql.
-- File assets/js/zxing-browser.min.js harus tersedia seperti modul admin_scan yang sudah berjalan.
-- Folder uploads/absensi/karyawan harus bisa ditulis.
+Cara pasang:
+1. Copy folder admin_scan_absen ke:
+   application/modules/admin_scan_absen/
 
-Folder upload:
-mkdir -p uploads/absensi/karyawan
-chmod -R 775 uploads/absensi
+2. Import SQL:
+   application/modules/admin_scan_absen/sql/admin_scan_absen.sql
 
-URL:
-http://localhost/ausi/admin_scan_absen
+3. Pastikan file ZXing tersedia:
+   assets/js/zxing-browser.min.js
+
+4. Buat folder upload:
+   uploads/absensi/karyawan/
+
+5. Permission Mac/Linux:
+   chmod -R 775 uploads/absensi
+
+6. Akses:
+   http://localhost/ausi/admin_scan_absen
 
 Catatan:
-Versi ini disesuaikan dengan pola modul admin_scan yang sudah berjalan.
-Tidak ada header Permissions-Policy tambahan di controller.
+- Scanner mengikuti pola modul admin_scan/scan_qr yang sudah berjalan.
+- Controller mengirim header:
+  Permissions-Policy: camera=(self)
+  Feature-Policy: camera 'self'
+- Jika kamera tetap ditolak, buka langsung sebagai top-level page, jangan lewat iframe.
