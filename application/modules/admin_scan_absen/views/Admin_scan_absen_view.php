@@ -563,7 +563,6 @@ body.scan-lock .site-footer{
             <li>Setelah QR terbaca, sistem otomatis membuka kamera selfie.</li>
             <li>Foto selfie wajib diambil sebelum menyimpan absensi.</li>
             <li>Mode <b>Check-in</b> untuk jam masuk, <b>Checkout</b> untuk jam pulang.</li>
-            <li>Pastikan folder <code>uploads/absensi/karyawan</code> bisa ditulis.</li>
           </ul>
         </div>
       </div>
