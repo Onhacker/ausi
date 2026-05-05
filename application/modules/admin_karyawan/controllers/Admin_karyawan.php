@@ -147,16 +147,28 @@ class Admin_karyawan extends Admin_Controller {
             $data['kode_karyawan'] = $this->dm->generate_unique_kode($id);
         }
 
-        if (empty($row->qr_token)) {
-            $data['qr_token'] = $this->_gen_token();
-        }
+        // if (empty($row->qr_token)) {
+        //     $data['qr_token'] = $this->_gen_token();
+        // }
+
+        // Jangan ubah qr_token saat update biasa.
+// Token hanya boleh berubah lewat tombol Regenerate QR.
 
         $ok = $this->db->where('id', $id)->update('karyawan', $data);
 
         if ($ok) {
-            $qrPath = $this->_generate_qr($id, true);
-            if ($qrPath) {
-                $this->db->where('id', $id)->update('karyawan', ['qrcode' => $qrPath]);
+            $fresh = $this->db->get_where('karyawan', ['id' => $id])->row();
+
+            if (
+                empty($fresh->qrcode) ||
+                !file_exists(FCPATH . $fresh->qrcode) ||
+                empty($fresh->qr_token)
+            ) {
+                $qrPath = $this->_generate_qr($id, true);
+
+                if ($qrPath) {
+                    $this->db->where('id', $id)->update('karyawan', ['qrcode' => $qrPath]);
+                }
             }
         }
 
