@@ -134,4 +134,82 @@ class M_admin_pos_riwayat extends CI_Model {
                           ->order_by('id','ASC')->get()->result();
         return ['order'=>$order, 'items'=>$items];
     }
+
+    public function bulk_delete_cash_paid(array $ids): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids), function($id){
+            return $id > 0;
+        })));
+
+        if (!$ids) {
+            return [
+                'deleted' => 0,
+                'cash_ids' => [],
+                'skipped' => 0,
+                'success' => false,
+            ];
+        }
+
+        $rows = $this->db->select('id, src_id, paid_method')
+            ->from('pesanan_paid')
+            ->where_in('id', $ids)
+            ->get()
+            ->result();
+
+        $cash_ids = [];
+        $src_ids = [];
+        foreach ($rows as $row) {
+            if (strtolower(trim((string)$row->paid_method)) === 'cash') {
+                $cash_ids[] = (int)$row->id;
+                if ((int)$row->src_id > 0) {
+                    $src_ids[] = (int)$row->src_id;
+                }
+            }
+        }
+
+        $cash_ids = array_values(array_unique($cash_ids));
+        $src_ids = array_values(array_unique($src_ids));
+
+        if (!$cash_ids) {
+            return [
+                'deleted' => 0,
+                'cash_ids' => [],
+                'skipped' => count($ids),
+                'success' => false,
+            ];
+        }
+
+        $this->db->trans_begin();
+
+        $this->db->where_in('pesanan_paid_id', $cash_ids)->delete('pesanan_item_paid');
+
+        if ($src_ids && $this->db->field_exists('pesanan_src_id', 'pesanan_item_paid')) {
+            $this->db->where_in('pesanan_src_id', $src_ids)->delete('pesanan_item_paid');
+        }
+
+        $this->db->where_in('id', $cash_ids)
+            ->where('LOWER(paid_method) =', 'cash', false)
+            ->delete('pesanan_paid');
+
+        $deleted = $this->db->affected_rows();
+
+        if ($this->db->trans_status() === false) {
+            $this->db->trans_rollback();
+            return [
+                'deleted' => 0,
+                'cash_ids' => $cash_ids,
+                'skipped' => max(0, count($ids) - count($cash_ids)),
+                'success' => false,
+            ];
+        }
+
+        $this->db->trans_commit();
+
+        return [
+            'deleted' => $deleted,
+            'cash_ids' => $cash_ids,
+            'skipped' => max(0, count($ids) - count($cash_ids)),
+            'success' => $deleted > 0,
+        ];
+    }
 }

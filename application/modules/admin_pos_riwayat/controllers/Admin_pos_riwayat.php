@@ -17,6 +17,11 @@ class Admin_pos_riwayat extends Admin_Controller {
         $this->render($data);
     }
 
+    private function _is_admin(): bool
+    {
+        return strtolower(trim((string)$this->session->userdata('admin_username'))) === 'admin';
+    }
+
     /** DataTables server-side */
     public function get_data(){
     try{
@@ -101,6 +106,7 @@ class Admin_pos_riwayat extends Admin_Controller {
             $row['subtotal']    = $subtotal_html;
             $row['grand']       = $grand_html;
             $row['metode']      = $metode_html;
+            $row['can_delete']  = ($mraw === 'cash');
 
             $data[] = $row;
         }
@@ -121,6 +127,65 @@ class Admin_pos_riwayat extends Admin_Controller {
             ]));
     }
 }
+
+    /** Hapus massal riwayat POS yang dipilih. Hanya admin dan hanya metode cash. */
+    public function hapus_data(){
+        if (!$this->_is_admin()) {
+            return $this->output
+                ->set_status_header(403)
+                ->set_content_type('application/json')
+                ->set_output(json_encode([
+                    "success" => false,
+                    "title"   => "Ditolak",
+                    "pesan"   => "Hanya admin yang boleh menghapus data."
+                ]));
+        }
+
+        $ids = $this->input->post('id');
+        if (!is_array($ids)) {
+            $ids = $ids !== null ? [$ids] : [];
+        }
+
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids), function($id){
+            return $id > 0;
+        })));
+
+        if (!$ids) {
+            return $this->output
+                ->set_status_header(400)
+                ->set_content_type('application/json')
+                ->set_output(json_encode([
+                    "success" => false,
+                    "title"   => "Gagal",
+                    "pesan"   => "Pilih minimal 1 transaksi cash untuk dihapus."
+                ]));
+        }
+
+        $res = $this->dm->bulk_delete_cash_paid($ids);
+
+        if (empty($res['success'])) {
+            return $this->output
+                ->set_content_type('application/json')
+                ->set_output(json_encode([
+                    "success" => false,
+                    "title"   => "Gagal",
+                    "pesan"   => "Tidak ada transaksi cash yang dapat dihapus."
+                ]));
+        }
+
+        $pesan = ((int)$res['deleted'])." transaksi cash berhasil dihapus.";
+        if (!empty($res['skipped'])) {
+            $pesan .= " ".((int)$res['skipped'])." data dilewati karena bukan cash/tidak ditemukan.";
+        }
+
+        return $this->output
+            ->set_content_type('application/json')
+            ->set_output(json_encode([
+                "success" => true,
+                "title"   => "Berhasil",
+                "pesan"   => $pesan
+            ]));
+    }
 
     /** Detail (HTML partial) dari tabel paid */
     public function detail($id=null){

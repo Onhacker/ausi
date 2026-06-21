@@ -1,4 +1,28 @@
 <link href="<?= base_url('assets/admin/datatables/css/dataTables.bootstrap4.min.css'); ?>" rel="stylesheet" type="text/css"/>
+<?php $is_admin_pos_riwayat = ($this->session->userdata('admin_username') === 'admin'); ?>
+
+<style>
+  #table_pos_paid .paid-check-wrap{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-width:58px;
+  }
+  #table_pos_paid .row-check-paid{
+    width:16px;
+    height:16px;
+    cursor:pointer;
+  }
+  #table_pos_paid .row-check-paid:disabled{
+    cursor:not-allowed;
+  }
+  #check-all-paid{
+    width:16px;
+    height:16px;
+    vertical-align:middle;
+    cursor:pointer;
+  }
+</style>
 
 <div class="container-fluid">
   <div class="row">
@@ -68,6 +92,12 @@
     <i class="fe-rotate-ccw"></i> Reset Form
   </button>
 
+  <?php if ($is_admin_pos_riwayat): ?>
+  <button type="button" class="btn btn-danger btn-sm mb-2 mr-2" id="btn-delete-selected" disabled>
+    <i class="fe-trash-2"></i> Hapus
+  </button>
+  <?php endif; ?>
+
   <button type="button" onclick="reload_pos_paid('user')" class="btn btn-warning mb-2 btn-sm">
     <span class="btn-label"><i class="fe-refresh-ccw"></i></span> Refresh Data
   </button>
@@ -82,7 +112,12 @@
     <table id="table_pos_paid" class="table table-striped table-bordered w-100">
       <thead>
         <tr>
-          <th width="6%">No.</th>
+          <th width="8%">
+            <span>No.</span>
+            <?php if ($is_admin_pos_riwayat): ?>
+              <input type="checkbox" id="check-all-paid" class="ml-1" title="Pilih semua cash di halaman ini">
+            <?php endif; ?>
+          </th>
           <th>Nomor</th>
           <th>Mode</th>
           <th>Meja / Nama</th>
@@ -114,13 +149,34 @@
 
 <script>
 var table=null, isReloading=false;
+var IS_ADMIN_POS_RIWAYAT = <?= $is_admin_pos_riwayat ? 'true' : 'false'; ?>;
+var selectedPaidIds = {};
 function loader(){ if (window.Swal) Swal.fire({title:"Proses...", allowOutsideClick:false, didOpen:()=>Swal.showLoading()}); }
 function close_loader(){ if (window.Swal) Swal.close(); }
 
 function reload_pos_paid(reason='user'){
   if (!table || isReloading) return;
   isReloading = true;
-  table.ajax.reload(function(){ isReloading=false; }, false);
+  table.ajax.reload(function(){ isReloading=false; syncCheckAllPaid(); }, false);
+}
+
+function getSelectedPaidIds(){
+  return Object.keys(selectedPaidIds).map(function(id){ return parseInt(id, 10); }).filter(function(id){ return id > 0; });
+}
+
+function updateBulkDeleteButton(){
+  if (!IS_ADMIN_POS_RIWAYAT) return;
+  var total = getSelectedPaidIds().length;
+  $('#btn-delete-selected').prop('disabled', total < 1);
+  $('#btn-delete-selected').html('<i class="fe-trash-2"></i> Hapus' + (total ? ' ('+total+')' : ''));
+}
+
+function syncCheckAllPaid(){
+  if (!IS_ADMIN_POS_RIWAYAT) return;
+  var $checks = $('#table_pos_paid tbody input.row-check-paid:not(:disabled)');
+  var $checked = $checks.filter(':checked');
+  $('#check-all-paid').prop('checked', $checks.length > 0 && $checked.length === $checks.length);
+  updateBulkDeleteButton();
 }
 
 // ==== util tanggal lokal → input datetime-local & SQL ====
@@ -203,7 +259,16 @@ $(document).ready(function(){
       var api  = this.api();
       var info = api.page.info();
       var idx  = info.start + displayIndex + 1;
-      $('td:eq(0)', row).html(idx);
+      if (IS_ADMIN_POS_RIWAYAT){
+        var id = parseInt((data && data.id) || 0, 10);
+        var canDelete = !!(data && data.can_delete);
+        var checked = selectedPaidIds[id] ? ' checked' : '';
+        var disabled = canDelete ? '' : ' disabled title="Hanya transaksi cash yang bisa dihapus"';
+        var checkbox = id > 0 ? '<input type="checkbox" class="row-check-paid" data-id="'+id+'"'+checked+disabled+'>' : '';
+        $('td:eq(0)', row).html('<span class="paid-check-wrap">'+checkbox+'<span>'+idx+'</span></span>');
+      } else {
+        $('td:eq(0)', row).html(idx);
+      }
     },
     createdRow:function(row,data){
       if (data && data.id){
@@ -214,19 +279,102 @@ $(document).ready(function(){
 
   // klik baris => detail
   $('#table_pos_paid tbody').on('click','tr', function(e){
-    if ($(e.target).closest('a,i,button').length) return;
+    if ($(e.target).closest('a,i,button,input,label').length) return;
     const id = parseInt($(this).attr('data-id')||'0',10);
     if (id>0){ show_detail(id); }
   });
 
+  $('#table_pos_paid tbody').on('change', 'input.row-check-paid', function(){
+    var id = parseInt($(this).data('id') || 0, 10);
+    if (id < 1) return;
+    if (this.checked) selectedPaidIds[id] = true;
+    else delete selectedPaidIds[id];
+    syncCheckAllPaid();
+  });
+
+  $('#check-all-paid').on('change', function(){
+    var checked = this.checked;
+    $('#table_pos_paid tbody input.row-check-paid:not(:disabled)').each(function(){
+      var id = parseInt($(this).data('id') || 0, 10);
+      $(this).prop('checked', checked);
+      if (id > 0) {
+        if (checked) selectedPaidIds[id] = true;
+        else delete selectedPaidIds[id];
+      }
+    });
+    updateBulkDeleteButton();
+  });
+
+  $('#table_pos_paid').on('draw.dt', function(){
+    syncCheckAllPaid();
+  });
+
+  $('#btn-delete-selected').on('click', function(){
+    var ids = getSelectedPaidIds();
+    if (!ids.length){
+      if (window.Swal) Swal.fire('Belum ada pilihan', 'Pilih minimal 1 transaksi cash untuk dihapus.', 'info');
+      else alert('Pilih minimal 1 transaksi cash untuk dihapus.');
+      return;
+    }
+
+    var doDelete = function(){
+      loader();
+      $('#btn-delete-selected').prop('disabled', true);
+      $.ajax({
+        url:"<?= site_url('admin_pos_riwayat/hapus_data') ?>",
+        type:"POST",
+        data:{id:ids},
+        dataType:"json"
+      })
+      .done(function(r){
+        close_loader();
+        if (!r || !r.success){
+          Swal.fire((r && r.title) || 'Gagal', (r && r.pesan) || 'Data gagal dihapus', 'error');
+          updateBulkDeleteButton();
+          return;
+        }
+        selectedPaidIds = {};
+        Swal.fire(r.title || 'Berhasil', r.pesan || 'Data berhasil dihapus', 'success');
+        reload_pos_paid('delete');
+      })
+      .fail(function(xhr){
+        close_loader();
+        var pesan = 'Terjadi kendala jaringan/server.';
+        if (xhr && xhr.responseJSON && xhr.responseJSON.pesan) pesan = xhr.responseJSON.pesan;
+        Swal.fire('Error', pesan, 'error');
+        updateBulkDeleteButton();
+      });
+    };
+
+    if (window.Swal){
+      Swal.fire({
+        title:'Hapus transaksi terpilih?',
+        text: ids.length+' transaksi cash akan dihapus permanen.',
+        icon:'warning',
+        showCancelButton:true,
+        confirmButtonColor:'#d33',
+        confirmButtonText:'Ya, hapus',
+        cancelButtonText:'Batal'
+      }).then(function(r){ if (r.isConfirmed) doDelete(); });
+    } else if (confirm('Hapus '+ids.length+' transaksi cash?')) {
+      doDelete();
+    }
+  });
+
   // events filter
   $('#preset').on('change', applyPreset);
-  $('#btn-apply').on('click', function(){ reload_pos_paid('apply'); });
+  $('#btn-apply').on('click', function(){
+    selectedPaidIds = {};
+    updateBulkDeleteButton();
+    reload_pos_paid('apply');
+  });
   $('#btn-reset').on('click', function(){
     $('#preset').val('today');
     applyPreset();
     $('#metode').val('all');
     $('#mode').val('all');
+    selectedPaidIds = {};
+    updateBulkDeleteButton();
     reload_pos_paid('reset');
   });
 });
