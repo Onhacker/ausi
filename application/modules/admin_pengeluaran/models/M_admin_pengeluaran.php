@@ -134,10 +134,12 @@ class M_admin_pengeluaran extends CI_Model {
     }
 
     public function update(int $id, array $data){
+        if ($this->db->get_where('pos_refund',['expense_id'=>$id])->num_rows()) return false;
         return $this->db->where('id',$id)->update('pengeluaran',$data);
     }
 
     public function delete(int $id){
+        if ($this->db->get_where('pos_refund',['expense_id'=>$id])->num_rows()) return false;
         return $this->db->delete('pengeluaran',['id'=>$id]);
     }
 

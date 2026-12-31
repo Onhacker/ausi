@@ -8,6 +8,7 @@ class Admin_laporan extends Admin_Controller
 
     public function __construct(){
         parent::__construct();
+        $this->load->helper('menu');
         $this->load->model('M_admin_laporan', 'lm');
 
         $this->load->config('gemini');
@@ -46,7 +47,7 @@ public function summary_json(){
 
     $pos  = ['count'=>(int)($pos['count']??0),'total'=>(int)($pos['total']??0),'by_method'=>(array)($pos['by_method']??[])];
     $bil  = ['count'=>(int)($bil['count']??0),'total'=>(int)($bil['total']??0),'by_method'=>(array)($bil['by_method']??[])];
-    $peng = ['count'=>(int)($peng['count']??0),'total'=>(int)($peng['total']??0),'by_kategori'=>(array)($peng['by_kategori']??[])];
+    $peng = ['refund'=>(int)($peng['refund']??0),'count'=>(int)($peng['count']??0),'total'=>(int)($peng['total']??0),'by_kategori'=>(array)($peng['by_kategori']??[])];
     $kur  = ['count'=>(int)($kur['count']??0),'total_fee'=>(int)($kur['total_fee']??0),'by_method'=>(array)($kur['by_method']??[])];
     $kp   = ['count'=>(int)($kp['count']??0),'total'=>(int)($kp['total']??0)];
     $ps   = ['count'=>(int)($ps['count']??0),'total'=>(int)($ps['total']??0)];
@@ -217,6 +218,24 @@ public function print_billiard(){
     $this->_pdf($data['title'], $html, $filename);
 }
 
+
+public function print_refund(){
+    if (!user_can_mod('admin_refund')) show_error('Akses laporan refund ditolak.',403);
+    $f = $this->_parse_filter();
+    $rows = $this->lm->fetch_refund($f);
+    $total = $manual = 0;
+    foreach ($rows as $r) {
+        $total += (int)$r->jumlah;
+        if (!$r->refund_id) $manual += (int)$r->jumlah;
+    }
+    $title = 'Laporan Refund';
+    $period = $this->_period_label($f);
+    $idr = function($n){ return $this->_idr($n); };
+    $html = $this->load->view('admin_laporan/pdf_refund',
+        compact('title','period','rows','total','manual','idr','f'),true);
+    $filename = 'refund_'.date('Ymd_Hi',strtotime($f['date_from'])).'_'.date('Ymd_Hi',strtotime($f['date_to'])).'.pdf';
+    $this->_pdf($title,$html,$filename);
+}
 
 public function print_pengeluaran(){
     $f = $this->_parse_filter();

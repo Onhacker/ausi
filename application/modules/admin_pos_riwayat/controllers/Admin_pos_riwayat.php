@@ -100,13 +100,17 @@ class Admin_pos_riwayat extends Admin_Controller {
             $row['id']          = (int)$r->id;
             $row['no']          = '';
             $row['nomor']       = '<span class="badge badge-dark">'.$nomor.'</span>';
+            if ($r->refunded) {
+                $label = $r->refunded >= $grand ? 'Refund penuh' : 'Refund sebagian';
+                $row['nomor'] .= '<br><span class="badge badge-warning">'.$label.'</span>';
+            }
             $row['mode']        = $mode_html;
             $row['meja']        = $meja_html;
             $row['archived_at'] = $arch_html;
             $row['subtotal']    = $subtotal_html;
             $row['grand']       = $grand_html;
             $row['metode']      = $metode_html;
-            $row['can_delete']  = ($mraw === 'cash');
+            $row['can_delete']  = ($mraw === 'cash' && !$r->refunded);
 
             $data[] = $row;
         }
@@ -232,6 +236,16 @@ class Admin_pos_riwayat extends Admin_Controller {
         if (!empty($o->updated_at))  $add('Update',  htmlspecialchars($o->updated_at,ENT_QUOTES,'UTF-8'));
 
         $html .= '</table>';
+
+        $this->load->helper('menu');
+        $refund = $this->db->select_sum('amount')->get_where('pos_refund',['paid_id'=>$id])->row();
+        $balance = $o->grand_total - (int)$refund->amount;
+        if ($refund->amount) {
+            $html .= '<p>Refund Rp '.number_format($refund->amount,0,',','.').' · Sisa Rp '.number_format($balance,0,',','.').'</p>';
+        }
+        if (user_can_mod('admin_refund') && $balance>0 && $o->status==='paid') {
+            $html .= '<a class="btn btn-warning mb-3" href="'.site_url('admin_refund/invoice/'.$id).'">Refund POS</a>';
+        }
 
         // Items
         $html .= '<div class="table-responsive"><table class="table table-sm table-bordered mb-0">';

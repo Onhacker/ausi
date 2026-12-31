@@ -48,7 +48,7 @@
         </tr>
 
         <tr>
-          <td>Pengeluaran</td>
+          <td>Pengeluaran (termasuk refund <?= $idr($sumPen['refund'] ?? 0) ?>)</td>
           <td align="right" style="color:#c62828">-<?= $idr($sumPen['total'] ?? 0) ?></td>
         </tr>
         <tr style="background-color:#f9fafb">

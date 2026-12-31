@@ -300,6 +300,11 @@ if (!function_exists('nav_class')) {
         <span class="emoji" aria-hidden="true">🎁</span><span>Voucher Cafe</span>
       </a>
     <?php endif; ?>
+    <?php if (user_can_mod('admin_refund')): ?>
+      <a id="quick-refund-link" href="<?= site_url('admin_refund') ?>" class="menu-item">
+        <span class="emoji" aria-hidden="true">↩️</span><span>Refund POS</span>
+      </a>
+    <?php endif; ?>
     <?php if (user_can_mod(['admin_pos_riwayat'])): ?>
       <a id="quick-riwayat-caffe-link" href="<?= site_url('admin_pos_riwayat') ?>" class="menu-item">
         <span class="emoji" aria-hidden="true">🧾</span><span>Riwayat Caffe</span>
@@ -559,6 +564,7 @@ if (!function_exists('nav_class')) {
   admin_pengeluaran:     { a: document.getElementById("quick-pengeluaran-link") },
 
   // ===== Riwayat & Laporan =====
+  admin_refund:            { a: document.getElementById("quick-refund-link") },
   admin_pos_riwayat:       { a: document.getElementById("quick-riwayat-caffe-link") },
   admin_riwayat_billiard:  { a: document.getElementById("quick-riwayat-billiard-link") },
   admin_laporan:           { a: document.getElementById("quick-laporan-link") },

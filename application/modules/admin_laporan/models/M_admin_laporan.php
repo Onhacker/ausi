@@ -148,28 +148,33 @@ public function fetch_pos(array $f): array {
     }
 
     public function sum_pengeluaran(array $f): array {
-        $this->db->select('COUNT(*) AS cnt, COALESCE(SUM(jumlah),0) AS total', false)
-                 ->from('pengeluaran');
-        $this->_where_date('tanggal', $f);
-        if (!empty($f['metode']) && $f['metode'] !== 'all'){
-            $this->db->where('LOWER(metode_bayar)', $f['metode']);
-        }
-        if (!empty($f['kategori']) && $f['kategori'] !== 'all'){
-            $this->db->where('kategori', $f['kategori']);
-        }
-        $row = $this->db->get()->row();
-        $count = (int)($row->cnt ?? 0);
-        $total = (int)($row->total ?? 0);
-
+        // Satu agregasi untuk total, rincian kategori dan bagian refund.
+        $this->db->select('kategori, COUNT(*) AS cnt, SUM(jumlah) AS t',false)->from('pengeluaran');
+        $this->_where_date('tanggal',$f);
+        if (!empty($f['metode']) && $f['metode'] !== 'all') $this->db->where('LOWER(metode_bayar)', $f['metode']);
+        if (!empty($f['kategori']) && $f['kategori'] !== 'all') $this->db->where('kategori', $f['kategori']);
+        $count = $total = $refund = 0;
         $by_kategori = [];
-        $this->db->select('kategori, COALESCE(SUM(jumlah),0) AS t', false)
-                 ->from('pengeluaran');
-        $this->_where_date('tanggal', $f)->group_by('kategori');
-        foreach($this->db->get()->result() as $r){
+        foreach ($this->db->group_by('kategori')->get()->result() as $r) {
+            $count += (int)$r->cnt;
+            $total += (int)$r->t;
             $by_kategori[(string)$r->kategori] = (int)$r->t;
+            if (strcasecmp(rtrim($r->kategori),'Refund') === 0) $refund += (int)$r->t;
         }
+        return compact('count','total','by_kategori','refund');
+    }
 
-        return ['count'=>$count,'total'=>$total,'by_kategori'=>$by_kategori];
+    public function fetch_refund(array $f): array {
+        // Satu baris per pengeluaran, termasuk refund manual tanpa invoice POS.
+        $this->db->select('e.nomor,e.tanggal,e.metode_bayar,e.jumlah,e.created_by,e.keterangan,
+            r.id AS refund_id,r.reason,r.status,r.version_no,p.nomor AS invoice,p.id AS paid_id')
+            ->from('pengeluaran e')
+            ->join('pos_refund r','r.expense_id=e.id','left')
+            ->join('pesanan_paid p','p.id=r.paid_id','left')
+            ->where('e.kategori','Refund');
+        $this->_where_date('e.tanggal',$f);
+        if (!empty($f['metode']) && $f['metode'] !== 'all') $this->db->where('LOWER(e.metode_bayar)', $f['metode']);
+        return $this->db->order_by('e.tanggal','ASC')->order_by('e.id','ASC')->get()->result();
     }
 
     public function sum_kurir(array $f): array {

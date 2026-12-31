@@ -661,6 +661,13 @@ private function restore_stok_kategori_3(int $order_id): bool
 
     $this->db->trans_begin();
 
+    $locked = $this->db->query('SELECT status FROM pesanan WHERE id IN ('.implode(',',$ids).') FOR UPDATE')->result();
+    foreach ($locked as $order) {
+        if ($order->status === 'paid') {
+            $this->db->trans_rollback();
+            return false;
+        }
+    }
     foreach ($ids as $id){
         // ✅ RESTORE STOK KHUSUS KATEGORI 3
         $this->restore_stok_kategori_3((int)$id);
@@ -716,6 +723,10 @@ public function bulk_delete(array $ids){
     $this->db->trans_begin();
 
     foreach($ids as $id){
+        if ($this->db->query('SELECT 1 FROM pos_refund r JOIN pesanan_paid p ON p.id=r.paid_id WHERE p.src_id=?',[$id])->num_rows()) {
+            $errors[] = 'Transaksi dengan refund tidak dapat dihapus.';
+            continue;
+        }
         if (!isset($existMap[$id])){
             // ID ini memang tidak ada di tabel pesanan
             $notfound[] = $id;

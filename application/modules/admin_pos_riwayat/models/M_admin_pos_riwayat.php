@@ -40,6 +40,7 @@ class M_admin_pos_riwayat extends CI_Model {
 
     private function _base_q(){
         $this->db->from($this->table);
+        $this->db->select('(SELECT SUM(r.amount) FROM pos_refund r WHERE r.paid_id=pp.id) AS refunded',false);
         $this->db->select('
             pp.id, pp.src_id, pp.nomor, pp.mode,
             pp.meja_kode, pp.meja_nama,
@@ -152,6 +153,7 @@ class M_admin_pos_riwayat extends CI_Model {
 
         $rows = $this->db->select('id, src_id, paid_method')
             ->from('pesanan_paid')
+            ->where('NOT EXISTS (SELECT 1 FROM pos_refund WHERE paid_id=pesanan_paid.id)',null,false)
             ->where_in('id', $ids)
             ->get()
             ->result();

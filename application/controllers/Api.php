@@ -121,6 +121,12 @@ class Api extends MX_Controller {
                 'require' => ['Caffe','admin_pos_riwayat','user'],
             ],
             [
+                'label'   => 'Refund POS',
+                'url'     => site_url('admin_refund'),
+                'icon'    => 'mdi mdi-cash-refund',
+                'require' => ['admin_refund'],
+            ],
+            [
                 'label'   => 'Billiard',
                 'url'     => site_url('admin_riwayat_billiard'),
                 'icon'    => 'mdi mdi-billiards',
@@ -447,6 +453,13 @@ public function get_menu_mobile()
             'url'     => site_url('admin_pos_riwayat'),
             'icon'    => 'mdi mdi-coffee',
             'require' => ['Caffe','admin_pos_riwayat','user'],
+        ],
+        [
+            'id'      => 'admin_refund',
+            'label'   => 'Refund POS',
+            'url'     => site_url('admin_refund'),
+            'icon'    => 'mdi mdi-cash-refund',
+            'require' => ['admin_refund'],
         ],
         [
             'id'      => 'admin_riwayat_billiard',

@@ -255,6 +255,12 @@
       </div> <!-- end row-->
 
       <div class="text-right">
+        <div class="mb-2">Termasuk refund <strong id="sum-refund">Rp 0</strong></div>
+        <?php if (user_can_mod('admin_refund')): ?>
+        <button type="button" class="btn btn-sm btn-outline-warning my-1" id="btn-print-refund">
+          <i class="fe-printer"></i> Cetak Laporan Refund
+        </button>
+        <?php endif ?>
         <button type="button" class="btn btn-sm btn-warning" id="btn-print-peng">
           <i class="fe-printer"></i> Cetak Pengeluaran
         </button>
@@ -551,6 +557,7 @@ function updateSummary(){
       if ($('#sum-pos').length)   animateNumber('#sum-pos',  posTotal,  IDR, 900);
       if ($('#sum-bil').length)   animateNumber('#sum-bil',  bilTotal,  IDR, 900);
        if ($('#sum-total-in').length)animateNumber('#sum-total-in', totalIn,  IDR, 900);
+      animateNumber('#sum-refund', Number(r.pengeluaran.refund || 0), IDR, 900);
       if ($('#sum-peng').length)  animateNumber('#sum-peng', pengTotal, IDR, 900);
       if ($('#sum-laba').length)  animateNumber('#sum-laba', labaTotal, IDR, 900);
       if ($('#sum-kurir').length) animateNumber('#sum-kurir', kurTotal, IDR, 900);
@@ -626,6 +633,9 @@ function updateSummary(){
     });
     $('#btn-print-bil').on('click', function(){
       window.open("<?= site_url('admin_laporan/print_billiard') ?>?"+qs(getParams()), '_blank');
+    });
+    $('#btn-print-refund').on('click', function(){
+      window.open("<?= site_url('admin_laporan/print_refund') ?>?"+qs(getParams()), '_blank');
     });
     $('#btn-print-peng').on('click', function(){
       window.open("<?= site_url('admin_laporan/print_pengeluaran') ?>?"+qs(getParams()), '_blank');
