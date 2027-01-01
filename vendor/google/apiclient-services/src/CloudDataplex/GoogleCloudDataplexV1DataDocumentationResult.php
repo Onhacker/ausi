@@ -17,25 +17,62 @@
 
 namespace Google\Service\CloudDataplex;
 
-class GoogleCloudDataplexV1DataDocumentationResult extends \Google\Collection
+class GoogleCloudDataplexV1DataDocumentationResult extends \Google\Model
 {
-  protected $collection_key = 'queries';
-  protected $queriesType = GoogleCloudDataplexV1DataDocumentationResultQuery::class;
-  protected $queriesDataType = 'array';
+  protected $dataProductResultType = GoogleCloudDataplexV1DataDocumentationResultDataProductResult::class;
+  protected $dataProductResultDataType = '';
+  protected $datasetResultType = GoogleCloudDataplexV1DataDocumentationResultDatasetResult::class;
+  protected $datasetResultDataType = '';
+  protected $tableResultType = GoogleCloudDataplexV1DataDocumentationResultTableResult::class;
+  protected $tableResultDataType = '';
 
   /**
-   * @param GoogleCloudDataplexV1DataDocumentationResultQuery[]
+   * Output only. Insights for a data product.
+   *
+   * @param GoogleCloudDataplexV1DataDocumentationResultDataProductResult $dataProductResult
    */
-  public function setQueries($queries)
+  public function setDataProductResult(GoogleCloudDataplexV1DataDocumentationResultDataProductResult $dataProductResult)
   {
-    $this->queries = $queries;
+    $this->dataProductResult = $dataProductResult;
   }
   /**
-   * @return GoogleCloudDataplexV1DataDocumentationResultQuery[]
+   * @return GoogleCloudDataplexV1DataDocumentationResultDataProductResult
    */
-  public function getQueries()
+  public function getDataProductResult()
   {
-    return $this->queries;
+    return $this->dataProductResult;
+  }
+  /**
+   * Output only. Insights for a Dataset resource.
+   *
+   * @param GoogleCloudDataplexV1DataDocumentationResultDatasetResult $datasetResult
+   */
+  public function setDatasetResult(GoogleCloudDataplexV1DataDocumentationResultDatasetResult $datasetResult)
+  {
+    $this->datasetResult = $datasetResult;
+  }
+  /**
+   * @return GoogleCloudDataplexV1DataDocumentationResultDatasetResult
+   */
+  public function getDatasetResult()
+  {
+    return $this->datasetResult;
+  }
+  /**
+   * Output only. Insights for a Table resource.
+   *
+   * @param GoogleCloudDataplexV1DataDocumentationResultTableResult $tableResult
+   */
+  public function setTableResult(GoogleCloudDataplexV1DataDocumentationResultTableResult $tableResult)
+  {
+    $this->tableResult = $tableResult;
+  }
+  /**
+   * @return GoogleCloudDataplexV1DataDocumentationResultTableResult
+   */
+  public function getTableResult()
+  {
+    return $this->tableResult;
   }
 }
 

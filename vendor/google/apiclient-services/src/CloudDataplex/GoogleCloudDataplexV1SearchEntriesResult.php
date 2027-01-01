@@ -17,11 +17,17 @@
 
 namespace Google\Service\CloudDataplex;
 
-class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Model
+class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Collection
 {
+  protected $collection_key = 'aspectFieldValues';
+  protected $aspectFieldValuesType = GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue::class;
+  protected $aspectFieldValuesDataType = 'array';
   protected $dataplexEntryType = GoogleCloudDataplexV1Entry::class;
   protected $dataplexEntryDataType = '';
   /**
+   * Linked resource name.
+   *
+   * @deprecated
    * @var string
    */
   public $linkedResource;
@@ -29,7 +35,24 @@ class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Model
   protected $snippetsDataType = '';
 
   /**
-   * @param GoogleCloudDataplexV1Entry
+   * Values of the retrievable fields of the aspects of the entry, populated for
+   * semantic search (SearchEntriesRequest.semantic_search set to true).
+   *
+   * @param GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue[] $aspectFieldValues
+   */
+  public function setAspectFieldValues($aspectFieldValues)
+  {
+    $this->aspectFieldValues = $aspectFieldValues;
+  }
+  /**
+   * @return GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue[]
+   */
+  public function getAspectFieldValues()
+  {
+    return $this->aspectFieldValues;
+  }
+  /**
+   * @param GoogleCloudDataplexV1Entry $dataplexEntry
    */
   public function setDataplexEntry(GoogleCloudDataplexV1Entry $dataplexEntry)
   {
@@ -43,13 +66,17 @@ class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Model
     return $this->dataplexEntry;
   }
   /**
-   * @param string
+   * Linked resource name.
+   *
+   * @deprecated
+   * @param string $linkedResource
    */
   public function setLinkedResource($linkedResource)
   {
     $this->linkedResource = $linkedResource;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getLinkedResource()
@@ -57,13 +84,17 @@ class GoogleCloudDataplexV1SearchEntriesResult extends \Google\Model
     return $this->linkedResource;
   }
   /**
-   * @param GoogleCloudDataplexV1SearchEntriesResultSnippets
+   * Snippets.
+   *
+   * @deprecated
+   * @param GoogleCloudDataplexV1SearchEntriesResultSnippets $snippets
    */
   public function setSnippets(GoogleCloudDataplexV1SearchEntriesResultSnippets $snippets)
   {
     $this->snippets = $snippets;
   }
   /**
+   * @deprecated
    * @return GoogleCloudDataplexV1SearchEntriesResultSnippets
    */
   public function getSnippets()

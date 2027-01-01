@@ -20,32 +20,60 @@ namespace Google\Service\Contactcenterinsights;
 class GoogleCloudContactcenterinsightsV1AssessmentRule extends \Google\Model
 {
   /**
+   * If true, apply this rule to conversations. Otherwise, this rule is
+   * inactive.
+   *
    * @var bool
    */
   public $active;
   /**
+   * Output only. The time at which this assessment rule was created.
+   *
    * @var string
    */
   public $createTime;
   /**
+   * Display Name of the assessment rule.
+   *
    * @var string
    */
   public $displayName;
   /**
+   * Identifier. The resource name of the assessment rule. Format:
+   * projects/{project}/locations/{location}/assessmentRules/{assessment_rule}
+   *
    * @var string
    */
   public $name;
   protected $sampleRuleType = GoogleCloudContactcenterinsightsV1SampleRule::class;
   protected $sampleRuleDataType = '';
+  /**
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzi;
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzs;
   protected $scheduleInfoType = GoogleCloudContactcenterinsightsV1ScheduleInfo::class;
   protected $scheduleInfoDataType = '';
   /**
+   * Output only. The most recent time at which this assessment rule was
+   * updated.
+   *
    * @var string
    */
   public $updateTime;
 
   /**
-   * @param bool
+   * If true, apply this rule to conversations. Otherwise, this rule is
+   * inactive.
+   *
+   * @param bool $active
    */
   public function setActive($active)
   {
@@ -59,7 +87,9 @@ class GoogleCloudContactcenterinsightsV1AssessmentRule extends \Google\Model
     return $this->active;
   }
   /**
-   * @param string
+   * Output only. The time at which this assessment rule was created.
+   *
+   * @param string $createTime
    */
   public function setCreateTime($createTime)
   {
@@ -73,7 +103,9 @@ class GoogleCloudContactcenterinsightsV1AssessmentRule extends \Google\Model
     return $this->createTime;
   }
   /**
-   * @param string
+   * Display Name of the assessment rule.
+   *
+   * @param string $displayName
    */
   public function setDisplayName($displayName)
   {
@@ -87,7 +119,10 @@ class GoogleCloudContactcenterinsightsV1AssessmentRule extends \Google\Model
     return $this->displayName;
   }
   /**
-   * @param string
+   * Identifier. The resource name of the assessment rule. Format:
+   * projects/{project}/locations/{location}/assessmentRules/{assessment_rule}
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -101,7 +136,9 @@ class GoogleCloudContactcenterinsightsV1AssessmentRule extends \Google\Model
     return $this->name;
   }
   /**
-   * @param GoogleCloudContactcenterinsightsV1SampleRule
+   * The sample rule for the assessment rule.
+   *
+   * @param GoogleCloudContactcenterinsightsV1SampleRule $sampleRule
    */
   public function setSampleRule(GoogleCloudContactcenterinsightsV1SampleRule $sampleRule)
   {
@@ -115,7 +152,41 @@ class GoogleCloudContactcenterinsightsV1AssessmentRule extends \Google\Model
     return $this->sampleRule;
   }
   /**
-   * @param GoogleCloudContactcenterinsightsV1ScheduleInfo
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @param bool $satisfiesPzi
+   */
+  public function setSatisfiesPzi($satisfiesPzi)
+  {
+    $this->satisfiesPzi = $satisfiesPzi;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzi()
+  {
+    return $this->satisfiesPzi;
+  }
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @param bool $satisfiesPzs
+   */
+  public function setSatisfiesPzs($satisfiesPzs)
+  {
+    $this->satisfiesPzs = $satisfiesPzs;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzs()
+  {
+    return $this->satisfiesPzs;
+  }
+  /**
+   * Schedule info for the assessment rule.
+   *
+   * @param GoogleCloudContactcenterinsightsV1ScheduleInfo $scheduleInfo
    */
   public function setScheduleInfo(GoogleCloudContactcenterinsightsV1ScheduleInfo $scheduleInfo)
   {
@@ -129,7 +200,10 @@ class GoogleCloudContactcenterinsightsV1AssessmentRule extends \Google\Model
     return $this->scheduleInfo;
   }
   /**
-   * @param string
+   * Output only. The most recent time at which this assessment rule was
+   * updated.
+   *
+   * @param string $updateTime
    */
   public function setUpdateTime($updateTime)
   {

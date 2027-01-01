@@ -20,20 +20,35 @@ namespace Google\Service\CloudAlloyDBAdmin;
 class AutomatedBackupPolicy extends \Google\Model
 {
   /**
+   * The length of the time window during which a backup can be taken. If a
+   * backup does not succeed within this time window, it will be canceled and
+   * considered failed. The backup window must be at least 5 minutes long. There
+   * is no upper bound on the window. If not set, it defaults to 1 hour.
+   *
    * @var string
    */
   public $backupWindow;
   /**
+   * Whether automated backups are enabled. Automated backups are disabled by
+   * default; if not set, defaults to false. Must be explicitly set to true to
+   * enable automated backups.
+   *
    * @var bool
    */
   public $enabled;
   protected $encryptionConfigType = EncryptionConfig::class;
   protected $encryptionConfigDataType = '';
   /**
+   * Labels to apply to backups created using this configuration.
+   *
    * @var string[]
    */
   public $labels;
   /**
+   * The location where the backup will be stored. Currently, the only supported
+   * option is to store the backup in the same region as the cluster. If empty,
+   * defaults to the region of the cluster.
+   *
    * @var string
    */
   public $location;
@@ -45,7 +60,12 @@ class AutomatedBackupPolicy extends \Google\Model
   protected $weeklyScheduleDataType = '';
 
   /**
-   * @param string
+   * The length of the time window during which a backup can be taken. If a
+   * backup does not succeed within this time window, it will be canceled and
+   * considered failed. The backup window must be at least 5 minutes long. There
+   * is no upper bound on the window. If not set, it defaults to 1 hour.
+   *
+   * @param string $backupWindow
    */
   public function setBackupWindow($backupWindow)
   {
@@ -59,7 +79,11 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->backupWindow;
   }
   /**
-   * @param bool
+   * Whether automated backups are enabled. Automated backups are disabled by
+   * default; if not set, defaults to false. Must be explicitly set to true to
+   * enable automated backups.
+   *
+   * @param bool $enabled
    */
   public function setEnabled($enabled)
   {
@@ -73,7 +97,11 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->enabled;
   }
   /**
-   * @param EncryptionConfig
+   * Optional. The encryption config can be specified to encrypt the backups
+   * with a customer-managed encryption key (CMEK). When this field is not
+   * specified, the backup will use the cluster's encryption config.
+   *
+   * @param EncryptionConfig $encryptionConfig
    */
   public function setEncryptionConfig(EncryptionConfig $encryptionConfig)
   {
@@ -87,7 +115,9 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->encryptionConfig;
   }
   /**
-   * @param string[]
+   * Labels to apply to backups created using this configuration.
+   *
+   * @param string[] $labels
    */
   public function setLabels($labels)
   {
@@ -101,7 +131,11 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->labels;
   }
   /**
-   * @param string
+   * The location where the backup will be stored. Currently, the only supported
+   * option is to store the backup in the same region as the cluster. If empty,
+   * defaults to the region of the cluster.
+   *
+   * @param string $location
    */
   public function setLocation($location)
   {
@@ -115,7 +149,9 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->location;
   }
   /**
-   * @param QuantityBasedRetention
+   * Quantity-based Backup retention policy to retain recent backups.
+   *
+   * @param QuantityBasedRetention $quantityBasedRetention
    */
   public function setQuantityBasedRetention(QuantityBasedRetention $quantityBasedRetention)
   {
@@ -129,7 +165,9 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->quantityBasedRetention;
   }
   /**
-   * @param TimeBasedRetention
+   * Time-based Backup retention policy.
+   *
+   * @param TimeBasedRetention $timeBasedRetention
    */
   public function setTimeBasedRetention(TimeBasedRetention $timeBasedRetention)
   {
@@ -143,7 +181,9 @@ class AutomatedBackupPolicy extends \Google\Model
     return $this->timeBasedRetention;
   }
   /**
-   * @param WeeklySchedule
+   * Weekly schedule for the Backup.
+   *
+   * @param WeeklySchedule $weeklySchedule
    */
   public function setWeeklySchedule(WeeklySchedule $weeklySchedule)
   {

@@ -20,19 +20,35 @@ namespace Google\Service\DisplayVideo;
 class DigitalContentLabelTargetingOptionDetails extends \Google\Model
 {
   /**
+   * Content label is not specified in this version. This enum is a place holder
+   * for a default value and does not represent a real content rating.
+   */
+  public const CONTENT_RATING_TIER_CONTENT_RATING_TIER_UNSPECIFIED = 'CONTENT_RATING_TIER_UNSPECIFIED';
+  /**
+   * Content that has not been labeled.
+   */
+  public const CONTENT_RATING_TIER_CONTENT_RATING_TIER_UNRATED = 'CONTENT_RATING_TIER_UNRATED';
+  /**
+   * Output only. An enum for the content label brand safety tiers.
+   *
    * @var string
    */
   public $contentRatingTier;
 
   /**
-   * @param string
+   * Output only. An enum for the content label brand safety tiers.
+   *
+   * Accepted values: CONTENT_RATING_TIER_UNSPECIFIED,
+   * CONTENT_RATING_TIER_UNRATED
+   *
+   * @param self::CONTENT_RATING_TIER_* $contentRatingTier
    */
   public function setContentRatingTier($contentRatingTier)
   {
     $this->contentRatingTier = $contentRatingTier;
   }
   /**
-   * @return string
+   * @return self::CONTENT_RATING_TIER_*
    */
   public function getContentRatingTier()
   {

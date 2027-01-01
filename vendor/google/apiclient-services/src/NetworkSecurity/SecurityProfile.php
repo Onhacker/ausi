@@ -20,6 +20,32 @@ namespace Google\Service\NetworkSecurity;
 class SecurityProfile extends \Google\Model
 {
   /**
+   * Profile type not specified.
+   */
+  public const TYPE_PROFILE_TYPE_UNSPECIFIED = 'PROFILE_TYPE_UNSPECIFIED';
+  /**
+   * Profile type for threat prevention.
+   */
+  public const TYPE_THREAT_PREVENTION = 'THREAT_PREVENTION';
+  /**
+   * Profile type for network security out-of-band integration.
+   */
+  public const TYPE_CUSTOM_MIRRORING = 'CUSTOM_MIRRORING';
+  /**
+   * Profile type for network security in-band integration.
+   */
+  public const TYPE_CUSTOM_INTERCEPT = 'CUSTOM_INTERCEPT';
+  /**
+   * Profile type for URL filtering.
+   */
+  public const TYPE_URL_FILTERING = 'URL_FILTERING';
+  /**
+   * Profile type for Advanced malware sandbox (WildFire) analysis.
+   */
+  public const TYPE_WILDFIRE_ANALYSIS = 'WILDFIRE_ANALYSIS';
+  /**
+   * Output only. Resource creation timestamp.
+   *
    * @var string
    */
   public $createTime;
@@ -28,34 +54,59 @@ class SecurityProfile extends \Google\Model
   protected $customMirroringProfileType = CustomMirroringProfile::class;
   protected $customMirroringProfileDataType = '';
   /**
+   * Optional. An optional description of the profile. The maximum length is 512
+   * characters.
+   *
    * @var string
    */
   public $description;
   /**
+   * Output only. This checksum is computed by the server based on the value of
+   * other fields, and may be sent on update and delete requests to ensure the
+   * client has an up-to-date value before proceeding.
+   *
    * @var string
    */
   public $etag;
   /**
+   * Optional. Labels as key-value pairs.
+   *
    * @var string[]
    */
   public $labels;
   /**
+   * Immutable. Identifier. Name of the `SecurityProfile` resource. Format: `org
+   * anizations/{organization}/locations/{location}/securityProfiles/{security_p
+   * rofile}` or `projects/{project}/locations/{location}/securityProfiles/{secu
+   * rity_profile}`.
+   *
    * @var string
    */
   public $name;
   protected $threatPreventionProfileType = ThreatPreventionProfile::class;
   protected $threatPreventionProfileDataType = '';
   /**
+   * Immutable. The single `ProfileType` that the `SecurityProfile` resource
+   * configures.
+   *
    * @var string
    */
   public $type;
   /**
+   * Output only. Last resource update timestamp.
+   *
    * @var string
    */
   public $updateTime;
+  protected $urlFilteringProfileType = UrlFilteringProfile::class;
+  protected $urlFilteringProfileDataType = '';
+  protected $wildfireAnalysisProfileType = WildfireAnalysisProfile::class;
+  protected $wildfireAnalysisProfileDataType = '';
 
   /**
-   * @param string
+   * Output only. Resource creation timestamp.
+   *
+   * @param string $createTime
    */
   public function setCreateTime($createTime)
   {
@@ -69,7 +120,10 @@ class SecurityProfile extends \Google\Model
     return $this->createTime;
   }
   /**
-   * @param CustomInterceptProfile
+   * The custom network security in-band integration configuration for the
+   * `SecurityProfile`.
+   *
+   * @param CustomInterceptProfile $customInterceptProfile
    */
   public function setCustomInterceptProfile(CustomInterceptProfile $customInterceptProfile)
   {
@@ -83,7 +137,10 @@ class SecurityProfile extends \Google\Model
     return $this->customInterceptProfile;
   }
   /**
-   * @param CustomMirroringProfile
+   * The custom network security out-of-band integration configuration for the
+   * `SecurityProfile`.
+   *
+   * @param CustomMirroringProfile $customMirroringProfile
    */
   public function setCustomMirroringProfile(CustomMirroringProfile $customMirroringProfile)
   {
@@ -97,7 +154,10 @@ class SecurityProfile extends \Google\Model
     return $this->customMirroringProfile;
   }
   /**
-   * @param string
+   * Optional. An optional description of the profile. The maximum length is 512
+   * characters.
+   *
+   * @param string $description
    */
   public function setDescription($description)
   {
@@ -111,7 +171,11 @@ class SecurityProfile extends \Google\Model
     return $this->description;
   }
   /**
-   * @param string
+   * Output only. This checksum is computed by the server based on the value of
+   * other fields, and may be sent on update and delete requests to ensure the
+   * client has an up-to-date value before proceeding.
+   *
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -125,7 +189,9 @@ class SecurityProfile extends \Google\Model
     return $this->etag;
   }
   /**
-   * @param string[]
+   * Optional. Labels as key-value pairs.
+   *
+   * @param string[] $labels
    */
   public function setLabels($labels)
   {
@@ -139,7 +205,12 @@ class SecurityProfile extends \Google\Model
     return $this->labels;
   }
   /**
-   * @param string
+   * Immutable. Identifier. Name of the `SecurityProfile` resource. Format: `org
+   * anizations/{organization}/locations/{location}/securityProfiles/{security_p
+   * rofile}` or `projects/{project}/locations/{location}/securityProfiles/{secu
+   * rity_profile}`.
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -153,7 +224,9 @@ class SecurityProfile extends \Google\Model
     return $this->name;
   }
   /**
-   * @param ThreatPreventionProfile
+   * The threat prevention configuration for the `SecurityProfile`.
+   *
+   * @param ThreatPreventionProfile $threatPreventionProfile
    */
   public function setThreatPreventionProfile(ThreatPreventionProfile $threatPreventionProfile)
   {
@@ -167,21 +240,29 @@ class SecurityProfile extends \Google\Model
     return $this->threatPreventionProfile;
   }
   /**
-   * @param string
+   * Immutable. The single `ProfileType` that the `SecurityProfile` resource
+   * configures.
+   *
+   * Accepted values: PROFILE_TYPE_UNSPECIFIED, THREAT_PREVENTION,
+   * CUSTOM_MIRRORING, CUSTOM_INTERCEPT, URL_FILTERING, WILDFIRE_ANALYSIS
+   *
+   * @param self::TYPE_* $type
    */
   public function setType($type)
   {
     $this->type = $type;
   }
   /**
-   * @return string
+   * @return self::TYPE_*
    */
   public function getType()
   {
     return $this->type;
   }
   /**
-   * @param string
+   * Output only. Last resource update timestamp.
+   *
+   * @param string $updateTime
    */
   public function setUpdateTime($updateTime)
   {
@@ -193,6 +274,39 @@ class SecurityProfile extends \Google\Model
   public function getUpdateTime()
   {
     return $this->updateTime;
+  }
+  /**
+   * The URL filtering configuration for the `SecurityProfile`.
+   *
+   * @param UrlFilteringProfile $urlFilteringProfile
+   */
+  public function setUrlFilteringProfile(UrlFilteringProfile $urlFilteringProfile)
+  {
+    $this->urlFilteringProfile = $urlFilteringProfile;
+  }
+  /**
+   * @return UrlFilteringProfile
+   */
+  public function getUrlFilteringProfile()
+  {
+    return $this->urlFilteringProfile;
+  }
+  /**
+   * The Advanced malware sandbox analysis configuration for the
+   * `SecurityProfile`.
+   *
+   * @param WildfireAnalysisProfile $wildfireAnalysisProfile
+   */
+  public function setWildfireAnalysisProfile(WildfireAnalysisProfile $wildfireAnalysisProfile)
+  {
+    $this->wildfireAnalysisProfile = $wildfireAnalysisProfile;
+  }
+  /**
+   * @return WildfireAnalysisProfile
+   */
+  public function getWildfireAnalysisProfile()
+  {
+    return $this->wildfireAnalysisProfile;
   }
 }
 

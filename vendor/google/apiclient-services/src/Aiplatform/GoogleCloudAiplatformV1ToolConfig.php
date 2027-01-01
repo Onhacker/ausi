@@ -21,11 +21,21 @@ class GoogleCloudAiplatformV1ToolConfig extends \Google\Model
 {
   protected $functionCallingConfigType = GoogleCloudAiplatformV1FunctionCallingConfig::class;
   protected $functionCallingConfigDataType = '';
+  /**
+   * Optional. If true, the API response will include the server-side tool calls
+   * and responses within the `Content` message. This allows clients to observe
+   * the server's tool interactions.
+   *
+   * @var bool
+   */
+  public $includeServerSideToolInvocations;
   protected $retrievalConfigType = GoogleCloudAiplatformV1RetrievalConfig::class;
   protected $retrievalConfigDataType = '';
 
   /**
-   * @param GoogleCloudAiplatformV1FunctionCallingConfig
+   * Optional. Function calling config.
+   *
+   * @param GoogleCloudAiplatformV1FunctionCallingConfig $functionCallingConfig
    */
   public function setFunctionCallingConfig(GoogleCloudAiplatformV1FunctionCallingConfig $functionCallingConfig)
   {
@@ -39,7 +49,27 @@ class GoogleCloudAiplatformV1ToolConfig extends \Google\Model
     return $this->functionCallingConfig;
   }
   /**
-   * @param GoogleCloudAiplatformV1RetrievalConfig
+   * Optional. If true, the API response will include the server-side tool calls
+   * and responses within the `Content` message. This allows clients to observe
+   * the server's tool interactions.
+   *
+   * @param bool $includeServerSideToolInvocations
+   */
+  public function setIncludeServerSideToolInvocations($includeServerSideToolInvocations)
+  {
+    $this->includeServerSideToolInvocations = $includeServerSideToolInvocations;
+  }
+  /**
+   * @return bool
+   */
+  public function getIncludeServerSideToolInvocations()
+  {
+    return $this->includeServerSideToolInvocations;
+  }
+  /**
+   * Optional. Retrieval config.
+   *
+   * @param GoogleCloudAiplatformV1RetrievalConfig $retrievalConfig
    */
   public function setRetrievalConfig(GoogleCloudAiplatformV1RetrievalConfig $retrievalConfig)
   {

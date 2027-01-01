@@ -20,20 +20,54 @@ namespace Google\Service\YouTube;
 class InvideoTiming extends \Google\Model
 {
   /**
+   * The `offsetMs` value specifies a time offset from the start of the video.
+   */
+  public const TYPE_offsetFromStart = 'offsetFromStart';
+  /**
+   * The `offsetMs` value specifies a time offset from the end of the video.
+   */
+  public const TYPE_offsetFromEnd = 'offsetFromEnd';
+  /**
+   * The length of time, in milliseconds, that the watermark image displays. If
+   * specified, the value must be at least `1000` milliseconds, and when `type`
+   * is `offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If omitted,
+   * the watermark remains visible until the end of the video. If the video has
+   * end screens, the watermark is hidden before they appear, even when
+   * `durationMs` is set.
+   *
    * @var string
    */
   public $durationMs;
   /**
+   * Required. The time offset, in milliseconds, that determines when the
+   * watermark image appears during video playback. Depending on `type`, this
+   * value represents an offset from the start (`offsetFromStart`) or end
+   * (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`, `offsetMs`
+   * must be at least `1000` milliseconds.
+   *
    * @var string
    */
   public $offsetMs;
   /**
+   * Required. The timing method that determines when the watermark image
+   * appears during video playback. If the value is `offsetFromStart`,
+   * `offsetMs` represents an offset from the start of the video. If the value
+   * is `offsetFromEnd`, `offsetMs` represents an offset from the end of the
+   * video.
+   *
    * @var string
    */
   public $type;
 
   /**
-   * @param string
+   * The length of time, in milliseconds, that the watermark image displays. If
+   * specified, the value must be at least `1000` milliseconds, and when `type`
+   * is `offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If omitted,
+   * the watermark remains visible until the end of the video. If the video has
+   * end screens, the watermark is hidden before they appear, even when
+   * `durationMs` is set.
+   *
+   * @param string $durationMs
    */
   public function setDurationMs($durationMs)
   {
@@ -47,7 +81,13 @@ class InvideoTiming extends \Google\Model
     return $this->durationMs;
   }
   /**
-   * @param string
+   * Required. The time offset, in milliseconds, that determines when the
+   * watermark image appears during video playback. Depending on `type`, this
+   * value represents an offset from the start (`offsetFromStart`) or end
+   * (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`, `offsetMs`
+   * must be at least `1000` milliseconds.
+   *
+   * @param string $offsetMs
    */
   public function setOffsetMs($offsetMs)
   {
@@ -61,14 +101,22 @@ class InvideoTiming extends \Google\Model
     return $this->offsetMs;
   }
   /**
-   * @param string
+   * Required. The timing method that determines when the watermark image
+   * appears during video playback. If the value is `offsetFromStart`,
+   * `offsetMs` represents an offset from the start of the video. If the value
+   * is `offsetFromEnd`, `offsetMs` represents an offset from the end of the
+   * video.
+   *
+   * Accepted values: offsetFromStart, offsetFromEnd
+   *
+   * @param self::TYPE_* $type
    */
   public function setType($type)
   {
     $this->type = $type;
   }
   /**
-   * @return string
+   * @return self::TYPE_*
    */
   public function getType()
   {

@@ -19,6 +19,10 @@ namespace Google\Service\SecurityCommandCenter;
 
 class GoogleCloudSecuritycenterV2NotificationMessage extends \Google\Model
 {
+  /**
+   * @var bool
+   */
+  public $deletedFinding;
   protected $findingType = GoogleCloudSecuritycenterV2Finding::class;
   protected $findingDataType = '';
   /**
@@ -29,7 +33,21 @@ class GoogleCloudSecuritycenterV2NotificationMessage extends \Google\Model
   protected $resourceDataType = '';
 
   /**
-   * @param GoogleCloudSecuritycenterV2Finding
+   * @param bool $deletedFinding
+   */
+  public function setDeletedFinding($deletedFinding)
+  {
+    $this->deletedFinding = $deletedFinding;
+  }
+  /**
+   * @return bool
+   */
+  public function getDeletedFinding()
+  {
+    return $this->deletedFinding;
+  }
+  /**
+   * @param GoogleCloudSecuritycenterV2Finding $finding
    */
   public function setFinding(GoogleCloudSecuritycenterV2Finding $finding)
   {
@@ -43,7 +61,7 @@ class GoogleCloudSecuritycenterV2NotificationMessage extends \Google\Model
     return $this->finding;
   }
   /**
-   * @param string
+   * @param string $notificationConfigName
    */
   public function setNotificationConfigName($notificationConfigName)
   {
@@ -57,7 +75,7 @@ class GoogleCloudSecuritycenterV2NotificationMessage extends \Google\Model
     return $this->notificationConfigName;
   }
   /**
-   * @param GoogleCloudSecuritycenterV2Resource
+   * @param GoogleCloudSecuritycenterV2Resource $resource
    */
   public function setResource(GoogleCloudSecuritycenterV2Resource $resource)
   {

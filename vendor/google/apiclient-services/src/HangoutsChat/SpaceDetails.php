@@ -19,17 +19,49 @@ namespace Google\Service\HangoutsChat;
 
 class SpaceDetails extends \Google\Model
 {
+  protected $avatarType = Avatar::class;
+  protected $avatarDataType = '';
   /**
+   * Optional. A description of the space. For example, describe the space's
+   * discussion topic, functional purpose, or participants. Supports up to 4,096
+   * characters.
+   *
    * @var string
    */
   public $description;
   /**
+   * Optional. The space's rules, expectations, and etiquette. Supports up to
+   * 5,000 characters.
+   *
    * @var string
    */
   public $guidelines;
 
   /**
-   * @param string
+   * Optional. An avatar that displays next to the space's display name. Only
+   * supported for spaces where `spaceType` is `SPACE`. When unset, Google Chat
+   * displays a default monogram. Only Unicode emojis are supported; custom
+   * emoji avatars aren't supported.
+   *
+   * @param Avatar $avatar
+   */
+  public function setAvatar(Avatar $avatar)
+  {
+    $this->avatar = $avatar;
+  }
+  /**
+   * @return Avatar
+   */
+  public function getAvatar()
+  {
+    return $this->avatar;
+  }
+  /**
+   * Optional. A description of the space. For example, describe the space's
+   * discussion topic, functional purpose, or participants. Supports up to 4,096
+   * characters.
+   *
+   * @param string $description
    */
   public function setDescription($description)
   {
@@ -43,7 +75,10 @@ class SpaceDetails extends \Google\Model
     return $this->description;
   }
   /**
-   * @param string
+   * Optional. The space's rules, expectations, and etiquette. Supports up to
+   * 5,000 characters.
+   *
+   * @param string $guidelines
    */
   public function setGuidelines($guidelines)
   {

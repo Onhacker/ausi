@@ -23,8 +23,8 @@ use Google\Client;
  * Service definition for FirebaseDataConnect (v1).
  *
  * <p>
- * Firebase Data Connect is a relational database service for mobile and web
- * apps that lets you build and scale using a fully-managed PostgreSQL database
+ * Firebase SQL Connect is a relational database service for mobile and web apps
+ * that lets you build and scale using a fully-managed PostgreSQL database
  * powered by Cloud SQL. The REST API lets developers manage the connections to
  * their database, change the schema of their database, and query the database.</p>
  *
@@ -45,6 +45,8 @@ class FirebaseDataConnect extends \Google\Service
   public $projects_locations_operations;
   public $projects_locations_services;
   public $projects_locations_services_connectors;
+  public $projects_locations_services_postgrest;
+  public $projects_locations_services_postgrest_rpc;
   public $projects_locations_services_schemas;
   public $rootUrlTemplate;
 
@@ -169,6 +171,10 @@ class FirebaseDataConnect extends \Google\Service
                   'location' => 'query',
                   'type' => 'string',
                 ],
+                'returnPartialSuccess' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
               ],
             ],
           ]
@@ -252,9 +258,39 @@ class FirebaseDataConnect extends \Google\Service
                   'required' => true,
                 ],
               ],
+            ],'generateQuery' => [
+              'path' => 'v1/{+name}:generateQuery',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'generateSchema' => [
+              'path' => 'v1/{+name}:generateSchema',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
             ],'get' => [
               'path' => 'v1/{+name}',
               'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'introspectGraphql' => [
+              'path' => 'v1/{+name}:introspectGraphql',
+              'httpMethod' => 'POST',
               'parameters' => [
                 'name' => [
                   'location' => 'path',
@@ -406,6 +442,26 @@ class FirebaseDataConnect extends \Google\Service
                   'required' => true,
                 ],
               ],
+            ],'impersonateMutation' => [
+              'path' => 'v1/{+name}:impersonateMutation',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'impersonateQuery' => [
+              'path' => 'v1/{+name}:impersonateQuery',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
             ],'list' => [
               'path' => 'v1/{+parent}/connectors',
               'httpMethod' => 'GET',
@@ -456,6 +512,131 @@ class FirebaseDataConnect extends \Google\Service
                 'validateOnly' => [
                   'location' => 'query',
                   'type' => 'boolean',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_services_postgrest = new FirebaseDataConnect\Resource\ProjectsLocationsServicesPostgrest(
+        $this,
+        $this->serviceName,
+        'postgrest',
+        [
+          'methods' => [
+            'postgrestDelete' => [
+              'path' => 'v1/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'firebasedataconnectService' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firebasedataconnectTable' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'postgrestInsert' => [
+              'path' => 'v1/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'firebasedataconnectService' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firebasedataconnectTable' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'postgrestSelect' => [
+              'path' => 'v1/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'firebasedataconnectService' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firebasedataconnectTable' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'postgrestUpdate' => [
+              'path' => 'v1/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'firebasedataconnectService' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firebasedataconnectTable' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'postgrestUpsert' => [
+              'path' => 'v1/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}',
+              'httpMethod' => 'PUT',
+              'parameters' => [
+                'firebasedataconnectService' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firebasedataconnectTable' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_services_postgrest_rpc = new FirebaseDataConnect\Resource\ProjectsLocationsServicesPostgrestRpc(
+        $this,
+        $this->serviceName,
+        'rpc',
+        [
+          'methods' => [
+            'postgrestCallFunction' => [
+              'path' => 'v1/{+firebasedataconnectService}/postgrest/rpc/{+firebasedataconnectFunction}',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'firebasedataconnectService' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firebasedataconnectFunction' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'postgrestQueryFunction' => [
+              'path' => 'v1/{+firebasedataconnectService}/postgrest/rpc/{+firebasedataconnectFunction}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'firebasedataconnectService' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firebasedataconnectFunction' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],
@@ -554,6 +735,16 @@ class FirebaseDataConnect extends \Google\Service
                 'pageToken' => [
                   'location' => 'query',
                   'type' => 'string',
+                ],
+              ],
+            ],'migrate' => [
+              'path' => 'v1/{+name}:migrate',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],'patch' => [

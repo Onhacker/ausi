@@ -76,8 +76,8 @@ class Search extends \Google\Service\Resource
    * @opt_param string safeSearch Indicates whether the search results should
    * include restricted content as well as standard content.
    * @opt_param string topicId Restrict results to a particular topic.
-   * @opt_param string type Restrict results to a particular set of resource types
-   * from One Platform.
+   * @opt_param string type Restrict results to a particular set of resource
+   * types.
    * @opt_param string videoCaption Filter on the presence of captions on the
    * videos.
    * @opt_param string videoCategoryId Filter on videos in a specific category.

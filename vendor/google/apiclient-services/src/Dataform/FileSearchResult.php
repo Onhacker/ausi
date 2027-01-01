@@ -20,12 +20,16 @@ namespace Google\Service\Dataform;
 class FileSearchResult extends \Google\Model
 {
   /**
+   * File system path relative to the file tree root.
+   *
    * @var string
    */
   public $path;
 
   /**
-   * @param string
+   * File system path relative to the file tree root.
+   *
+   * @param string $path
    */
   public function setPath($path)
   {

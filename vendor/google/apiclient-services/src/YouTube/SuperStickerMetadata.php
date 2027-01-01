@@ -20,20 +20,40 @@ namespace Google\Service\YouTube;
 class SuperStickerMetadata extends \Google\Model
 {
   /**
+   * Internationalized alt text that describes the sticker image and any
+   * animation associated with it. The `altTextLanguage` field identifies the
+   * language of this text. Set the `hl` request parameter to retrieve the text
+   * in a specific language.
+   *
    * @var string
    */
   public $altText;
   /**
+   * Specifies the localization language in which `altText` is returned. The
+   * value is derived from the `hl` request parameter.
+   *
    * @var string
    */
   public $altTextLanguage;
   /**
+   * Unique identifier of the Super Sticker. This is a shorter form of `altText`
+   * that includes the pack name and a recognizable characteristic of the
+   * sticker. The sticker image is displayed in YouTube live chat, and the image
+   * URL isn't available through the API. For reference, see the [Super Sticker
+   * ID to URL mapping CSV](https://youtube.googleapis.com/super_stickers/sticke
+   * r_ids_to_urls.csv).
+   *
    * @var string
    */
   public $stickerId;
 
   /**
-   * @param string
+   * Internationalized alt text that describes the sticker image and any
+   * animation associated with it. The `altTextLanguage` field identifies the
+   * language of this text. Set the `hl` request parameter to retrieve the text
+   * in a specific language.
+   *
+   * @param string $altText
    */
   public function setAltText($altText)
   {
@@ -47,7 +67,10 @@ class SuperStickerMetadata extends \Google\Model
     return $this->altText;
   }
   /**
-   * @param string
+   * Specifies the localization language in which `altText` is returned. The
+   * value is derived from the `hl` request parameter.
+   *
+   * @param string $altTextLanguage
    */
   public function setAltTextLanguage($altTextLanguage)
   {
@@ -61,7 +84,14 @@ class SuperStickerMetadata extends \Google\Model
     return $this->altTextLanguage;
   }
   /**
-   * @param string
+   * Unique identifier of the Super Sticker. This is a shorter form of `altText`
+   * that includes the pack name and a recognizable characteristic of the
+   * sticker. The sticker image is displayed in YouTube live chat, and the image
+   * URL isn't available through the API. For reference, see the [Super Sticker
+   * ID to URL mapping CSV](https://youtube.googleapis.com/super_stickers/sticke
+   * r_ids_to_urls.csv).
+   *
+   * @param string $stickerId
    */
   public function setStickerId($stickerId)
   {

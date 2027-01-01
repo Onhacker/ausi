@@ -20,22 +20,38 @@ namespace Google\Service\DisplayVideo;
 class AudioAd extends \Google\Model
 {
   /**
+   * The webpage address that appears with the ad.
+   *
    * @var string
    */
   public $displayUrl;
   /**
+   * The URL address of the webpage that people reach after they click the ad.
+   *
    * @var string
    */
   public $finalUrl;
   /**
+   * The URL address loaded in the background for tracking purposes. In v4 and
+   * earlier, this field represents the tracking URL specified by the user
+   * manually. This can be found at userSpecifiedTrackingUrl in v5.
+   *
    * @var string
    */
   public $trackingUrl;
+  /**
+   * Optional. The tracking URL specified by the user manually.
+   *
+   * @var string
+   */
+  public $userSpecifiedTrackingUrl;
   protected $videoType = YoutubeVideoDetails::class;
   protected $videoDataType = '';
 
   /**
-   * @param string
+   * The webpage address that appears with the ad.
+   *
+   * @param string $displayUrl
    */
   public function setDisplayUrl($displayUrl)
   {
@@ -49,7 +65,9 @@ class AudioAd extends \Google\Model
     return $this->displayUrl;
   }
   /**
-   * @param string
+   * The URL address of the webpage that people reach after they click the ad.
+   *
+   * @param string $finalUrl
    */
   public function setFinalUrl($finalUrl)
   {
@@ -63,7 +81,11 @@ class AudioAd extends \Google\Model
     return $this->finalUrl;
   }
   /**
-   * @param string
+   * The URL address loaded in the background for tracking purposes. In v4 and
+   * earlier, this field represents the tracking URL specified by the user
+   * manually. This can be found at userSpecifiedTrackingUrl in v5.
+   *
+   * @param string $trackingUrl
    */
   public function setTrackingUrl($trackingUrl)
   {
@@ -77,7 +99,25 @@ class AudioAd extends \Google\Model
     return $this->trackingUrl;
   }
   /**
-   * @param YoutubeVideoDetails
+   * Optional. The tracking URL specified by the user manually.
+   *
+   * @param string $userSpecifiedTrackingUrl
+   */
+  public function setUserSpecifiedTrackingUrl($userSpecifiedTrackingUrl)
+  {
+    $this->userSpecifiedTrackingUrl = $userSpecifiedTrackingUrl;
+  }
+  /**
+   * @return string
+   */
+  public function getUserSpecifiedTrackingUrl()
+  {
+    return $this->userSpecifiedTrackingUrl;
+  }
+  /**
+   * The YouTube video of the ad.
+   *
+   * @param YoutubeVideoDetails $video
    */
   public function setVideo(YoutubeVideoDetails $video)
   {

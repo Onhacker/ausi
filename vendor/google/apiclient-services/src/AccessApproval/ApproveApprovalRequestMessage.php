@@ -20,12 +20,18 @@ namespace Google\Service\AccessApproval;
 class ApproveApprovalRequestMessage extends \Google\Model
 {
   /**
+   * The expiration time of this approval.
+   *
    * @var string
    */
   public $expireTime;
+  protected $permissionRulesType = DataAccessPermissionRules::class;
+  protected $permissionRulesDataType = '';
 
   /**
-   * @param string
+   * The expiration time of this approval.
+   *
+   * @param string $expireTime
    */
   public function setExpireTime($expireTime)
   {
@@ -37,6 +43,23 @@ class ApproveApprovalRequestMessage extends \Google\Model
   public function getExpireTime()
   {
     return $this->expireTime;
+  }
+  /**
+   * Optional. The set of data access permission rules (e.g., metadata/customer
+   * data read/write) to apply to the approval.
+   *
+   * @param DataAccessPermissionRules $permissionRules
+   */
+  public function setPermissionRules(DataAccessPermissionRules $permissionRules)
+  {
+    $this->permissionRules = $permissionRules;
+  }
+  /**
+   * @return DataAccessPermissionRules
+   */
+  public function getPermissionRules()
+  {
+    return $this->permissionRules;
   }
 }
 

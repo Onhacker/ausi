@@ -20,28 +20,51 @@ namespace Google\Service\YouTube;
 class VideoStatistics extends \Google\Model
 {
   /**
+   * The number of comments for the video.
+   *
    * @var string
    */
   public $commentCount;
   /**
+   * The number of users who have indicated that they disliked the video by
+   * giving it a negative rating. The `statistics.dislikeCount` property was
+   * made private as of December 13, 2021. This property is included in an API
+   * response only if the API request is authenticated by the video owner. See
+   * the [revision history](https://developers.google.com/youtube/data/revision_
+   * history#release_notes_12_15_2021) for details.
+   *
    * @var string
    */
   public $dislikeCount;
   /**
+   * Deprecated: Effective August 28, 2015, the property value is always `0`.
+   *
+   * @deprecated
    * @var string
    */
   public $favoriteCount;
   /**
+   * The number of users who have indicated that they liked the video by giving
+   * it a positive rating.
+   *
    * @var string
    */
   public $likeCount;
   /**
+   * The number of times the video has been viewed. For all video formats (long-
+   * form, Live, and Shorts), `viewCount` counts views the moment a video begins
+   * to play (includes autoplay, hold the pointer over, and click/tap to play).
+   * For all video formats (long-form, Live, and Shorts), `viewCount` includes
+   * co-views when multiple people watch together on a television screen.
+   *
    * @var string
    */
   public $viewCount;
 
   /**
-   * @param string
+   * The number of comments for the video.
+   *
+   * @param string $commentCount
    */
   public function setCommentCount($commentCount)
   {
@@ -55,7 +78,14 @@ class VideoStatistics extends \Google\Model
     return $this->commentCount;
   }
   /**
-   * @param string
+   * The number of users who have indicated that they disliked the video by
+   * giving it a negative rating. The `statistics.dislikeCount` property was
+   * made private as of December 13, 2021. This property is included in an API
+   * response only if the API request is authenticated by the video owner. See
+   * the [revision history](https://developers.google.com/youtube/data/revision_
+   * history#release_notes_12_15_2021) for details.
+   *
+   * @param string $dislikeCount
    */
   public function setDislikeCount($dislikeCount)
   {
@@ -69,13 +99,17 @@ class VideoStatistics extends \Google\Model
     return $this->dislikeCount;
   }
   /**
-   * @param string
+   * Deprecated: Effective August 28, 2015, the property value is always `0`.
+   *
+   * @deprecated
+   * @param string $favoriteCount
    */
   public function setFavoriteCount($favoriteCount)
   {
     $this->favoriteCount = $favoriteCount;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getFavoriteCount()
@@ -83,7 +117,10 @@ class VideoStatistics extends \Google\Model
     return $this->favoriteCount;
   }
   /**
-   * @param string
+   * The number of users who have indicated that they liked the video by giving
+   * it a positive rating.
+   *
+   * @param string $likeCount
    */
   public function setLikeCount($likeCount)
   {
@@ -97,7 +134,13 @@ class VideoStatistics extends \Google\Model
     return $this->likeCount;
   }
   /**
-   * @param string
+   * The number of times the video has been viewed. For all video formats (long-
+   * form, Live, and Shorts), `viewCount` counts views the moment a video begins
+   * to play (includes autoplay, hold the pointer over, and click/tap to play).
+   * For all video formats (long-form, Live, and Shorts), `viewCount` includes
+   * co-views when multiple people watch together on a television screen.
+   *
+   * @param string $viewCount
    */
   public function setViewCount($viewCount)
   {

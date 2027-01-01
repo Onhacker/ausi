@@ -20,6 +20,41 @@ namespace Google\Service\CloudRedis;
 class ClusterWeeklyMaintenanceWindow extends \Google\Model
 {
   /**
+   * The day of the week is unspecified.
+   */
+  public const DAY_DAY_OF_WEEK_UNSPECIFIED = 'DAY_OF_WEEK_UNSPECIFIED';
+  /**
+   * Monday
+   */
+  public const DAY_MONDAY = 'MONDAY';
+  /**
+   * Tuesday
+   */
+  public const DAY_TUESDAY = 'TUESDAY';
+  /**
+   * Wednesday
+   */
+  public const DAY_WEDNESDAY = 'WEDNESDAY';
+  /**
+   * Thursday
+   */
+  public const DAY_THURSDAY = 'THURSDAY';
+  /**
+   * Friday
+   */
+  public const DAY_FRIDAY = 'FRIDAY';
+  /**
+   * Saturday
+   */
+  public const DAY_SATURDAY = 'SATURDAY';
+  /**
+   * Sunday
+   */
+  public const DAY_SUNDAY = 'SUNDAY';
+  /**
+   * Optional. The day of the week for the maintenance window. This field is
+   * required. You can't use `DAY_OF_WEEK_UNSPECIFIED`.
+   *
    * @var string
    */
   public $day;
@@ -27,21 +62,30 @@ class ClusterWeeklyMaintenanceWindow extends \Google\Model
   protected $startTimeDataType = '';
 
   /**
-   * @param string
+   * Optional. The day of the week for the maintenance window. This field is
+   * required. You can't use `DAY_OF_WEEK_UNSPECIFIED`.
+   *
+   * Accepted values: DAY_OF_WEEK_UNSPECIFIED, MONDAY, TUESDAY, WEDNESDAY,
+   * THURSDAY, FRIDAY, SATURDAY, SUNDAY
+   *
+   * @param self::DAY_* $day
    */
   public function setDay($day)
   {
     $this->day = $day;
   }
   /**
-   * @return string
+   * @return self::DAY_*
    */
   public function getDay()
   {
     return $this->day;
   }
   /**
-   * @param TimeOfDay
+   * Optional. The start time of the maintenance window in UTC. When you specify
+   * a maintenance window, `start_time` is required.
+   *
+   * @param TimeOfDay $startTime
    */
   public function setStartTime(TimeOfDay $startTime)
   {

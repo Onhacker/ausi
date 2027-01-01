@@ -20,38 +20,110 @@ namespace Google\Service\YouTube;
 class VideoProcessingDetails extends \Google\Model
 {
   /**
+   * File delivery has failed.
+   */
+  public const PROCESSING_FAILURE_REASON_uploadFailed = 'uploadFailed';
+  /**
+   * Content transcoding has failed.
+   */
+  public const PROCESSING_FAILURE_REASON_transcodeFailed = 'transcodeFailed';
+  /**
+   * Video could not be sent to streamers.
+   */
+  public const PROCESSING_FAILURE_REASON_streamingFailed = 'streamingFailed';
+  /**
+   * Some other processing component has failed.
+   */
+  public const PROCESSING_FAILURE_REASON_other = 'other';
+  /**
+   * Video is being processed.
+   */
+  public const PROCESSING_STATUS_processing = 'processing';
+  /**
+   * Video has been successfully processed.
+   */
+  public const PROCESSING_STATUS_succeeded = 'succeeded';
+  /**
+   * Video processing has failed.
+   */
+  public const PROCESSING_STATUS_failed = 'failed';
+  /**
+   * Processing information is no longer available.
+   */
+  public const PROCESSING_STATUS_terminated = 'terminated';
+  /**
+   * Indicates whether video editing suggestions, which might improve video
+   * quality or the playback experience, are available for the video. Valid
+   * values are `available` and `inProgress` (omitted if `processingStatus` is
+   * `terminated`). You can retrieve these suggestions by requesting the
+   * `suggestions` part in your `videos.list` request.
+   *
    * @var string
    */
   public $editorSuggestionsAvailability;
   /**
+   * Indicates whether file details are available for the uploaded video. Valid
+   * values are `available` and `inProgress` (omitted if `processingStatus` is
+   * `terminated`). You can retrieve a video's file details by requesting the
+   * `fileDetails` part in your `videos.list` request.
+   *
    * @var string
    */
   public $fileDetailsAvailability;
   /**
+   * The reason that YouTube failed to process the video. This property has a
+   * value only if the `processingStatus` property's value is `failed`.
+   *
    * @var string
    */
   public $processingFailureReason;
   /**
+   * Indicates whether the video processing engine has generated suggestions
+   * that might improve YouTube's ability to process the video, warnings that
+   * explain video processing problems, or errors that cause video processing
+   * problems. Valid values are `available` and `inProgress` (omitted if
+   * `processingStatus` is `terminated`). You can retrieve these suggestions by
+   * requesting the `suggestions` part in your `videos.list` request.
+   *
    * @var string
    */
   public $processingIssuesAvailability;
   protected $processingProgressType = VideoProcessingDetailsProcessingProgress::class;
   protected $processingProgressDataType = '';
   /**
+   * The video's processing status. This value indicates whether YouTube was
+   * able to process the video or if the video is still being processed.
+   *
    * @var string
    */
   public $processingStatus;
   /**
+   * Indicates whether keyword (tag) suggestions are available for the video.
+   * Valid values are `available` and `inProgress` (omitted if
+   * `processingStatus` is `terminated`). Tags can be added to a video's
+   * metadata to make it easier for other users to find the video. You can
+   * retrieve these suggestions by requesting the `suggestions` part in your
+   * `videos.list` request.
+   *
    * @var string
    */
   public $tagSuggestionsAvailability;
   /**
+   * Indicates whether thumbnail images have been generated for the video. Valid
+   * values are `available`, `inProgress`, and `notAvailable`.
+   *
    * @var string
    */
   public $thumbnailsAvailability;
 
   /**
-   * @param string
+   * Indicates whether video editing suggestions, which might improve video
+   * quality or the playback experience, are available for the video. Valid
+   * values are `available` and `inProgress` (omitted if `processingStatus` is
+   * `terminated`). You can retrieve these suggestions by requesting the
+   * `suggestions` part in your `videos.list` request.
+   *
+   * @param string $editorSuggestionsAvailability
    */
   public function setEditorSuggestionsAvailability($editorSuggestionsAvailability)
   {
@@ -65,7 +137,12 @@ class VideoProcessingDetails extends \Google\Model
     return $this->editorSuggestionsAvailability;
   }
   /**
-   * @param string
+   * Indicates whether file details are available for the uploaded video. Valid
+   * values are `available` and `inProgress` (omitted if `processingStatus` is
+   * `terminated`). You can retrieve a video's file details by requesting the
+   * `fileDetails` part in your `videos.list` request.
+   *
+   * @param string $fileDetailsAvailability
    */
   public function setFileDetailsAvailability($fileDetailsAvailability)
   {
@@ -79,21 +156,33 @@ class VideoProcessingDetails extends \Google\Model
     return $this->fileDetailsAvailability;
   }
   /**
-   * @param string
+   * The reason that YouTube failed to process the video. This property has a
+   * value only if the `processingStatus` property's value is `failed`.
+   *
+   * Accepted values: uploadFailed, transcodeFailed, streamingFailed, other
+   *
+   * @param self::PROCESSING_FAILURE_REASON_* $processingFailureReason
    */
   public function setProcessingFailureReason($processingFailureReason)
   {
     $this->processingFailureReason = $processingFailureReason;
   }
   /**
-   * @return string
+   * @return self::PROCESSING_FAILURE_REASON_*
    */
   public function getProcessingFailureReason()
   {
     return $this->processingFailureReason;
   }
   /**
-   * @param string
+   * Indicates whether the video processing engine has generated suggestions
+   * that might improve YouTube's ability to process the video, warnings that
+   * explain video processing problems, or errors that cause video processing
+   * problems. Valid values are `available` and `inProgress` (omitted if
+   * `processingStatus` is `terminated`). You can retrieve these suggestions by
+   * requesting the `suggestions` part in your `videos.list` request.
+   *
+   * @param string $processingIssuesAvailability
    */
   public function setProcessingIssuesAvailability($processingIssuesAvailability)
   {
@@ -107,7 +196,11 @@ class VideoProcessingDetails extends \Google\Model
     return $this->processingIssuesAvailability;
   }
   /**
-   * @param VideoProcessingDetailsProcessingProgress
+   * The `processingProgress` object contains information about the progress
+   * YouTube has made in processing the video. The values are relevant only if
+   * the video's processing status is `processing`.
+   *
+   * @param VideoProcessingDetailsProcessingProgress $processingProgress
    */
   public function setProcessingProgress(VideoProcessingDetailsProcessingProgress $processingProgress)
   {
@@ -121,21 +214,33 @@ class VideoProcessingDetails extends \Google\Model
     return $this->processingProgress;
   }
   /**
-   * @param string
+   * The video's processing status. This value indicates whether YouTube was
+   * able to process the video or if the video is still being processed.
+   *
+   * Accepted values: processing, succeeded, failed, terminated
+   *
+   * @param self::PROCESSING_STATUS_* $processingStatus
    */
   public function setProcessingStatus($processingStatus)
   {
     $this->processingStatus = $processingStatus;
   }
   /**
-   * @return string
+   * @return self::PROCESSING_STATUS_*
    */
   public function getProcessingStatus()
   {
     return $this->processingStatus;
   }
   /**
-   * @param string
+   * Indicates whether keyword (tag) suggestions are available for the video.
+   * Valid values are `available` and `inProgress` (omitted if
+   * `processingStatus` is `terminated`). Tags can be added to a video's
+   * metadata to make it easier for other users to find the video. You can
+   * retrieve these suggestions by requesting the `suggestions` part in your
+   * `videos.list` request.
+   *
+   * @param string $tagSuggestionsAvailability
    */
   public function setTagSuggestionsAvailability($tagSuggestionsAvailability)
   {
@@ -149,7 +254,10 @@ class VideoProcessingDetails extends \Google\Model
     return $this->tagSuggestionsAvailability;
   }
   /**
-   * @param string
+   * Indicates whether thumbnail images have been generated for the video. Valid
+   * values are `available`, `inProgress`, and `notAvailable`.
+   *
+   * @param string $thumbnailsAvailability
    */
   public function setThumbnailsAvailability($thumbnailsAvailability)
   {

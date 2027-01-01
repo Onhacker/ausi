@@ -20,28 +20,57 @@ namespace Google\Service\YouTube;
 class IngestionInfo extends \Google\Model
 {
   /**
+   * Output only. The backup ingestion URL that you should use to stream video
+   * to YouTube if you use RTMP, DASH, or HLS. You have the option of
+   * simultaneously streaming the content that you are sending to
+   * `ingestionAddress` to this URL.
+   *
    * @var string
    */
   public $backupIngestionAddress;
   /**
+   * Output only. The primary ingestion URL that you should use to stream video
+   * to YouTube if you use RTMP, DASH, or HLS. You must stream video to this
+   * URL. Depending on which application or tool you use to encode your video
+   * stream, you may need to enter the stream URL and stream name separately or
+   * concatenate them in the format `STREAM_URL/STREAM_NAME`.
+   *
    * @var string
    */
   public $ingestionAddress;
   /**
+   * Output only. The backup ingestion URL that you should use to stream video
+   * to YouTube instead of `backupIngestionAddress` when streaming using RTMPS.
+   * Not applicable to non-RTMP streams.
+   *
    * @var string
    */
   public $rtmpsBackupIngestionAddress;
   /**
+   * Output only. The primary ingestion URL that you should use to stream video
+   * to YouTube instead of `ingestionAddress` when streaming using RTMPS. Not
+   * applicable to non-RTMP streams. Depending on which application or tool you
+   * use to encode your video stream, you may need to enter the stream URL and
+   * stream name separately or concatenate them in the format
+   * `STREAM_URL/STREAM_NAME`.
+   *
    * @var string
    */
   public $rtmpsIngestionAddress;
   /**
+   * Output only. The stream name that YouTube assigns to the video stream.
+   *
    * @var string
    */
   public $streamName;
 
   /**
-   * @param string
+   * Output only. The backup ingestion URL that you should use to stream video
+   * to YouTube if you use RTMP, DASH, or HLS. You have the option of
+   * simultaneously streaming the content that you are sending to
+   * `ingestionAddress` to this URL.
+   *
+   * @param string $backupIngestionAddress
    */
   public function setBackupIngestionAddress($backupIngestionAddress)
   {
@@ -55,7 +84,13 @@ class IngestionInfo extends \Google\Model
     return $this->backupIngestionAddress;
   }
   /**
-   * @param string
+   * Output only. The primary ingestion URL that you should use to stream video
+   * to YouTube if you use RTMP, DASH, or HLS. You must stream video to this
+   * URL. Depending on which application or tool you use to encode your video
+   * stream, you may need to enter the stream URL and stream name separately or
+   * concatenate them in the format `STREAM_URL/STREAM_NAME`.
+   *
+   * @param string $ingestionAddress
    */
   public function setIngestionAddress($ingestionAddress)
   {
@@ -69,7 +104,11 @@ class IngestionInfo extends \Google\Model
     return $this->ingestionAddress;
   }
   /**
-   * @param string
+   * Output only. The backup ingestion URL that you should use to stream video
+   * to YouTube instead of `backupIngestionAddress` when streaming using RTMPS.
+   * Not applicable to non-RTMP streams.
+   *
+   * @param string $rtmpsBackupIngestionAddress
    */
   public function setRtmpsBackupIngestionAddress($rtmpsBackupIngestionAddress)
   {
@@ -83,7 +122,14 @@ class IngestionInfo extends \Google\Model
     return $this->rtmpsBackupIngestionAddress;
   }
   /**
-   * @param string
+   * Output only. The primary ingestion URL that you should use to stream video
+   * to YouTube instead of `ingestionAddress` when streaming using RTMPS. Not
+   * applicable to non-RTMP streams. Depending on which application or tool you
+   * use to encode your video stream, you may need to enter the stream URL and
+   * stream name separately or concatenate them in the format
+   * `STREAM_URL/STREAM_NAME`.
+   *
+   * @param string $rtmpsIngestionAddress
    */
   public function setRtmpsIngestionAddress($rtmpsIngestionAddress)
   {
@@ -97,7 +143,9 @@ class IngestionInfo extends \Google\Model
     return $this->rtmpsIngestionAddress;
   }
   /**
-   * @param string
+   * Output only. The stream name that YouTube assigns to the video stream.
+   *
+   * @param string $streamName
    */
   public function setStreamName($streamName)
   {

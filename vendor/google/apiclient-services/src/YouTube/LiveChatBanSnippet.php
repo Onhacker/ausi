@@ -20,22 +20,51 @@ namespace Google\Service\YouTube;
 class LiveChatBanSnippet extends \Google\Model
 {
   /**
+   * An invalid ban type.
+   */
+  public const TYPE_liveChatBanTypeUnspecified = 'liveChatBanTypeUnspecified';
+  /**
+   * A permanent ban.
+   */
+  public const TYPE_permanent = 'permanent';
+  /**
+   * A temporary ban.
+   */
+  public const TYPE_temporary = 'temporary';
+  /**
+   * Optional. Input only. The duration of the ban, in seconds. Set a value for
+   * this property only if the ban's type is `temporary`; the property is
+   * ignored for `permanent` bans. Acceptable values are up to `86400` (24
+   * hours). The default value is `300` (5 minutes).
+   *
    * @var string
    */
   public $banDurationSeconds;
   protected $bannedUserDetailsType = ChannelProfileDetails::class;
   protected $bannedUserDetailsDataType = '';
   /**
+   * Required. Input only. The live chat to which the ban applies. The live chat
+   * ID associated with a broadcast is returned in the [`liveBroadcast`](https:/
+   * /developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts)
+   * resource's `snippet.liveChatId` property.
+   *
    * @var string
    */
   public $liveChatId;
   /**
+   * Required. The type of ban.
+   *
    * @var string
    */
   public $type;
 
   /**
-   * @param string
+   * Optional. Input only. The duration of the ban, in seconds. Set a value for
+   * this property only if the ban's type is `temporary`; the property is
+   * ignored for `permanent` bans. Acceptable values are up to `86400` (24
+   * hours). The default value is `300` (5 minutes).
+   *
+   * @param string $banDurationSeconds
    */
   public function setBanDurationSeconds($banDurationSeconds)
   {
@@ -49,7 +78,11 @@ class LiveChatBanSnippet extends \Google\Model
     return $this->banDurationSeconds;
   }
   /**
-   * @param ChannelProfileDetails
+   * Required. Identifies the banned user. In `liveChatBans.insert` requests,
+   * set only `channelId`; the API populates `channelUrl`, `displayName`, and
+   * `profileImageUrl` in the response.
+   *
+   * @param ChannelProfileDetails $bannedUserDetails
    */
   public function setBannedUserDetails(ChannelProfileDetails $bannedUserDetails)
   {
@@ -63,7 +96,12 @@ class LiveChatBanSnippet extends \Google\Model
     return $this->bannedUserDetails;
   }
   /**
-   * @param string
+   * Required. Input only. The live chat to which the ban applies. The live chat
+   * ID associated with a broadcast is returned in the [`liveBroadcast`](https:/
+   * /developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts)
+   * resource's `snippet.liveChatId` property.
+   *
+   * @param string $liveChatId
    */
   public function setLiveChatId($liveChatId)
   {
@@ -77,14 +115,18 @@ class LiveChatBanSnippet extends \Google\Model
     return $this->liveChatId;
   }
   /**
-   * @param string
+   * Required. The type of ban.
+   *
+   * Accepted values: liveChatBanTypeUnspecified, permanent, temporary
+   *
+   * @param self::TYPE_* $type
    */
   public function setType($type)
   {
     $this->type = $type;
   }
   /**
-   * @return string
+   * @return self::TYPE_*
    */
   public function getType()
   {

@@ -21,6 +21,11 @@ class WeeklySchedule extends \Google\Collection
 {
   protected $collection_key = 'startTimes';
   /**
+   * The days of the week to perform a backup. At least one day of the week is
+   * required when automated backups are enabled and `weekly_schedule` is set.
+   * Every day of the week is used by default only when `weekly_schedule` is
+   * omitted.
+   *
    * @var string[]
    */
   public $daysOfWeek;
@@ -28,7 +33,12 @@ class WeeklySchedule extends \Google\Collection
   protected $startTimesDataType = 'array';
 
   /**
-   * @param string[]
+   * The days of the week to perform a backup. At least one day of the week is
+   * required when automated backups are enabled and `weekly_schedule` is set.
+   * Every day of the week is used by default only when `weekly_schedule` is
+   * omitted.
+   *
+   * @param string[] $daysOfWeek
    */
   public function setDaysOfWeek($daysOfWeek)
   {
@@ -42,7 +52,13 @@ class WeeklySchedule extends \Google\Collection
     return $this->daysOfWeek;
   }
   /**
-   * @param GoogleTypeTimeOfDay[]
+   * The times during the day to start a backup. The start times are assumed to
+   * be in UTC and to be an exact hour (e.g., 04:00:00). At least one start time
+   * is required when automated backups are enabled and `weekly_schedule` is
+   * set. An arbitrary start time is chosen only when `weekly_schedule` is
+   * omitted.
+   *
+   * @param GoogleTypeTimeOfDay[] $startTimes
    */
   public function setStartTimes($startTimes)
   {

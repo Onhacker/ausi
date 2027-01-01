@@ -24,6 +24,8 @@ class Kubernetes extends \Google\Collection
   protected $accessReviewsDataType = 'array';
   protected $bindingsType = GoogleCloudSecuritycenterV1Binding::class;
   protected $bindingsDataType = 'array';
+  protected $clustersType = GoogleCloudSecuritycenterV1KubernetesCluster::class;
+  protected $clustersDataType = 'array';
   protected $nodePoolsType = NodePool::class;
   protected $nodePoolsDataType = 'array';
   protected $nodesType = Node::class;
@@ -36,7 +38,7 @@ class Kubernetes extends \Google\Collection
   protected $rolesDataType = 'array';
 
   /**
-   * @param AccessReview[]
+   * @param AccessReview[] $accessReviews
    */
   public function setAccessReviews($accessReviews)
   {
@@ -50,7 +52,7 @@ class Kubernetes extends \Google\Collection
     return $this->accessReviews;
   }
   /**
-   * @param GoogleCloudSecuritycenterV1Binding[]
+   * @param GoogleCloudSecuritycenterV1Binding[] $bindings
    */
   public function setBindings($bindings)
   {
@@ -64,7 +66,21 @@ class Kubernetes extends \Google\Collection
     return $this->bindings;
   }
   /**
-   * @param NodePool[]
+   * @param GoogleCloudSecuritycenterV1KubernetesCluster[] $clusters
+   */
+  public function setClusters($clusters)
+  {
+    $this->clusters = $clusters;
+  }
+  /**
+   * @return GoogleCloudSecuritycenterV1KubernetesCluster[]
+   */
+  public function getClusters()
+  {
+    return $this->clusters;
+  }
+  /**
+   * @param NodePool[] $nodePools
    */
   public function setNodePools($nodePools)
   {
@@ -78,7 +94,7 @@ class Kubernetes extends \Google\Collection
     return $this->nodePools;
   }
   /**
-   * @param Node[]
+   * @param Node[] $nodes
    */
   public function setNodes($nodes)
   {
@@ -92,7 +108,7 @@ class Kubernetes extends \Google\Collection
     return $this->nodes;
   }
   /**
-   * @param SecuritycenterObject[]
+   * @param SecuritycenterObject[] $objects
    */
   public function setObjects($objects)
   {
@@ -106,7 +122,7 @@ class Kubernetes extends \Google\Collection
     return $this->objects;
   }
   /**
-   * @param Pod[]
+   * @param Pod[] $pods
    */
   public function setPods($pods)
   {
@@ -120,7 +136,7 @@ class Kubernetes extends \Google\Collection
     return $this->pods;
   }
   /**
-   * @param Role[]
+   * @param Role[] $roles
    */
   public function setRoles($roles)
   {

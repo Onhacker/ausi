@@ -20,32 +20,53 @@ namespace Google\Service\NetworkManagement;
 class VpnGatewayInfo extends \Google\Model
 {
   /**
+   * Name of a VPN gateway.
+   *
    * @var string
    */
   public $displayName;
   /**
+   * IP address of the VPN gateway.
+   *
    * @var string
    */
   public $ipAddress;
   /**
+   * URI of the VPC network where the VPN gateway is configured. Format:
+   * `projects/{project}/global/networks/{network}`
+   *
    * @var string
    */
   public $networkUri;
   /**
+   * Name of a Google Cloud region where this VPN gateway is configured.
+   *
    * @var string
    */
   public $region;
   /**
+   * URI of the VPN gateway. Format: *
+   * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN
+   * gateway) * `projects/{project}/regions/{region}/targetVpnGateways/{target_v
+   * pn_gateway}` (Classic VPN gateway)
+   *
    * @var string
    */
   public $uri;
   /**
+   * URI of the VPN tunnel associated with the VPN gateway. There may be
+   * multiple VPN tunnels configured on a VPN gateway, and only the one relevant
+   * to the test is displayed. Format:
+   * `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}`
+   *
    * @var string
    */
   public $vpnTunnelUri;
 
   /**
-   * @param string
+   * Name of a VPN gateway.
+   *
+   * @param string $displayName
    */
   public function setDisplayName($displayName)
   {
@@ -59,7 +80,9 @@ class VpnGatewayInfo extends \Google\Model
     return $this->displayName;
   }
   /**
-   * @param string
+   * IP address of the VPN gateway.
+   *
+   * @param string $ipAddress
    */
   public function setIpAddress($ipAddress)
   {
@@ -73,7 +96,10 @@ class VpnGatewayInfo extends \Google\Model
     return $this->ipAddress;
   }
   /**
-   * @param string
+   * URI of the VPC network where the VPN gateway is configured. Format:
+   * `projects/{project}/global/networks/{network}`
+   *
+   * @param string $networkUri
    */
   public function setNetworkUri($networkUri)
   {
@@ -87,7 +113,9 @@ class VpnGatewayInfo extends \Google\Model
     return $this->networkUri;
   }
   /**
-   * @param string
+   * Name of a Google Cloud region where this VPN gateway is configured.
+   *
+   * @param string $region
    */
   public function setRegion($region)
   {
@@ -101,7 +129,12 @@ class VpnGatewayInfo extends \Google\Model
     return $this->region;
   }
   /**
-   * @param string
+   * URI of the VPN gateway. Format: *
+   * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN
+   * gateway) * `projects/{project}/regions/{region}/targetVpnGateways/{target_v
+   * pn_gateway}` (Classic VPN gateway)
+   *
+   * @param string $uri
    */
   public function setUri($uri)
   {
@@ -115,7 +148,12 @@ class VpnGatewayInfo extends \Google\Model
     return $this->uri;
   }
   /**
-   * @param string
+   * URI of the VPN tunnel associated with the VPN gateway. There may be
+   * multiple VPN tunnels configured on a VPN gateway, and only the one relevant
+   * to the test is displayed. Format:
+   * `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}`
+   *
+   * @param string $vpnTunnelUri
    */
   public function setVpnTunnelUri($vpnTunnelUri)
   {

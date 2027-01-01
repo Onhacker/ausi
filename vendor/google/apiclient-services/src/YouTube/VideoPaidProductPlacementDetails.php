@@ -20,12 +20,28 @@ namespace Google\Service\YouTube;
 class VideoPaidProductPlacementDetails extends \Google\Model
 {
   /**
+   * Set to `true` if the content uses paid product placement. Set to `false` if
+   * the content doesn't use paid product placement. Omitting the
+   * `paidProductPlacementDetails` object leaves the declaration unset on
+   * `videos.insert` and unchanged on `videos.update`; sending
+   * `paidProductPlacementDetails` without this property sets the declaration to
+   * `false`. Linking a `brandPartner` on insert or update automatically sets
+   * this property to `true`.
+   *
    * @var bool
    */
   public $hasPaidProductPlacement;
 
   /**
-   * @param bool
+   * Set to `true` if the content uses paid product placement. Set to `false` if
+   * the content doesn't use paid product placement. Omitting the
+   * `paidProductPlacementDetails` object leaves the declaration unset on
+   * `videos.insert` and unchanged on `videos.update`; sending
+   * `paidProductPlacementDetails` without this property sets the declaration to
+   * `false`. Linking a `brandPartner` on insert or update automatically sets
+   * this property to `true`.
+   *
+   * @param bool $hasPaidProductPlacement
    */
   public function setHasPaidProductPlacement($hasPaidProductPlacement)
   {

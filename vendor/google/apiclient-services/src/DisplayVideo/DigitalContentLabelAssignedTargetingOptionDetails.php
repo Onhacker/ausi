@@ -20,19 +20,37 @@ namespace Google\Service\DisplayVideo;
 class DigitalContentLabelAssignedTargetingOptionDetails extends \Google\Model
 {
   /**
+   * Content label is not specified in this version. This enum is a place holder
+   * for a default value and does not represent a real content rating.
+   */
+  public const EXCLUDED_CONTENT_RATING_TIER_CONTENT_RATING_TIER_UNSPECIFIED = 'CONTENT_RATING_TIER_UNSPECIFIED';
+  /**
+   * Content that has not been labeled.
+   */
+  public const EXCLUDED_CONTENT_RATING_TIER_CONTENT_RATING_TIER_UNRATED = 'CONTENT_RATING_TIER_UNRATED';
+  /**
+   * Required. The display name of the digital content label rating tier to be
+   * EXCLUDED. This field only accepts the value `CONTENT_RATING_TIER_UNRATED`.
+   *
    * @var string
    */
   public $excludedContentRatingTier;
 
   /**
-   * @param string
+   * Required. The display name of the digital content label rating tier to be
+   * EXCLUDED. This field only accepts the value `CONTENT_RATING_TIER_UNRATED`.
+   *
+   * Accepted values: CONTENT_RATING_TIER_UNSPECIFIED,
+   * CONTENT_RATING_TIER_UNRATED
+   *
+   * @param self::EXCLUDED_CONTENT_RATING_TIER_* $excludedContentRatingTier
    */
   public function setExcludedContentRatingTier($excludedContentRatingTier)
   {
     $this->excludedContentRatingTier = $excludedContentRatingTier;
   }
   /**
-   * @return string
+   * @return self::EXCLUDED_CONTENT_RATING_TIER_*
    */
   public function getExcludedContentRatingTier()
   {

@@ -20,20 +20,41 @@ namespace Google\Service\YouTube;
 class VideoProcessingDetailsProcessingProgress extends \Google\Model
 {
   /**
+   * The number of parts of the video that YouTube has already processed. You
+   * can estimate the percentage of the video that YouTube has already processed
+   * by calculating `100 * partsProcessed / partsTotal`. Since the estimated
+   * number of parts could increase without a corresponding increase in the
+   * number of parts that have already been processed, the calculated progress
+   * could periodically decrease while YouTube processes a video.
+   *
    * @var string
    */
   public $partsProcessed;
   /**
+   * An estimate of the total number of parts that need to be processed for the
+   * video. The number may be updated with more precise estimates while YouTube
+   * processes the video.
+   *
    * @var string
    */
   public $partsTotal;
   /**
+   * An estimate of the amount of time, in milliseconds, that YouTube needs to
+   * finish processing the video.
+   *
    * @var string
    */
   public $timeLeftMs;
 
   /**
-   * @param string
+   * The number of parts of the video that YouTube has already processed. You
+   * can estimate the percentage of the video that YouTube has already processed
+   * by calculating `100 * partsProcessed / partsTotal`. Since the estimated
+   * number of parts could increase without a corresponding increase in the
+   * number of parts that have already been processed, the calculated progress
+   * could periodically decrease while YouTube processes a video.
+   *
+   * @param string $partsProcessed
    */
   public function setPartsProcessed($partsProcessed)
   {
@@ -47,7 +68,11 @@ class VideoProcessingDetailsProcessingProgress extends \Google\Model
     return $this->partsProcessed;
   }
   /**
-   * @param string
+   * An estimate of the total number of parts that need to be processed for the
+   * video. The number may be updated with more precise estimates while YouTube
+   * processes the video.
+   *
+   * @param string $partsTotal
    */
   public function setPartsTotal($partsTotal)
   {
@@ -61,7 +86,10 @@ class VideoProcessingDetailsProcessingProgress extends \Google\Model
     return $this->partsTotal;
   }
   /**
-   * @param string
+   * An estimate of the amount of time, in milliseconds, that YouTube needs to
+   * finish processing the video.
+   *
+   * @param string $timeLeftMs
    */
   public function setTimeLeftMs($timeLeftMs)
   {

@@ -19,15 +19,29 @@ namespace Google\Service\YouTube;
 
 class LiveChatPollDetails extends \Google\Model
 {
+  public const STATUS_unknown = 'unknown';
+  /**
+   * The poll is open for voting.
+   */
+  public const STATUS_active = 'active';
+  /**
+   * The poll has ended.
+   */
+  public const STATUS_closed = 'closed';
   protected $metadataType = LiveChatPollDetailsPollMetadata::class;
   protected $metadataDataType = '';
   /**
+   * Output only. The poll's lifecycle status: `active` while open for voting,
+   * or `closed` once ended. Do not set this field when creating a poll.
+   *
    * @var string
    */
   public $status;
 
   /**
-   * @param LiveChatPollDetailsPollMetadata
+   * Metadata for the live poll, including the question and options.
+   *
+   * @param LiveChatPollDetailsPollMetadata $metadata
    */
   public function setMetadata(LiveChatPollDetailsPollMetadata $metadata)
   {
@@ -41,14 +55,19 @@ class LiveChatPollDetails extends \Google\Model
     return $this->metadata;
   }
   /**
-   * @param string
+   * Output only. The poll's lifecycle status: `active` while open for voting,
+   * or `closed` once ended. Do not set this field when creating a poll.
+   *
+   * Accepted values: unknown, active, closed
+   *
+   * @param self::STATUS_* $status
    */
   public function setStatus($status)
   {
     $this->status = $status;
   }
   /**
-   * @return string
+   * @return self::STATUS_*
    */
   public function getStatus()
   {

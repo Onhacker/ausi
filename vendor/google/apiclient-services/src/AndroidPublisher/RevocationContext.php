@@ -19,6 +19,13 @@ namespace Google\Service\AndroidPublisher;
 
 class RevocationContext extends \Google\Model
 {
+  /**
+   * Optional. The ETag representing the subscription state. If provided, the
+   * revocation will only proceed if it matches the current server state.
+   *
+   * @var string
+   */
+  public $etag;
   protected $fullRefundType = RevocationContextFullRefund::class;
   protected $fullRefundDataType = '';
   protected $itemBasedRefundType = RevocationContextItemBasedRefund::class;
@@ -27,7 +34,27 @@ class RevocationContext extends \Google\Model
   protected $proratedRefundDataType = '';
 
   /**
-   * @param RevocationContextFullRefund
+   * Optional. The ETag representing the subscription state. If provided, the
+   * revocation will only proceed if it matches the current server state.
+   *
+   * @param string $etag
+   */
+  public function setEtag($etag)
+  {
+    $this->etag = $etag;
+  }
+  /**
+   * @return string
+   */
+  public function getEtag()
+  {
+    return $this->etag;
+  }
+  /**
+   * Optional. Used when users should be refunded the full amount of latest
+   * charge on each item in the subscription.
+   *
+   * @param RevocationContextFullRefund $fullRefund
    */
   public function setFullRefund(RevocationContextFullRefund $fullRefund)
   {
@@ -41,7 +68,10 @@ class RevocationContext extends \Google\Model
     return $this->fullRefund;
   }
   /**
-   * @param RevocationContextItemBasedRefund
+   * Optional. Used when a specific item should be refunded in a subscription
+   * with add-on items.
+   *
+   * @param RevocationContextItemBasedRefund $itemBasedRefund
    */
   public function setItemBasedRefund(RevocationContextItemBasedRefund $itemBasedRefund)
   {
@@ -55,7 +85,11 @@ class RevocationContext extends \Google\Model
     return $this->itemBasedRefund;
   }
   /**
-   * @param RevocationContextProratedRefund
+   * Optional. Used when users should be refunded a prorated amount they paid
+   * for their subscription based on the amount of time remaining in a
+   * subscription.
+   *
+   * @param RevocationContextProratedRefund $proratedRefund
    */
   public function setProratedRefund(RevocationContextProratedRefund $proratedRefund)
   {

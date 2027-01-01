@@ -20,6 +20,15 @@ namespace Google\Service\YouTube;
 class LiveChatModeratorSnippet extends \Google\Model
 {
   /**
+   * Required. Input only. The ID of a live chat on the channel that the
+   * moderator has privileges to administer. The moderator role applies to all
+   * live chats on that channel. The live chat ID associated with a broadcast is
+   * returned in the [liveBroadcast](https://developers.google.com/youtube/data/
+   * reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's
+   * `snippet.liveChatId` property. Specify this property in
+   * `liveChatModerators.insert` requests. API responses don't populate this
+   * property.
+   *
    * @var string
    */
   public $liveChatId;
@@ -27,7 +36,16 @@ class LiveChatModeratorSnippet extends \Google\Model
   protected $moderatorDetailsDataType = '';
 
   /**
-   * @param string
+   * Required. Input only. The ID of a live chat on the channel that the
+   * moderator has privileges to administer. The moderator role applies to all
+   * live chats on that channel. The live chat ID associated with a broadcast is
+   * returned in the [liveBroadcast](https://developers.google.com/youtube/data/
+   * reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's
+   * `snippet.liveChatId` property. Specify this property in
+   * `liveChatModerators.insert` requests. API responses don't populate this
+   * property.
+   *
+   * @param string $liveChatId
    */
   public function setLiveChatId($liveChatId)
   {
@@ -41,7 +59,11 @@ class LiveChatModeratorSnippet extends \Google\Model
     return $this->liveChatId;
   }
   /**
-   * @param ChannelProfileDetails
+   * Required. Details about the moderator. In `liveChatModerators.insert`
+   * requests, set only `channelId`; the API populates `channelUrl`,
+   * `displayName`, and `profileImageUrl` in the response.
+   *
+   * @param ChannelProfileDetails $moderatorDetails
    */
   public function setModeratorDetails(ChannelProfileDetails $moderatorDetails)
   {

@@ -19,20 +19,39 @@ namespace Google\Service\YouTube;
 
 class LiveStreamHealthStatus extends \Google\Collection
 {
+  public const STATUS_good = 'good';
+  public const STATUS_ok = 'ok';
+  public const STATUS_bad = 'bad';
+  public const STATUS_noData = 'noData';
+  public const STATUS_revoked = 'revoked';
   protected $collection_key = 'configurationIssues';
   protected $configurationIssuesType = LiveStreamConfigurationIssue::class;
   protected $configurationIssuesDataType = 'array';
   /**
+   * Output only. The last time that the stream's health status was updated, as
+   * a UNIX timestamp in seconds. The API doesn't populate this field.
+   *
    * @var string
    */
   public $lastUpdateTimeSeconds;
   /**
+   * Output only. The health status code of the stream. Live health data is
+   * populated only when `status.streamStatus` is `active`; otherwise the value
+   * is `noData`. Valid values: `good` (no configuration issues with severity
+   * `warning` or worse), `ok` (one or more configuration issues with severity
+   * `warning`, and none with severity `error`), `bad` (one or more
+   * configuration issues with severity `error`), and `noData` (YouTube's live
+   * streaming servers have no health information for the stream). The `revoked`
+   * enum value isn't returned.
+   *
    * @var string
    */
   public $status;
 
   /**
-   * @param LiveStreamConfigurationIssue[]
+   * Output only. A list of configuration issues affecting the stream.
+   *
+   * @param LiveStreamConfigurationIssue[] $configurationIssues
    */
   public function setConfigurationIssues($configurationIssues)
   {
@@ -46,7 +65,10 @@ class LiveStreamHealthStatus extends \Google\Collection
     return $this->configurationIssues;
   }
   /**
-   * @param string
+   * Output only. The last time that the stream's health status was updated, as
+   * a UNIX timestamp in seconds. The API doesn't populate this field.
+   *
+   * @param string $lastUpdateTimeSeconds
    */
   public function setLastUpdateTimeSeconds($lastUpdateTimeSeconds)
   {
@@ -60,14 +82,25 @@ class LiveStreamHealthStatus extends \Google\Collection
     return $this->lastUpdateTimeSeconds;
   }
   /**
-   * @param string
+   * Output only. The health status code of the stream. Live health data is
+   * populated only when `status.streamStatus` is `active`; otherwise the value
+   * is `noData`. Valid values: `good` (no configuration issues with severity
+   * `warning` or worse), `ok` (one or more configuration issues with severity
+   * `warning`, and none with severity `error`), `bad` (one or more
+   * configuration issues with severity `error`), and `noData` (YouTube's live
+   * streaming servers have no health information for the stream). The `revoked`
+   * enum value isn't returned.
+   *
+   * Accepted values: good, ok, bad, noData, revoked
+   *
+   * @param self::STATUS_* $status
    */
   public function setStatus($status)
   {
     $this->status = $status;
   }
   /**
-   * @return string
+   * @return self::STATUS_*
    */
   public function getStatus()
   {

@@ -20,19 +20,44 @@ namespace Google\Service\ManagedKafka;
 class RebalanceConfig extends \Google\Model
 {
   /**
+   * A mode was not specified. Do not use.
+   */
+  public const MODE_MODE_UNSPECIFIED = 'MODE_UNSPECIFIED';
+  /**
+   * Do not rebalance automatically.
+   */
+  public const MODE_NO_REBALANCE = 'NO_REBALANCE';
+  /**
+   * Automatically rebalance topic partitions among brokers when the cluster is
+   * scaled up.
+   */
+  public const MODE_AUTO_REBALANCE_ON_SCALE_UP = 'AUTO_REBALANCE_ON_SCALE_UP';
+  /**
+   * Optional. The rebalance behavior for the cluster. When not specified,
+   * defaults to `AUTO_REBALANCE_ON_SCALE_UP`. Clusters created before July 2026
+   * defaulted to `NO_REBALANCE` if created without a gcloud, Terraform, or
+   * Cloud Console client.
+   *
    * @var string
    */
   public $mode;
 
   /**
-   * @param string
+   * Optional. The rebalance behavior for the cluster. When not specified,
+   * defaults to `AUTO_REBALANCE_ON_SCALE_UP`. Clusters created before July 2026
+   * defaulted to `NO_REBALANCE` if created without a gcloud, Terraform, or
+   * Cloud Console client.
+   *
+   * Accepted values: MODE_UNSPECIFIED, NO_REBALANCE, AUTO_REBALANCE_ON_SCALE_UP
+   *
+   * @param self::MODE_* $mode
    */
   public function setMode($mode)
   {
     $this->mode = $mode;
   }
   /**
-   * @return string
+   * @return self::MODE_*
    */
   public function getMode()
   {

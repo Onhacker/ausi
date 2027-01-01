@@ -20,48 +20,95 @@ namespace Google\Service\NetworkSecurity;
 class FirewallEndpointAssociation extends \Google\Model
 {
   /**
+   * Not set.
+   */
+  public const STATE_STATE_UNSPECIFIED = 'STATE_UNSPECIFIED';
+  /**
+   * Being created.
+   */
+  public const STATE_CREATING = 'CREATING';
+  /**
+   * Active and ready for traffic.
+   */
+  public const STATE_ACTIVE = 'ACTIVE';
+  /**
+   * Being deleted.
+   */
+  public const STATE_DELETING = 'DELETING';
+  /**
+   * Down or in an error state.
+   */
+  public const STATE_INACTIVE = 'INACTIVE';
+  /**
+   * The project that housed the association has been deleted.
+   */
+  public const STATE_ORPHAN = 'ORPHAN';
+  /**
+   * Output only. Create timestamp.
+   *
    * @var string
    */
   public $createTime;
   /**
+   * Optional. Whether the association is disabled. Setting this to `true`
+   * indicates that traffic isn't intercepted. The default value is `false`.
+   *
    * @var bool
    */
   public $disabled;
   /**
+   * Required. The URL of the `FirewallEndpoint` that is being associated.
+   *
    * @var string
    */
   public $firewallEndpoint;
   /**
+   * Optional. Labels as key-value pairs.
+   *
    * @var string[]
    */
   public $labels;
   /**
+   * Immutable. Identifier. The name of the resource.
+   *
    * @var string
    */
   public $name;
   /**
+   * Required. The URL of the network that is being associated.
+   *
    * @var string
    */
   public $network;
   /**
+   * Output only. Whether reconciliation is in progress.
+   *
    * @var bool
    */
   public $reconciling;
   /**
+   * Output only. Current state of the association.
+   *
    * @var string
    */
   public $state;
   /**
+   * Optional. The URL of the `TlsInspectionPolicy` that is being associated.
+   *
    * @var string
    */
   public $tlsInspectionPolicy;
   /**
+   * Output only. Update timestamp.
+   *
    * @var string
    */
   public $updateTime;
 
   /**
-   * @param string
+   * Output only. Create timestamp.
+   *
+   * @param string $createTime
    */
   public function setCreateTime($createTime)
   {
@@ -75,7 +122,10 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->createTime;
   }
   /**
-   * @param bool
+   * Optional. Whether the association is disabled. Setting this to `true`
+   * indicates that traffic isn't intercepted. The default value is `false`.
+   *
+   * @param bool $disabled
    */
   public function setDisabled($disabled)
   {
@@ -89,7 +139,9 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->disabled;
   }
   /**
-   * @param string
+   * Required. The URL of the `FirewallEndpoint` that is being associated.
+   *
+   * @param string $firewallEndpoint
    */
   public function setFirewallEndpoint($firewallEndpoint)
   {
@@ -103,7 +155,9 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->firewallEndpoint;
   }
   /**
-   * @param string[]
+   * Optional. Labels as key-value pairs.
+   *
+   * @param string[] $labels
    */
   public function setLabels($labels)
   {
@@ -117,7 +171,9 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->labels;
   }
   /**
-   * @param string
+   * Immutable. Identifier. The name of the resource.
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -131,7 +187,9 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->name;
   }
   /**
-   * @param string
+   * Required. The URL of the network that is being associated.
+   *
+   * @param string $network
    */
   public function setNetwork($network)
   {
@@ -145,7 +203,9 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->network;
   }
   /**
-   * @param bool
+   * Output only. Whether reconciliation is in progress.
+   *
+   * @param bool $reconciling
    */
   public function setReconciling($reconciling)
   {
@@ -159,21 +219,28 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->reconciling;
   }
   /**
-   * @param string
+   * Output only. Current state of the association.
+   *
+   * Accepted values: STATE_UNSPECIFIED, CREATING, ACTIVE, DELETING, INACTIVE,
+   * ORPHAN
+   *
+   * @param self::STATE_* $state
    */
   public function setState($state)
   {
     $this->state = $state;
   }
   /**
-   * @return string
+   * @return self::STATE_*
    */
   public function getState()
   {
     return $this->state;
   }
   /**
-   * @param string
+   * Optional. The URL of the `TlsInspectionPolicy` that is being associated.
+   *
+   * @param string $tlsInspectionPolicy
    */
   public function setTlsInspectionPolicy($tlsInspectionPolicy)
   {
@@ -187,7 +254,9 @@ class FirewallEndpointAssociation extends \Google\Model
     return $this->tlsInspectionPolicy;
   }
   /**
-   * @param string
+   * Output only. Update timestamp.
+   *
+   * @param string $updateTime
    */
   public function setUpdateTime($updateTime)
   {

@@ -20,12 +20,26 @@ namespace Google\Service\CloudAsset;
 class IdentitySelector extends \Google\Model
 {
   /**
+   * Required. The identity, specified in the form of a principal in an [IAM
+   * policy binding](https://cloud.google.com/iam/reference/rest/v1/Binding).
+   * Examples of supported forms are: `"user:mike@example.com"`,
+   * `"group:admins@example.com"`, `"domain:google.com"`, `"serviceAccount:my-
+   * project-id@appspot.gserviceaccount.com"`. Wildcard characters (such as `*`
+   * and `?`) aren't supported. You must provide a specific identity.
+   *
    * @var string
    */
   public $identity;
 
   /**
-   * @param string
+   * Required. The identity, specified in the form of a principal in an [IAM
+   * policy binding](https://cloud.google.com/iam/reference/rest/v1/Binding).
+   * Examples of supported forms are: `"user:mike@example.com"`,
+   * `"group:admins@example.com"`, `"domain:google.com"`, `"serviceAccount:my-
+   * project-id@appspot.gserviceaccount.com"`. Wildcard characters (such as `*`
+   * and `?`) aren't supported. You must provide a specific identity.
+   *
+   * @param string $identity
    */
   public function setIdentity($identity)
   {

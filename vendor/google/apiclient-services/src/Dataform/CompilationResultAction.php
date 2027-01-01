@@ -21,6 +21,8 @@ class CompilationResultAction extends \Google\Model
 {
   protected $assertionType = Assertion::class;
   protected $assertionDataType = '';
+  protected $bigqueryUnitTestType = BigQueryUnitTest::class;
+  protected $bigqueryUnitTestDataType = '';
   protected $canonicalTargetType = Target::class;
   protected $canonicalTargetDataType = '';
   protected $dataPreparationType = DataPreparation::class;
@@ -28,10 +30,17 @@ class CompilationResultAction extends \Google\Model
   protected $declarationType = Declaration::class;
   protected $declarationDataType = '';
   /**
+   * The full path including filename in which this action is located, relative
+   * to the workspace root.
+   *
    * @var string
    */
   public $filePath;
   /**
+   * Output only. All the metadata information that is used internally to serve
+   * the resource. For example: timestamps, flags, status fields, etc. The
+   * format of this field is a JSON string.
+   *
    * @var string
    */
   public $internalMetadata;
@@ -39,13 +48,17 @@ class CompilationResultAction extends \Google\Model
   protected $notebookDataType = '';
   protected $operationsType = Operations::class;
   protected $operationsDataType = '';
+  protected $propertyGraphType = PropertyGraph::class;
+  protected $propertyGraphDataType = '';
   protected $relationType = Relation::class;
   protected $relationDataType = '';
   protected $targetType = Target::class;
   protected $targetDataType = '';
 
   /**
-   * @param Assertion
+   * The assertion executed by this action.
+   *
+   * @param Assertion $assertion
    */
   public function setAssertion(Assertion $assertion)
   {
@@ -59,7 +72,26 @@ class CompilationResultAction extends \Google\Model
     return $this->assertion;
   }
   /**
-   * @param Target
+   * The unit test executed by this action.
+   *
+   * @param BigQueryUnitTest $bigqueryUnitTest
+   */
+  public function setBigqueryUnitTest(BigQueryUnitTest $bigqueryUnitTest)
+  {
+    $this->bigqueryUnitTest = $bigqueryUnitTest;
+  }
+  /**
+   * @return BigQueryUnitTest
+   */
+  public function getBigqueryUnitTest()
+  {
+    return $this->bigqueryUnitTest;
+  }
+  /**
+   * The action's identifier if the project had been compiled without any
+   * overrides configured. Unique within the compilation result.
+   *
+   * @param Target $canonicalTarget
    */
   public function setCanonicalTarget(Target $canonicalTarget)
   {
@@ -73,7 +105,9 @@ class CompilationResultAction extends \Google\Model
     return $this->canonicalTarget;
   }
   /**
-   * @param DataPreparation
+   * The data preparation executed by this action.
+   *
+   * @param DataPreparation $dataPreparation
    */
   public function setDataPreparation(DataPreparation $dataPreparation)
   {
@@ -87,7 +121,9 @@ class CompilationResultAction extends \Google\Model
     return $this->dataPreparation;
   }
   /**
-   * @param Declaration
+   * The declaration declared by this action.
+   *
+   * @param Declaration $declaration
    */
   public function setDeclaration(Declaration $declaration)
   {
@@ -101,7 +137,10 @@ class CompilationResultAction extends \Google\Model
     return $this->declaration;
   }
   /**
-   * @param string
+   * The full path including filename in which this action is located, relative
+   * to the workspace root.
+   *
+   * @param string $filePath
    */
   public function setFilePath($filePath)
   {
@@ -115,7 +154,11 @@ class CompilationResultAction extends \Google\Model
     return $this->filePath;
   }
   /**
-   * @param string
+   * Output only. All the metadata information that is used internally to serve
+   * the resource. For example: timestamps, flags, status fields, etc. The
+   * format of this field is a JSON string.
+   *
+   * @param string $internalMetadata
    */
   public function setInternalMetadata($internalMetadata)
   {
@@ -129,7 +172,9 @@ class CompilationResultAction extends \Google\Model
     return $this->internalMetadata;
   }
   /**
-   * @param Notebook
+   * The notebook executed by this action.
+   *
+   * @param Notebook $notebook
    */
   public function setNotebook(Notebook $notebook)
   {
@@ -143,7 +188,9 @@ class CompilationResultAction extends \Google\Model
     return $this->notebook;
   }
   /**
-   * @param Operations
+   * The database operations executed by this action.
+   *
+   * @param Operations $operations
    */
   public function setOperations(Operations $operations)
   {
@@ -157,7 +204,25 @@ class CompilationResultAction extends \Google\Model
     return $this->operations;
   }
   /**
-   * @param Relation
+   * The property graph created by this action.
+   *
+   * @param PropertyGraph $propertyGraph
+   */
+  public function setPropertyGraph(PropertyGraph $propertyGraph)
+  {
+    $this->propertyGraph = $propertyGraph;
+  }
+  /**
+   * @return PropertyGraph
+   */
+  public function getPropertyGraph()
+  {
+    return $this->propertyGraph;
+  }
+  /**
+   * The database relation created/updated by this action.
+   *
+   * @param Relation $relation
    */
   public function setRelation(Relation $relation)
   {
@@ -171,7 +236,9 @@ class CompilationResultAction extends \Google\Model
     return $this->relation;
   }
   /**
-   * @param Target
+   * This action's identifier. Unique within the compilation result.
+   *
+   * @param Target $target
    */
   public function setTarget(Target $target)
   {

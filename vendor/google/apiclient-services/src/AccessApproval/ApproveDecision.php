@@ -20,22 +20,34 @@ namespace Google\Service\AccessApproval;
 class ApproveDecision extends \Google\Model
 {
   /**
+   * The time at which approval was granted.
+   *
    * @var string
    */
   public $approveTime;
   /**
+   * True when the request has been auto-approved.
+   *
    * @var bool
    */
   public $autoApproved;
   /**
+   * The time at which the approval expires.
+   *
    * @var string
    */
   public $expireTime;
   /**
+   * If set, denotes the timestamp at which the approval is invalidated.
+   *
    * @var string
    */
   public $invalidateTime;
+  protected $permissionRulesType = DataAccessPermissionRules::class;
+  protected $permissionRulesDataType = '';
   /**
+   * True when the request has been approved by the customer's defined policy.
+   *
    * @var bool
    */
   public $policyApproved;
@@ -43,7 +55,9 @@ class ApproveDecision extends \Google\Model
   protected $signatureInfoDataType = '';
 
   /**
-   * @param string
+   * The time at which approval was granted.
+   *
+   * @param string $approveTime
    */
   public function setApproveTime($approveTime)
   {
@@ -57,7 +71,9 @@ class ApproveDecision extends \Google\Model
     return $this->approveTime;
   }
   /**
-   * @param bool
+   * True when the request has been auto-approved.
+   *
+   * @param bool $autoApproved
    */
   public function setAutoApproved($autoApproved)
   {
@@ -71,7 +87,9 @@ class ApproveDecision extends \Google\Model
     return $this->autoApproved;
   }
   /**
-   * @param string
+   * The time at which the approval expires.
+   *
+   * @param string $expireTime
    */
   public function setExpireTime($expireTime)
   {
@@ -85,7 +103,9 @@ class ApproveDecision extends \Google\Model
     return $this->expireTime;
   }
   /**
-   * @param string
+   * If set, denotes the timestamp at which the approval is invalidated.
+   *
+   * @param string $invalidateTime
    */
   public function setInvalidateTime($invalidateTime)
   {
@@ -99,7 +119,26 @@ class ApproveDecision extends \Google\Model
     return $this->invalidateTime;
   }
   /**
-   * @param bool
+   * The set of data access permission rules (e.g., metadata/customer data
+   * read/write) that were approved.
+   *
+   * @param DataAccessPermissionRules $permissionRules
+   */
+  public function setPermissionRules(DataAccessPermissionRules $permissionRules)
+  {
+    $this->permissionRules = $permissionRules;
+  }
+  /**
+   * @return DataAccessPermissionRules
+   */
+  public function getPermissionRules()
+  {
+    return $this->permissionRules;
+  }
+  /**
+   * True when the request has been approved by the customer's defined policy.
+   *
+   * @param bool $policyApproved
    */
   public function setPolicyApproved($policyApproved)
   {
@@ -113,7 +152,9 @@ class ApproveDecision extends \Google\Model
     return $this->policyApproved;
   }
   /**
-   * @param SignatureInfo
+   * The signature for the ApprovalRequest and details on how it was signed.
+   *
+   * @param SignatureInfo $signatureInfo
    */
   public function setSignatureInfo(SignatureInfo $signatureInfo)
   {

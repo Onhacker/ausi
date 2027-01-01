@@ -20,36 +20,55 @@ namespace Google\Service\YouTube;
 class ChannelSnippet extends \Google\Model
 {
   /**
+   * The country with which the channel is associated. Set this value using
+   * `brandingSettings.channel.country`.
+   *
    * @var string
    */
   public $country;
   /**
+   * The channel's custom URL (`@handle` or legacy custom URL). The [YouTube
+   * Help Center](https://support.google.com/youtube/answer/2657968) explains
+   * custom URLs and handles.
+   *
    * @var string
    */
   public $customUrl;
   /**
+   * The language of the channel's default title and description.
+   *
    * @var string
    */
   public $defaultLanguage;
   /**
+   * The description of the channel. The property value has a maximum length of
+   * 1,000 characters.
+   *
    * @var string
    */
   public $description;
   protected $localizedType = ChannelLocalization::class;
   protected $localizedDataType = '';
   /**
+   * The date and time that the channel was created.
+   *
    * @var string
    */
   public $publishedAt;
   protected $thumbnailsType = ThumbnailDetails::class;
   protected $thumbnailsDataType = '';
   /**
+   * The channel's title.
+   *
    * @var string
    */
   public $title;
 
   /**
-   * @param string
+   * The country with which the channel is associated. Set this value using
+   * `brandingSettings.channel.country`.
+   *
+   * @param string $country
    */
   public function setCountry($country)
   {
@@ -63,7 +82,11 @@ class ChannelSnippet extends \Google\Model
     return $this->country;
   }
   /**
-   * @param string
+   * The channel's custom URL (`@handle` or legacy custom URL). The [YouTube
+   * Help Center](https://support.google.com/youtube/answer/2657968) explains
+   * custom URLs and handles.
+   *
+   * @param string $customUrl
    */
   public function setCustomUrl($customUrl)
   {
@@ -77,7 +100,9 @@ class ChannelSnippet extends \Google\Model
     return $this->customUrl;
   }
   /**
-   * @param string
+   * The language of the channel's default title and description.
+   *
+   * @param string $defaultLanguage
    */
   public function setDefaultLanguage($defaultLanguage)
   {
@@ -91,7 +116,10 @@ class ChannelSnippet extends \Google\Model
     return $this->defaultLanguage;
   }
   /**
-   * @param string
+   * The description of the channel. The property value has a maximum length of
+   * 1,000 characters.
+   *
+   * @param string $description
    */
   public function setDescription($description)
   {
@@ -105,7 +133,12 @@ class ChannelSnippet extends \Google\Model
     return $this->description;
   }
   /**
-   * @param ChannelLocalization
+   * Localized title and description, read-only. This object contains the
+   * localized metadata for the language requested in the `hl` parameter, or
+   * falls back to the channel's `defaultLanguage` if no matching localization
+   * exists in `localizations`.
+   *
+   * @param ChannelLocalization $localized
    */
   public function setLocalized(ChannelLocalization $localized)
   {
@@ -119,7 +152,9 @@ class ChannelSnippet extends \Google\Model
     return $this->localized;
   }
   /**
-   * @param string
+   * The date and time that the channel was created.
+   *
+   * @param string $publishedAt
    */
   public function setPublishedAt($publishedAt)
   {
@@ -133,7 +168,17 @@ class ChannelSnippet extends \Google\Model
     return $this->publishedAt;
   }
   /**
-   * @param ThumbnailDetails
+   * A map of thumbnail images associated with the channel. For each object in
+   * the map, the key is the name of the thumbnail image, and the value is an
+   * object that contains other information about the thumbnail. Valid key
+   * values are `default` (88px wide and 88px tall), `medium` (240px wide and
+   * 240px tall), and `high` (800px wide and 800px tall). When displaying
+   * thumbnails in your application, use the image URLs exactly as returned in
+   * API responses. Channel thumbnail URLs use the `https` domain; loading them
+   * over `http` might fail. Thumbnail images might be empty for newly created
+   * channels and can take up to one day to populate.
+   *
+   * @param ThumbnailDetails $thumbnails
    */
   public function setThumbnails(ThumbnailDetails $thumbnails)
   {
@@ -147,7 +192,9 @@ class ChannelSnippet extends \Google\Model
     return $this->thumbnails;
   }
   /**
-   * @param string
+   * The channel's title.
+   *
+   * @param string $title
    */
   public function setTitle($title)
   {

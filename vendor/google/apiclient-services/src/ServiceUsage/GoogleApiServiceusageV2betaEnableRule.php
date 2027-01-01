@@ -21,12 +21,42 @@ class GoogleApiServiceusageV2betaEnableRule extends \Google\Collection
 {
   protected $collection_key = 'services';
   /**
+   * The names of the catalogs that are enabled. Example: `catalogs/default-
+   * cloud-services`.
+   *
+   * @var string[]
+   */
+  public $catalogs;
+  /**
+   * The names of the services that are enabled. Example:
+   * `services/storage.googleapis.com`.
+   *
    * @var string[]
    */
   public $services;
 
   /**
-   * @param string[]
+   * The names of the catalogs that are enabled. Example: `catalogs/default-
+   * cloud-services`.
+   *
+   * @param string[] $catalogs
+   */
+  public function setCatalogs($catalogs)
+  {
+    $this->catalogs = $catalogs;
+  }
+  /**
+   * @return string[]
+   */
+  public function getCatalogs()
+  {
+    return $this->catalogs;
+  }
+  /**
+   * The names of the services that are enabled. Example:
+   * `services/storage.googleapis.com`.
+   *
+   * @param string[] $services
    */
   public function setServices($services)
   {

@@ -20,19 +20,41 @@ namespace Google\Service\DisplayVideo;
 class SensitiveCategoryTargetingOptionDetails extends \Google\Model
 {
   /**
+   * Serves as a placeholder and doesn't specify a Display & Video 360 sensitive
+   * category.
+   */
+  public const SENSITIVE_CATEGORY_SENSITIVE_CATEGORY_UNSPECIFIED = 'SENSITIVE_CATEGORY_UNSPECIFIED';
+  /**
+   * YouTube videos embedded on websites outside of YouTube.com.
+   */
+  public const SENSITIVE_CATEGORY_SENSITIVE_CATEGORY_EMBEDDED_VIDEO = 'SENSITIVE_CATEGORY_EMBEDDED_VIDEO';
+  /**
+   * Video of live events streamed over the internet.
+   */
+  public const SENSITIVE_CATEGORY_SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO = 'SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO';
+  /**
+   * Output only. An enum for the Display & Video 360 Sensitive category content
+   * classifier.
+   *
    * @var string
    */
   public $sensitiveCategory;
 
   /**
-   * @param string
+   * Output only. An enum for the Display & Video 360 Sensitive category content
+   * classifier.
+   *
+   * Accepted values: SENSITIVE_CATEGORY_UNSPECIFIED,
+   * SENSITIVE_CATEGORY_EMBEDDED_VIDEO, SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO
+   *
+   * @param self::SENSITIVE_CATEGORY_* $sensitiveCategory
    */
   public function setSensitiveCategory($sensitiveCategory)
   {
     $this->sensitiveCategory = $sensitiveCategory;
   }
   /**
-   * @return string
+   * @return self::SENSITIVE_CATEGORY_*
    */
   public function getSensitiveCategory()
   {

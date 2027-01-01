@@ -20,19 +20,45 @@ namespace Google\Service\DisplayVideo;
 class SensitiveCategoryAssignedTargetingOptionDetails extends \Google\Model
 {
   /**
+   * Serves as a placeholder and doesn't specify a Display & Video 360 sensitive
+   * category.
+   */
+  public const EXCLUDED_SENSITIVE_CATEGORY_SENSITIVE_CATEGORY_UNSPECIFIED = 'SENSITIVE_CATEGORY_UNSPECIFIED';
+  /**
+   * YouTube videos embedded on websites outside of YouTube.com.
+   */
+  public const EXCLUDED_SENSITIVE_CATEGORY_SENSITIVE_CATEGORY_EMBEDDED_VIDEO = 'SENSITIVE_CATEGORY_EMBEDDED_VIDEO';
+  /**
+   * Video of live events streamed over the internet.
+   */
+  public const EXCLUDED_SENSITIVE_CATEGORY_SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO = 'SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO';
+  /**
+   * Required. An enum for the Display & Video 360 Sensitive category content
+   * classified to be EXCLUDED. This field only accepts the following values: *
+   * `SENSITIVE_CATEGORY_EMBEDDED_VIDEO` *
+   * `SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO`
+   *
    * @var string
    */
   public $excludedSensitiveCategory;
 
   /**
-   * @param string
+   * Required. An enum for the Display & Video 360 Sensitive category content
+   * classified to be EXCLUDED. This field only accepts the following values: *
+   * `SENSITIVE_CATEGORY_EMBEDDED_VIDEO` *
+   * `SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO`
+   *
+   * Accepted values: SENSITIVE_CATEGORY_UNSPECIFIED,
+   * SENSITIVE_CATEGORY_EMBEDDED_VIDEO, SENSITIVE_CATEGORY_LIVE_STREAMING_VIDEO
+   *
+   * @param self::EXCLUDED_SENSITIVE_CATEGORY_* $excludedSensitiveCategory
    */
   public function setExcludedSensitiveCategory($excludedSensitiveCategory)
   {
     $this->excludedSensitiveCategory = $excludedSensitiveCategory;
   }
   /**
-   * @return string
+   * @return self::EXCLUDED_SENSITIVE_CATEGORY_*
    */
   public function getExcludedSensitiveCategory()
   {

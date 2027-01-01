@@ -40,7 +40,7 @@ class AdvertisersTargetingTypesAssignedTargetingOptions extends \Google\Service\
    * targeting option. Supported targeting types: * `TARGETING_TYPE_CHANNEL` *
    * `TARGETING_TYPE_DIGITAL_CONTENT_LABEL_EXCLUSION` * `TARGETING_TYPE_OMID` *
    * `TARGETING_TYPE_SENSITIVE_CATEGORY_EXCLUSION` * `TARGETING_TYPE_KEYWORD` *
-   * `TARGETING_TYPE_INVENTORY_MODE`
+   * `TARGETING_TYPE_YOUTUBE_VIDEO` * `TARGETING_TYPE_YOUTUBE_CHANNEL`
    * @param AssignedTargetingOption $postBody
    * @param array $optParams Optional parameters.
    * @return AssignedTargetingOption
@@ -61,7 +61,7 @@ class AdvertisersTargetingTypesAssignedTargetingOptions extends \Google\Service\
    * targeting option. Supported targeting types: * `TARGETING_TYPE_CHANNEL` *
    * `TARGETING_TYPE_DIGITAL_CONTENT_LABEL_EXCLUSION` * `TARGETING_TYPE_OMID` *
    * `TARGETING_TYPE_SENSITIVE_CATEGORY_EXCLUSION` * `TARGETING_TYPE_KEYWORD` *
-   * `TARGETING_TYPE_INVENTORY_MODE`
+   * `TARGETING_TYPE_YOUTUBE_VIDEO` * `TARGETING_TYPE_YOUTUBE_CHANNEL`
    * @param string $assignedTargetingOptionId Required. The ID of the assigned
    * targeting option to delete.
    * @param array $optParams Optional parameters.

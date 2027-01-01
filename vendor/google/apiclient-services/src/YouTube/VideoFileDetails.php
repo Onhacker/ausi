@@ -19,34 +19,85 @@ namespace Google\Service\YouTube;
 
 class VideoFileDetails extends \Google\Collection
 {
+  /**
+   * Known video file (such as an MP4 file).
+   */
+  public const FILE_TYPE_video = 'video';
+  /**
+   * Audio-only file (such as an MP3 file).
+   */
+  public const FILE_TYPE_audio = 'audio';
+  /**
+   * Image file (such as a JPEG image).
+   */
+  public const FILE_TYPE_image = 'image';
+  /**
+   * Archive file (such as a ZIP archive).
+   */
+  public const FILE_TYPE_archive = 'archive';
+  /**
+   * Document or text file (such as an MS Word document).
+   */
+  public const FILE_TYPE_document = 'document';
+  /**
+   * Movie project file (such as a Microsoft Windows Movie Maker project).
+   */
+  public const FILE_TYPE_project = 'project';
+  /**
+   * Other non-video file type.
+   */
+  public const FILE_TYPE_other = 'other';
   protected $collection_key = 'videoStreams';
   protected $audioStreamsType = VideoFileDetailsAudioStream::class;
   protected $audioStreamsDataType = 'array';
   /**
+   * The uploaded video file's combined (video and audio) bitrate in bits per
+   * second.
+   *
    * @var string
    */
   public $bitrateBps;
   /**
+   * The uploaded video file's container format.
+   *
    * @var string
    */
   public $container;
   /**
+   * The date and time when the uploaded video file was created. The value is
+   * specified in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The
+   * following ISO 8601 formats are supported: * Date only: `YYYY-MM-DD` * Naive
+   * time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-
+   * DDTHH:MM:SS+HH:MM`
+   *
    * @var string
    */
   public $creationTime;
   /**
+   * The length of the uploaded video in milliseconds.
+   *
    * @var string
    */
   public $durationMs;
   /**
+   * The uploaded file's name. This field is present whether a video file or
+   * another type of file was uploaded.
+   *
    * @var string
    */
   public $fileName;
   /**
+   * The uploaded file's size in bytes. This field is present whether a video
+   * file or another type of file was uploaded.
+   *
    * @var string
    */
   public $fileSize;
   /**
+   * The uploaded file's type as detected by YouTube's video processing engine.
+   * YouTube only processes video files, though this field is present whether a
+   * video file or another type of file was uploaded.
+   *
    * @var string
    */
   public $fileType;
@@ -54,7 +105,10 @@ class VideoFileDetails extends \Google\Collection
   protected $videoStreamsDataType = 'array';
 
   /**
-   * @param VideoFileDetailsAudioStream[]
+   * A list of audio streams contained in the uploaded video file. Each item in
+   * the list contains detailed metadata about an audio stream.
+   *
+   * @param VideoFileDetailsAudioStream[] $audioStreams
    */
   public function setAudioStreams($audioStreams)
   {
@@ -68,7 +122,10 @@ class VideoFileDetails extends \Google\Collection
     return $this->audioStreams;
   }
   /**
-   * @param string
+   * The uploaded video file's combined (video and audio) bitrate in bits per
+   * second.
+   *
+   * @param string $bitrateBps
    */
   public function setBitrateBps($bitrateBps)
   {
@@ -82,7 +139,9 @@ class VideoFileDetails extends \Google\Collection
     return $this->bitrateBps;
   }
   /**
-   * @param string
+   * The uploaded video file's container format.
+   *
+   * @param string $container
    */
   public function setContainer($container)
   {
@@ -96,7 +155,13 @@ class VideoFileDetails extends \Google\Collection
     return $this->container;
   }
   /**
-   * @param string
+   * The date and time when the uploaded video file was created. The value is
+   * specified in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The
+   * following ISO 8601 formats are supported: * Date only: `YYYY-MM-DD` * Naive
+   * time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-
+   * DDTHH:MM:SS+HH:MM`
+   *
+   * @param string $creationTime
    */
   public function setCreationTime($creationTime)
   {
@@ -110,7 +175,9 @@ class VideoFileDetails extends \Google\Collection
     return $this->creationTime;
   }
   /**
-   * @param string
+   * The length of the uploaded video in milliseconds.
+   *
+   * @param string $durationMs
    */
   public function setDurationMs($durationMs)
   {
@@ -124,7 +191,10 @@ class VideoFileDetails extends \Google\Collection
     return $this->durationMs;
   }
   /**
-   * @param string
+   * The uploaded file's name. This field is present whether a video file or
+   * another type of file was uploaded.
+   *
+   * @param string $fileName
    */
   public function setFileName($fileName)
   {
@@ -138,7 +208,10 @@ class VideoFileDetails extends \Google\Collection
     return $this->fileName;
   }
   /**
-   * @param string
+   * The uploaded file's size in bytes. This field is present whether a video
+   * file or another type of file was uploaded.
+   *
+   * @param string $fileSize
    */
   public function setFileSize($fileSize)
   {
@@ -152,21 +225,30 @@ class VideoFileDetails extends \Google\Collection
     return $this->fileSize;
   }
   /**
-   * @param string
+   * The uploaded file's type as detected by YouTube's video processing engine.
+   * YouTube only processes video files, though this field is present whether a
+   * video file or another type of file was uploaded.
+   *
+   * Accepted values: video, audio, image, archive, document, project, other
+   *
+   * @param self::FILE_TYPE_* $fileType
    */
   public function setFileType($fileType)
   {
     $this->fileType = $fileType;
   }
   /**
-   * @return string
+   * @return self::FILE_TYPE_*
    */
   public function getFileType()
   {
     return $this->fileType;
   }
   /**
-   * @param VideoFileDetailsVideoStream[]
+   * A list of video streams contained in the uploaded video file. Each item in
+   * the list contains detailed metadata about a video stream.
+   *
+   * @param VideoFileDetailsVideoStream[] $videoStreams
    */
   public function setVideoStreams($videoStreams)
   {

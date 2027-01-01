@@ -32,9 +32,17 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
   protected $includedFirstPartyAndPartnerAudienceGroupsDataType = 'array';
   protected $includedGoogleAudienceGroupType = GoogleAudienceGroup::class;
   protected $includedGoogleAudienceGroupDataType = '';
+  protected $includedLookalikeAudienceGroupType = LookalikeAudienceGroup::class;
+  protected $includedLookalikeAudienceGroupDataType = '';
 
   /**
-   * @param FirstPartyAndPartnerAudienceGroup
+   * Optional. The first party and partner audience ids and recencies of the
+   * excluded first party and partner audience group. Used for negative
+   * targeting. The COMPLEMENT of the UNION of this group and other excluded
+   * audience groups is used as an INTERSECTION to any positive audience
+   * targeting. All items are logically ‘OR’ of each other.
+   *
+   * @param FirstPartyAndPartnerAudienceGroup $excludedFirstPartyAndPartnerAudienceGroup
    */
   public function setExcludedFirstPartyAndPartnerAudienceGroup(FirstPartyAndPartnerAudienceGroup $excludedFirstPartyAndPartnerAudienceGroup)
   {
@@ -48,7 +56,13 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
     return $this->excludedFirstPartyAndPartnerAudienceGroup;
   }
   /**
-   * @param GoogleAudienceGroup
+   * Optional. The Google audience ids of the excluded Google audience group.
+   * Used for negative targeting. The COMPLEMENT of the UNION of this group and
+   * other excluded audience groups is used as an INTERSECTION to any positive
+   * audience targeting. Only contains Affinity, In-market and Installed-apps
+   * type Google audiences. All items are logically ‘OR’ of each other.
+   *
+   * @param GoogleAudienceGroup $excludedGoogleAudienceGroup
    */
   public function setExcludedGoogleAudienceGroup(GoogleAudienceGroup $excludedGoogleAudienceGroup)
   {
@@ -62,7 +76,10 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
     return $this->excludedGoogleAudienceGroup;
   }
   /**
-   * @param CombinedAudienceGroup
+   * Optional. The combined audience ids of the included combined audience
+   * group. Contains combined audience ids only.
+   *
+   * @param CombinedAudienceGroup $includedCombinedAudienceGroup
    */
   public function setIncludedCombinedAudienceGroup(CombinedAudienceGroup $includedCombinedAudienceGroup)
   {
@@ -76,7 +93,10 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
     return $this->includedCombinedAudienceGroup;
   }
   /**
-   * @param CustomListGroup
+   * Optional. The custom list ids of the included custom list group. Contains
+   * custom list ids only.
+   *
+   * @param CustomListGroup $includedCustomListGroup
    */
   public function setIncludedCustomListGroup(CustomListGroup $includedCustomListGroup)
   {
@@ -90,7 +110,14 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
     return $this->includedCustomListGroup;
   }
   /**
-   * @param FirstPartyAndPartnerAudienceGroup[]
+   * Optional. The first party and partner audience ids and recencies of
+   * included first party and partner audience groups. Each first party and
+   * partner audience group contains first party and partner audience ids only.
+   * The relation between each first party and partner audience group is
+   * INTERSECTION, and the result is UNION'ed with other audience groups.
+   * Repeated groups with the same settings will be ignored.
+   *
+   * @param FirstPartyAndPartnerAudienceGroup[] $includedFirstPartyAndPartnerAudienceGroups
    */
   public function setIncludedFirstPartyAndPartnerAudienceGroups($includedFirstPartyAndPartnerAudienceGroups)
   {
@@ -104,7 +131,10 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
     return $this->includedFirstPartyAndPartnerAudienceGroups;
   }
   /**
-   * @param GoogleAudienceGroup
+   * Optional. The Google audience ids of the included Google audience group.
+   * Contains Google audience ids only.
+   *
+   * @param GoogleAudienceGroup $includedGoogleAudienceGroup
    */
   public function setIncludedGoogleAudienceGroup(GoogleAudienceGroup $includedGoogleAudienceGroup)
   {
@@ -116,6 +146,23 @@ class AudienceGroupAssignedTargetingOptionDetails extends \Google\Collection
   public function getIncludedGoogleAudienceGroup()
   {
     return $this->includedGoogleAudienceGroup;
+  }
+  /**
+   * Optional. The lookalike audience group ids of the included lookalike
+   * audience group. Contains lookalike audience group ids only.
+   *
+   * @param LookalikeAudienceGroup $includedLookalikeAudienceGroup
+   */
+  public function setIncludedLookalikeAudienceGroup(LookalikeAudienceGroup $includedLookalikeAudienceGroup)
+  {
+    $this->includedLookalikeAudienceGroup = $includedLookalikeAudienceGroup;
+  }
+  /**
+   * @return LookalikeAudienceGroup
+   */
+  public function getIncludedLookalikeAudienceGroup()
+  {
+    return $this->includedLookalikeAudienceGroup;
   }
 }
 

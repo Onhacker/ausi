@@ -20,30 +20,60 @@ namespace Google\Service\Contactcenterinsights;
 class GoogleCloudContactcenterinsightsV1FeedbackLabel extends \Google\Model
 {
   /**
+   * Output only. Create time of the label.
+   *
    * @var string
    */
   public $createTime;
   /**
+   * String label used for Topic Modeling.
+   *
    * @var string
    */
   public $label;
   /**
+   * Name of the resource to be labeled. Supported resources are: * `projects/{p
+   * roject}/locations/{location}/qaScorecards/{scorecard}/revisions/{revision}/
+   * qaQuestions/{question}` *
+   * `projects/{project}/locations/{location}/issueModels/{issue_model}` *
+   * `projects/{project}/locations/{location}/generators/{generator_id}`
+   *
    * @var string
    */
   public $labeledResource;
   /**
+   * Immutable. Resource name of the FeedbackLabel. Format: projects/{project}/l
+   * ocations/{location}/conversations/{conversation}/feedbackLabels/{feedback_l
+   * abel}
+   *
    * @var string
    */
   public $name;
   protected $qaAnswerLabelType = GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue::class;
   protected $qaAnswerLabelDataType = '';
   /**
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzi;
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzs;
+  /**
+   * Output only. Update time of the label.
+   *
    * @var string
    */
   public $updateTime;
 
   /**
-   * @param string
+   * Output only. Create time of the label.
+   *
+   * @param string $createTime
    */
   public function setCreateTime($createTime)
   {
@@ -57,7 +87,9 @@ class GoogleCloudContactcenterinsightsV1FeedbackLabel extends \Google\Model
     return $this->createTime;
   }
   /**
-   * @param string
+   * String label used for Topic Modeling.
+   *
+   * @param string $label
    */
   public function setLabel($label)
   {
@@ -71,7 +103,13 @@ class GoogleCloudContactcenterinsightsV1FeedbackLabel extends \Google\Model
     return $this->label;
   }
   /**
-   * @param string
+   * Name of the resource to be labeled. Supported resources are: * `projects/{p
+   * roject}/locations/{location}/qaScorecards/{scorecard}/revisions/{revision}/
+   * qaQuestions/{question}` *
+   * `projects/{project}/locations/{location}/issueModels/{issue_model}` *
+   * `projects/{project}/locations/{location}/generators/{generator_id}`
+   *
+   * @param string $labeledResource
    */
   public function setLabeledResource($labeledResource)
   {
@@ -85,7 +123,11 @@ class GoogleCloudContactcenterinsightsV1FeedbackLabel extends \Google\Model
     return $this->labeledResource;
   }
   /**
-   * @param string
+   * Immutable. Resource name of the FeedbackLabel. Format: projects/{project}/l
+   * ocations/{location}/conversations/{conversation}/feedbackLabels/{feedback_l
+   * abel}
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -99,7 +141,9 @@ class GoogleCloudContactcenterinsightsV1FeedbackLabel extends \Google\Model
     return $this->name;
   }
   /**
-   * @param GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue
+   * QaAnswer label used for Quality AI example conversations.
+   *
+   * @param GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue $qaAnswerLabel
    */
   public function setQaAnswerLabel(GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue $qaAnswerLabel)
   {
@@ -113,7 +157,41 @@ class GoogleCloudContactcenterinsightsV1FeedbackLabel extends \Google\Model
     return $this->qaAnswerLabel;
   }
   /**
-   * @param string
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @param bool $satisfiesPzi
+   */
+  public function setSatisfiesPzi($satisfiesPzi)
+  {
+    $this->satisfiesPzi = $satisfiesPzi;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzi()
+  {
+    return $this->satisfiesPzi;
+  }
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @param bool $satisfiesPzs
+   */
+  public function setSatisfiesPzs($satisfiesPzs)
+  {
+    $this->satisfiesPzs = $satisfiesPzs;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzs()
+  {
+    return $this->satisfiesPzs;
+  }
+  /**
+   * Output only. Update time of the label.
+   *
+   * @param string $updateTime
    */
   public function setUpdateTime($updateTime)
   {

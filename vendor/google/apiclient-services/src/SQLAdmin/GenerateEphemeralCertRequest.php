@@ -24,24 +24,36 @@ class GenerateEphemeralCertRequest extends \Google\Model
         "publicKey" => "public_key",
   ];
   /**
+   * Optional. Access token to include in the signed certificate.
+   *
    * @var string
    */
   public $accessToken;
   /**
+   * PEM encoded public key to include in the signed certificate.
+   *
    * @var string
    */
   public $publicKey;
   /**
+   * Optional. Optional snapshot read timestamp to trade freshness for
+   * performance.
+   *
    * @var string
    */
   public $readTime;
   /**
+   * Optional. The valid duration of the certificate. The maximum duration is 25
+   * hours.
+   *
    * @var string
    */
   public $validDuration;
 
   /**
-   * @param string
+   * Optional. Access token to include in the signed certificate.
+   *
+   * @param string $accessToken
    */
   public function setAccessToken($accessToken)
   {
@@ -55,7 +67,9 @@ class GenerateEphemeralCertRequest extends \Google\Model
     return $this->accessToken;
   }
   /**
-   * @param string
+   * PEM encoded public key to include in the signed certificate.
+   *
+   * @param string $publicKey
    */
   public function setPublicKey($publicKey)
   {
@@ -69,7 +83,10 @@ class GenerateEphemeralCertRequest extends \Google\Model
     return $this->publicKey;
   }
   /**
-   * @param string
+   * Optional. Optional snapshot read timestamp to trade freshness for
+   * performance.
+   *
+   * @param string $readTime
    */
   public function setReadTime($readTime)
   {
@@ -83,7 +100,10 @@ class GenerateEphemeralCertRequest extends \Google\Model
     return $this->readTime;
   }
   /**
-   * @param string
+   * Optional. The valid duration of the certificate. The maximum duration is 25
+   * hours.
+   *
+   * @param string $validDuration
    */
   public function setValidDuration($validDuration)
   {

@@ -20,12 +20,16 @@ namespace Google\Service\YouTube;
 class PlaylistContentDetails extends \Google\Model
 {
   /**
+   * Output only. The number of videos in the playlist.
+   *
    * @var string
    */
   public $itemCount;
 
   /**
-   * @param string
+   * Output only. The number of videos in the playlist.
+   *
+   * @param string $itemCount
    */
   public function setItemCount($itemCount)
   {

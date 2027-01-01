@@ -20,24 +20,45 @@ namespace Google\Service\YouTube;
 class PlaylistImageSnippet extends \Google\Model
 {
   /**
+   * The main custom thumbnail image for the playlist.
+   */
+  public const TYPE_hero = 'hero';
+  /**
+   * Read-only. The image height, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
+   *
    * @var int
    */
   public $height;
   /**
+   * The ID of the playlist that this image is associated with.
+   *
    * @var string
    */
   public $playlistId;
   /**
+   * The image type. `hero` identifies the main custom thumbnail image for the
+   * playlist.
+   *
    * @var string
    */
   public $type;
   /**
+   * Read-only. The image width, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
+   *
    * @var int
    */
   public $width;
 
   /**
-   * @param int
+   * Read-only. The image height, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
+   *
+   * @param int $height
    */
   public function setHeight($height)
   {
@@ -51,7 +72,9 @@ class PlaylistImageSnippet extends \Google\Model
     return $this->height;
   }
   /**
-   * @param string
+   * The ID of the playlist that this image is associated with.
+   *
+   * @param string $playlistId
    */
   public function setPlaylistId($playlistId)
   {
@@ -65,21 +88,30 @@ class PlaylistImageSnippet extends \Google\Model
     return $this->playlistId;
   }
   /**
-   * @param string
+   * The image type. `hero` identifies the main custom thumbnail image for the
+   * playlist.
+   *
+   * Accepted values: hero
+   *
+   * @param self::TYPE_* $type
    */
   public function setType($type)
   {
     $this->type = $type;
   }
   /**
-   * @return string
+   * @return self::TYPE_*
    */
   public function getType()
   {
     return $this->type;
   }
   /**
-   * @param int
+   * Read-only. The image width, in pixels. The server computes this value from
+   * the uploaded image and rejects requests that specify it on insert or
+   * update.
+   *
+   * @param int $width
    */
   public function setWidth($width)
   {

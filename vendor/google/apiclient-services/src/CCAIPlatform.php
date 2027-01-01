@@ -40,6 +40,7 @@ class CCAIPlatform extends \Google\Service
 
   public $projects_locations;
   public $projects_locations_contactCenters;
+  public $projects_locations_contactCenters_phoneNumbers;
   public $projects_locations_operations;
   public $rootUrlTemplate;
 
@@ -66,7 +67,17 @@ class CCAIPlatform extends \Google\Service
         'locations',
         [
           'methods' => [
-            'get' => [
+            'generateShifts' => [
+              'path' => 'v1alpha1/{+parent}:generateShifts',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'get' => [
               'path' => 'v1alpha1/{+name}',
               'httpMethod' => 'GET',
               'parameters' => [
@@ -213,6 +224,34 @@ class CCAIPlatform extends \Google\Service
           ]
         ]
     );
+    $this->projects_locations_contactCenters_phoneNumbers = new CCAIPlatform\Resource\ProjectsLocationsContactCentersPhoneNumbers(
+        $this,
+        $this->serviceName,
+        'phoneNumbers',
+        [
+          'methods' => [
+            'list' => [
+              'path' => 'v1alpha1/{+parent}/phoneNumbers',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
     $this->projects_locations_operations = new CCAIPlatform\Resource\ProjectsLocationsOperations(
         $this,
         $this->serviceName,
@@ -269,6 +308,10 @@ class CCAIPlatform extends \Google\Service
                 'pageToken' => [
                   'location' => 'query',
                   'type' => 'string',
+                ],
+                'returnPartialSuccess' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
                 ],
               ],
             ],

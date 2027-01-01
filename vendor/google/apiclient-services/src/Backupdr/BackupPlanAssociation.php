@@ -19,44 +19,168 @@ namespace Google\Service\Backupdr;
 
 class BackupPlanAssociation extends \Google\Collection
 {
-  protected $collection_key = 'rulesConfigInfo';
   /**
+   * State not set.
+   */
+  public const STATE_STATE_UNSPECIFIED = 'STATE_UNSPECIFIED';
+  /**
+   * The resource is being created.
+   */
+  public const STATE_CREATING = 'CREATING';
+  /**
+   * The resource has been created and is fully usable.
+   */
+  public const STATE_ACTIVE = 'ACTIVE';
+  /**
+   * The resource is being deleted.
+   */
+  public const STATE_DELETING = 'DELETING';
+  /**
+   * The resource has been created but is not usable.
+   */
+  public const STATE_INACTIVE = 'INACTIVE';
+  /**
+   * The resource is being updated.
+   */
+  public const STATE_UPDATING = 'UPDATING';
+  /**
+   * The resource has been created but backups are paused.
+   */
+  public const STATE_PAUSED = 'PAUSED';
+  protected $collection_key = 'rulesConfigInfo';
+  protected $alloydbClusterBackupPlanAssociationPropertiesType = AlloyDBClusterBackupPlanAssociationProperties::class;
+  protected $alloydbClusterBackupPlanAssociationPropertiesDataType = '';
+  /**
+   * Output only. The resource name of the `AutoProtectionPolicyBinding` that
+   * manages this association, if any. Format: `projects/{project}/locations/{lo
+   * cation}/autoProtectionPolicies/{policy}/bindings/{binding}`.
+   *
+   * @var string
+   */
+  public $autoProtectionPolicyBinding;
+  /**
+   * Required. Resource name of backup plan which needs to be applied on
+   * workload. Format:
+   * projects/{project}/locations/{location}/backupPlans/{backupPlanId}
+   *
    * @var string
    */
   public $backupPlan;
   /**
+   * Output only. The user friendly revision ID of the `BackupPlanRevision`.
+   * Example: v0, v1, v2, etc.
+   *
+   * @var string
+   */
+  public $backupPlanRevisionId;
+  /**
+   * Output only. The resource id of the `BackupPlanRevision`. Format: `projects
+   * /{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revisi
+   * on_id}`
+   *
+   * @var string
+   */
+  public $backupPlanRevisionName;
+  protected $cloudSqlInstanceBackupPlanAssociationPropertiesType = CloudSqlInstanceBackupPlanAssociationProperties::class;
+  protected $cloudSqlInstanceBackupPlanAssociationPropertiesDataType = '';
+  /**
+   * Output only. The time when the instance was created.
+   *
    * @var string
    */
   public $createTime;
   /**
+   * Output only. Resource name of data source which will be used as storage
+   * location for backups taken. Format : projects/{project}/locations/{location
+   * }/backupVaults/{backupvault}/dataSources/{datasource}
+   *
    * @var string
    */
   public $dataSource;
+  protected $filestoreInstanceBackupPlanAssociationPropertiesType = FilestoreInstanceBackupPlanAssociationProperties::class;
+  protected $filestoreInstanceBackupPlanAssociationPropertiesDataType = '';
   /**
+   * Output only. Identifier. The resource name of BackupPlanAssociation in
+   * below format Format : projects/{project}/locations/{location}/backupPlanAss
+   * ociations/{backupPlanAssociationId}
+   *
    * @var string
    */
   public $name;
+  protected $netappVolumeBackupPlanAssociationPropertiesType = NetAppVolumeBackupPlanAssociationProperties::class;
+  protected $netappVolumeBackupPlanAssociationPropertiesDataType = '';
   /**
+   * Required. Immutable. Resource name of workload on which the backup plan is
+   * applied. The format can either be the resource name (e.g., "projects/my-
+   * project/zones/us-central1-a/instances/my-instance") or the full resource
+   * URI (e.g., "https://www.googleapis.com/compute/v1/projects/my-
+   * project/zones/us-central1-a/instances/my-instance").
+   *
    * @var string
    */
   public $resource;
   /**
+   * Required. Immutable. Resource type of workload on which backupplan is
+   * applied
+   *
    * @var string
    */
   public $resourceType;
   protected $rulesConfigInfoType = RuleConfigInfo::class;
   protected $rulesConfigInfoDataType = 'array';
   /**
+   * Output only. The BackupPlanAssociation resource state.
+   *
    * @var string
    */
   public $state;
   /**
+   * Output only. The time when the instance was updated.
+   *
    * @var string
    */
   public $updateTime;
 
   /**
-   * @param string
+   * Output only. AlloyDB cluster's backup plan association properties.
+   *
+   * @param AlloyDBClusterBackupPlanAssociationProperties $alloydbClusterBackupPlanAssociationProperties
+   */
+  public function setAlloydbClusterBackupPlanAssociationProperties(AlloyDBClusterBackupPlanAssociationProperties $alloydbClusterBackupPlanAssociationProperties)
+  {
+    $this->alloydbClusterBackupPlanAssociationProperties = $alloydbClusterBackupPlanAssociationProperties;
+  }
+  /**
+   * @return AlloyDBClusterBackupPlanAssociationProperties
+   */
+  public function getAlloydbClusterBackupPlanAssociationProperties()
+  {
+    return $this->alloydbClusterBackupPlanAssociationProperties;
+  }
+  /**
+   * Output only. The resource name of the `AutoProtectionPolicyBinding` that
+   * manages this association, if any. Format: `projects/{project}/locations/{lo
+   * cation}/autoProtectionPolicies/{policy}/bindings/{binding}`.
+   *
+   * @param string $autoProtectionPolicyBinding
+   */
+  public function setAutoProtectionPolicyBinding($autoProtectionPolicyBinding)
+  {
+    $this->autoProtectionPolicyBinding = $autoProtectionPolicyBinding;
+  }
+  /**
+   * @return string
+   */
+  public function getAutoProtectionPolicyBinding()
+  {
+    return $this->autoProtectionPolicyBinding;
+  }
+  /**
+   * Required. Resource name of backup plan which needs to be applied on
+   * workload. Format:
+   * projects/{project}/locations/{location}/backupPlans/{backupPlanId}
+   *
+   * @param string $backupPlan
    */
   public function setBackupPlan($backupPlan)
   {
@@ -70,7 +194,60 @@ class BackupPlanAssociation extends \Google\Collection
     return $this->backupPlan;
   }
   /**
-   * @param string
+   * Output only. The user friendly revision ID of the `BackupPlanRevision`.
+   * Example: v0, v1, v2, etc.
+   *
+   * @param string $backupPlanRevisionId
+   */
+  public function setBackupPlanRevisionId($backupPlanRevisionId)
+  {
+    $this->backupPlanRevisionId = $backupPlanRevisionId;
+  }
+  /**
+   * @return string
+   */
+  public function getBackupPlanRevisionId()
+  {
+    return $this->backupPlanRevisionId;
+  }
+  /**
+   * Output only. The resource id of the `BackupPlanRevision`. Format: `projects
+   * /{project}/locations/{location}/backupPlans/{backup_plan}/revisions/{revisi
+   * on_id}`
+   *
+   * @param string $backupPlanRevisionName
+   */
+  public function setBackupPlanRevisionName($backupPlanRevisionName)
+  {
+    $this->backupPlanRevisionName = $backupPlanRevisionName;
+  }
+  /**
+   * @return string
+   */
+  public function getBackupPlanRevisionName()
+  {
+    return $this->backupPlanRevisionName;
+  }
+  /**
+   * Output only. Cloud SQL instance's backup plan association properties.
+   *
+   * @param CloudSqlInstanceBackupPlanAssociationProperties $cloudSqlInstanceBackupPlanAssociationProperties
+   */
+  public function setCloudSqlInstanceBackupPlanAssociationProperties(CloudSqlInstanceBackupPlanAssociationProperties $cloudSqlInstanceBackupPlanAssociationProperties)
+  {
+    $this->cloudSqlInstanceBackupPlanAssociationProperties = $cloudSqlInstanceBackupPlanAssociationProperties;
+  }
+  /**
+   * @return CloudSqlInstanceBackupPlanAssociationProperties
+   */
+  public function getCloudSqlInstanceBackupPlanAssociationProperties()
+  {
+    return $this->cloudSqlInstanceBackupPlanAssociationProperties;
+  }
+  /**
+   * Output only. The time when the instance was created.
+   *
+   * @param string $createTime
    */
   public function setCreateTime($createTime)
   {
@@ -84,7 +261,11 @@ class BackupPlanAssociation extends \Google\Collection
     return $this->createTime;
   }
   /**
-   * @param string
+   * Output only. Resource name of data source which will be used as storage
+   * location for backups taken. Format : projects/{project}/locations/{location
+   * }/backupVaults/{backupvault}/dataSources/{datasource}
+   *
+   * @param string $dataSource
    */
   public function setDataSource($dataSource)
   {
@@ -98,7 +279,27 @@ class BackupPlanAssociation extends \Google\Collection
     return $this->dataSource;
   }
   /**
-   * @param string
+   * Output only. Filestore instance's backup plan association properties.
+   *
+   * @param FilestoreInstanceBackupPlanAssociationProperties $filestoreInstanceBackupPlanAssociationProperties
+   */
+  public function setFilestoreInstanceBackupPlanAssociationProperties(FilestoreInstanceBackupPlanAssociationProperties $filestoreInstanceBackupPlanAssociationProperties)
+  {
+    $this->filestoreInstanceBackupPlanAssociationProperties = $filestoreInstanceBackupPlanAssociationProperties;
+  }
+  /**
+   * @return FilestoreInstanceBackupPlanAssociationProperties
+   */
+  public function getFilestoreInstanceBackupPlanAssociationProperties()
+  {
+    return $this->filestoreInstanceBackupPlanAssociationProperties;
+  }
+  /**
+   * Output only. Identifier. The resource name of BackupPlanAssociation in
+   * below format Format : projects/{project}/locations/{location}/backupPlanAss
+   * ociations/{backupPlanAssociationId}
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -112,7 +313,29 @@ class BackupPlanAssociation extends \Google\Collection
     return $this->name;
   }
   /**
-   * @param string
+   * Output only. NetApp volume backup plan association properties.
+   *
+   * @param NetAppVolumeBackupPlanAssociationProperties $netappVolumeBackupPlanAssociationProperties
+   */
+  public function setNetappVolumeBackupPlanAssociationProperties(NetAppVolumeBackupPlanAssociationProperties $netappVolumeBackupPlanAssociationProperties)
+  {
+    $this->netappVolumeBackupPlanAssociationProperties = $netappVolumeBackupPlanAssociationProperties;
+  }
+  /**
+   * @return NetAppVolumeBackupPlanAssociationProperties
+   */
+  public function getNetappVolumeBackupPlanAssociationProperties()
+  {
+    return $this->netappVolumeBackupPlanAssociationProperties;
+  }
+  /**
+   * Required. Immutable. Resource name of workload on which the backup plan is
+   * applied. The format can either be the resource name (e.g., "projects/my-
+   * project/zones/us-central1-a/instances/my-instance") or the full resource
+   * URI (e.g., "https://www.googleapis.com/compute/v1/projects/my-
+   * project/zones/us-central1-a/instances/my-instance").
+   *
+   * @param string $resource
    */
   public function setResource($resource)
   {
@@ -126,7 +349,10 @@ class BackupPlanAssociation extends \Google\Collection
     return $this->resource;
   }
   /**
-   * @param string
+   * Required. Immutable. Resource type of workload on which backupplan is
+   * applied
+   *
+   * @param string $resourceType
    */
   public function setResourceType($resourceType)
   {
@@ -140,7 +366,9 @@ class BackupPlanAssociation extends \Google\Collection
     return $this->resourceType;
   }
   /**
-   * @param RuleConfigInfo[]
+   * Output only. The config info related to backup rules.
+   *
+   * @param RuleConfigInfo[] $rulesConfigInfo
    */
   public function setRulesConfigInfo($rulesConfigInfo)
   {
@@ -154,21 +382,28 @@ class BackupPlanAssociation extends \Google\Collection
     return $this->rulesConfigInfo;
   }
   /**
-   * @param string
+   * Output only. The BackupPlanAssociation resource state.
+   *
+   * Accepted values: STATE_UNSPECIFIED, CREATING, ACTIVE, DELETING, INACTIVE,
+   * UPDATING, PAUSED
+   *
+   * @param self::STATE_* $state
    */
   public function setState($state)
   {
     $this->state = $state;
   }
   /**
-   * @return string
+   * @return self::STATE_*
    */
   public function getState()
   {
     return $this->state;
   }
   /**
-   * @param string
+   * Output only. The time when the instance was updated.
+   *
+   * @param string $updateTime
    */
   public function setUpdateTime($updateTime)
   {

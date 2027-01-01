@@ -21,19 +21,36 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
 {
   protected $collection_key = 'pythonPackages';
   /**
+   * Path to the artifact manifest for non-container artifacts uploaded to Cloud
+   * Storage. Only populated when artifacts are uploaded to Cloud Storage.
+   *
    * @var string
    */
   public $artifactManifest;
   protected $artifactTimingType = GoogleDevtoolsCloudbuildV1TimeSpan::class;
   protected $artifactTimingDataType = '';
   /**
+   * List of build step digests, in the order corresponding to build step
+   * indices.
+   *
    * @var string[]
    */
   public $buildStepImages;
   /**
+   * List of build step outputs, produced by builder images, in the order
+   * corresponding to build step indices. [Cloud
+   * Builders](https://cloud.google.com/cloud-build/docs/cloud-builders) can
+   * produce this output by writing to `$BUILDER_OUTPUT/output`. Only the first
+   * 50KB of data is stored. Note that the `$BUILDER_OUTPUT` variable is read-
+   * only and can't be substituted.
+   *
    * @var string[]
    */
   public $buildStepOutputs;
+  protected $buildStepResultsType = GoogleDevtoolsCloudbuildV1BuildStepResults::class;
+  protected $buildStepResultsDataType = 'map';
+  protected $genericArtifactsType = GoogleDevtoolsCloudbuildV1UploadedGenericArtifact::class;
+  protected $genericArtifactsDataType = 'array';
   protected $goModulesType = GoogleDevtoolsCloudbuildV1UploadedGoModule::class;
   protected $goModulesDataType = 'array';
   protected $imagesType = GoogleDevtoolsCloudbuildV1BuiltImage::class;
@@ -43,14 +60,22 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
   protected $npmPackagesType = GoogleDevtoolsCloudbuildV1UploadedNpmPackage::class;
   protected $npmPackagesDataType = 'array';
   /**
+   * Number of non-container artifacts uploaded to Cloud Storage. Only populated
+   * when artifacts are uploaded to Cloud Storage.
+   *
    * @var string
    */
   public $numArtifacts;
   protected $pythonPackagesType = GoogleDevtoolsCloudbuildV1UploadedPythonPackage::class;
   protected $pythonPackagesDataType = 'array';
+  protected $resourceUsageType = GoogleDevtoolsCloudbuildV1BuildResourceUsage::class;
+  protected $resourceUsageDataType = '';
 
   /**
-   * @param string
+   * Path to the artifact manifest for non-container artifacts uploaded to Cloud
+   * Storage. Only populated when artifacts are uploaded to Cloud Storage.
+   *
+   * @param string $artifactManifest
    */
   public function setArtifactManifest($artifactManifest)
   {
@@ -64,7 +89,9 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->artifactManifest;
   }
   /**
-   * @param GoogleDevtoolsCloudbuildV1TimeSpan
+   * Time to push all non-container artifacts to Cloud Storage.
+   *
+   * @param GoogleDevtoolsCloudbuildV1TimeSpan $artifactTiming
    */
   public function setArtifactTiming(GoogleDevtoolsCloudbuildV1TimeSpan $artifactTiming)
   {
@@ -78,7 +105,10 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->artifactTiming;
   }
   /**
-   * @param string[]
+   * List of build step digests, in the order corresponding to build step
+   * indices.
+   *
+   * @param string[] $buildStepImages
    */
   public function setBuildStepImages($buildStepImages)
   {
@@ -92,7 +122,14 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->buildStepImages;
   }
   /**
-   * @param string[]
+   * List of build step outputs, produced by builder images, in the order
+   * corresponding to build step indices. [Cloud
+   * Builders](https://cloud.google.com/cloud-build/docs/cloud-builders) can
+   * produce this output by writing to `$BUILDER_OUTPUT/output`. Only the first
+   * 50KB of data is stored. Note that the `$BUILDER_OUTPUT` variable is read-
+   * only and can't be substituted.
+   *
+   * @param string[] $buildStepOutputs
    */
   public function setBuildStepOutputs($buildStepOutputs)
   {
@@ -106,7 +143,43 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->buildStepOutputs;
   }
   /**
-   * @param GoogleDevtoolsCloudbuildV1UploadedGoModule[]
+   * Results for build steps. step_id ->
+   *
+   * @param GoogleDevtoolsCloudbuildV1BuildStepResults[] $buildStepResults
+   */
+  public function setBuildStepResults($buildStepResults)
+  {
+    $this->buildStepResults = $buildStepResults;
+  }
+  /**
+   * @return GoogleDevtoolsCloudbuildV1BuildStepResults[]
+   */
+  public function getBuildStepResults()
+  {
+    return $this->buildStepResults;
+  }
+  /**
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   *
+   * @param GoogleDevtoolsCloudbuildV1UploadedGenericArtifact[] $genericArtifacts
+   */
+  public function setGenericArtifacts($genericArtifacts)
+  {
+    $this->genericArtifacts = $genericArtifacts;
+  }
+  /**
+   * @return GoogleDevtoolsCloudbuildV1UploadedGenericArtifact[]
+   */
+  public function getGenericArtifacts()
+  {
+    return $this->genericArtifacts;
+  }
+  /**
+   * Optional. Go module artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   *
+   * @param GoogleDevtoolsCloudbuildV1UploadedGoModule[] $goModules
    */
   public function setGoModules($goModules)
   {
@@ -120,7 +193,9 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->goModules;
   }
   /**
-   * @param GoogleDevtoolsCloudbuildV1BuiltImage[]
+   * Container images that were built as a part of the build.
+   *
+   * @param GoogleDevtoolsCloudbuildV1BuiltImage[] $images
    */
   public function setImages($images)
   {
@@ -134,7 +209,9 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->images;
   }
   /**
-   * @param GoogleDevtoolsCloudbuildV1UploadedMavenArtifact[]
+   * Maven artifacts uploaded to Artifact Registry at the end of the build.
+   *
+   * @param GoogleDevtoolsCloudbuildV1UploadedMavenArtifact[] $mavenArtifacts
    */
   public function setMavenArtifacts($mavenArtifacts)
   {
@@ -148,7 +225,9 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->mavenArtifacts;
   }
   /**
-   * @param GoogleDevtoolsCloudbuildV1UploadedNpmPackage[]
+   * Npm packages uploaded to Artifact Registry at the end of the build.
+   *
+   * @param GoogleDevtoolsCloudbuildV1UploadedNpmPackage[] $npmPackages
    */
   public function setNpmPackages($npmPackages)
   {
@@ -162,7 +241,10 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->npmPackages;
   }
   /**
-   * @param string
+   * Number of non-container artifacts uploaded to Cloud Storage. Only populated
+   * when artifacts are uploaded to Cloud Storage.
+   *
+   * @param string $numArtifacts
    */
   public function setNumArtifacts($numArtifacts)
   {
@@ -176,7 +258,9 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
     return $this->numArtifacts;
   }
   /**
-   * @param GoogleDevtoolsCloudbuildV1UploadedPythonPackage[]
+   * Python artifacts uploaded to Artifact Registry at the end of the build.
+   *
+   * @param GoogleDevtoolsCloudbuildV1UploadedPythonPackage[] $pythonPackages
    */
   public function setPythonPackages($pythonPackages)
   {
@@ -188,6 +272,22 @@ class GoogleDevtoolsCloudbuildV1Results extends \Google\Collection
   public function getPythonPackages()
   {
     return $this->pythonPackages;
+  }
+  /**
+   * Output only. Aggregated metrics for the build.
+   *
+   * @param GoogleDevtoolsCloudbuildV1BuildResourceUsage $resourceUsage
+   */
+  public function setResourceUsage(GoogleDevtoolsCloudbuildV1BuildResourceUsage $resourceUsage)
+  {
+    $this->resourceUsage = $resourceUsage;
+  }
+  /**
+   * @return GoogleDevtoolsCloudbuildV1BuildResourceUsage
+   */
+  public function getResourceUsage()
+  {
+    return $this->resourceUsage;
   }
 }
 

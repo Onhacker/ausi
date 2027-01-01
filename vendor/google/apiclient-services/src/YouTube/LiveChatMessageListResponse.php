@@ -23,42 +23,67 @@ class LiveChatMessageListResponse extends \Google\Collection
   protected $activePollItemType = LiveChatMessage::class;
   protected $activePollItemDataType = '';
   /**
+   * Output only. Etag of this resource.
+   *
    * @var string
    */
   public $etag;
   /**
+   * Serialized EventId of the request which produced this response.
+   *
+   * @deprecated
    * @var string
    */
   public $eventId;
   protected $itemsType = LiveChatMessage::class;
   protected $itemsDataType = 'array';
   /**
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatMessageListResponse"`.
+   *
    * @var string
    */
   public $kind;
   /**
+   * The token to pass as the `pageToken` parameter to retrieve the next page of
+   * messages, or to reopen `liveChatMessages.streamList` after the server
+   * closes the stream or your client disconnects.
+   *
    * @var string
    */
   public $nextPageToken;
   /**
+   * The date and time when the underlying stream went offline.
+   *
    * @var string
    */
   public $offlineAt;
   protected $pageInfoType = PageInfo::class;
   protected $pageInfoDataType = '';
   /**
+   * The amount of time, in milliseconds, that the client should wait before
+   * polling again. Returned by `liveChatMessages.list` only; omitted by
+   * `liveChatMessages.streamList`.
+   *
    * @var string
    */
   public $pollingIntervalMillis;
   protected $tokenPaginationType = TokenPagination::class;
   protected $tokenPaginationDataType = '';
   /**
+   * Identifies the visitor.
+   *
+   * @deprecated
    * @var string
    */
   public $visitorId;
 
   /**
-   * @param LiveChatMessage
+   * The active poll, returned as a `liveChatMessage` resource whose
+   * `snippet.type` is `pollEvent`. Set when there is an active poll; at most
+   * one active poll can exist per chat.
+   *
+   * @param LiveChatMessage $activePollItem
    */
   public function setActivePollItem(LiveChatMessage $activePollItem)
   {
@@ -72,7 +97,9 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->activePollItem;
   }
   /**
-   * @param string
+   * Output only. Etag of this resource.
+   *
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -86,13 +113,17 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->etag;
   }
   /**
-   * @param string
+   * Serialized EventId of the request which produced this response.
+   *
+   * @deprecated
+   * @param string $eventId
    */
   public function setEventId($eventId)
   {
     $this->eventId = $eventId;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getEventId()
@@ -100,7 +131,9 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * @param LiveChatMessage[]
+   * A list of messages. Each item is a `liveChatMessage` resource.
+   *
+   * @param LiveChatMessage[] $items
    */
   public function setItems($items)
   {
@@ -114,7 +147,10 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->items;
   }
   /**
-   * @param string
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatMessageListResponse"`.
+   *
+   * @param string $kind
    */
   public function setKind($kind)
   {
@@ -128,7 +164,11 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * @param string
+   * The token to pass as the `pageToken` parameter to retrieve the next page of
+   * messages, or to reopen `liveChatMessages.streamList` after the server
+   * closes the stream or your client disconnects.
+   *
+   * @param string $nextPageToken
    */
   public function setNextPageToken($nextPageToken)
   {
@@ -142,7 +182,9 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
-   * @param string
+   * The date and time when the underlying stream went offline.
+   *
+   * @param string $offlineAt
    */
   public function setOfflineAt($offlineAt)
   {
@@ -156,7 +198,9 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->offlineAt;
   }
   /**
-   * @param PageInfo
+   * General pagination information.
+   *
+   * @param PageInfo $pageInfo
    */
   public function setPageInfo(PageInfo $pageInfo)
   {
@@ -170,7 +214,11 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * @param string
+   * The amount of time, in milliseconds, that the client should wait before
+   * polling again. Returned by `liveChatMessages.list` only; omitted by
+   * `liveChatMessages.streamList`.
+   *
+   * @param string $pollingIntervalMillis
    */
   public function setPollingIntervalMillis($pollingIntervalMillis)
   {
@@ -184,13 +232,15 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->pollingIntervalMillis;
   }
   /**
-   * @param TokenPagination
+   * @deprecated
+   * @param TokenPagination $tokenPagination
    */
   public function setTokenPagination(TokenPagination $tokenPagination)
   {
     $this->tokenPagination = $tokenPagination;
   }
   /**
+   * @deprecated
    * @return TokenPagination
    */
   public function getTokenPagination()
@@ -198,13 +248,17 @@ class LiveChatMessageListResponse extends \Google\Collection
     return $this->tokenPagination;
   }
   /**
-   * @param string
+   * Identifies the visitor.
+   *
+   * @deprecated
+   * @param string $visitorId
    */
   public function setVisitorId($visitorId)
   {
     $this->visitorId = $visitorId;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getVisitorId()

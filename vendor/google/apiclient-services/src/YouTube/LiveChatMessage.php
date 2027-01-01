@@ -22,14 +22,23 @@ class LiveChatMessage extends \Google\Model
   protected $authorDetailsType = LiveChatMessageAuthorDetails::class;
   protected $authorDetailsDataType = '';
   /**
+   * Output only. Etag of this resource.
+   *
    * @var string
    */
   public $etag;
   /**
+   * Output only. The ID that YouTube assigns to uniquely identify the message.
+   * For `giftEvent` messages, the same ID can be reused across combo updates to
+   * increment `snippet.giftDetails.comboCount`.
+   *
    * @var string
    */
   public $id;
   /**
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatMessage"`.
+   *
    * @var string
    */
   public $kind;
@@ -37,7 +46,10 @@ class LiveChatMessage extends \Google\Model
   protected $snippetDataType = '';
 
   /**
-   * @param LiveChatMessageAuthorDetails
+   * Output only. The `authorDetails` object contains basic details about the
+   * user that posted this message.
+   *
+   * @param LiveChatMessageAuthorDetails $authorDetails
    */
   public function setAuthorDetails(LiveChatMessageAuthorDetails $authorDetails)
   {
@@ -51,7 +63,9 @@ class LiveChatMessage extends \Google\Model
     return $this->authorDetails;
   }
   /**
-   * @param string
+   * Output only. Etag of this resource.
+   *
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -65,7 +79,11 @@ class LiveChatMessage extends \Google\Model
     return $this->etag;
   }
   /**
-   * @param string
+   * Output only. The ID that YouTube assigns to uniquely identify the message.
+   * For `giftEvent` messages, the same ID can be reused across combo updates to
+   * increment `snippet.giftDetails.comboCount`.
+   *
+   * @param string $id
    */
   public function setId($id)
   {
@@ -79,7 +97,10 @@ class LiveChatMessage extends \Google\Model
     return $this->id;
   }
   /**
-   * @param string
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveChatMessage"`.
+   *
+   * @param string $kind
    */
   public function setKind($kind)
   {
@@ -93,7 +114,9 @@ class LiveChatMessage extends \Google\Model
     return $this->kind;
   }
   /**
-   * @param LiveChatMessageSnippet
+   * The `snippet` object contains basic details about the message.
+   *
+   * @param LiveChatMessageSnippet $snippet
    */
   public function setSnippet(LiveChatMessageSnippet $snippet)
   {

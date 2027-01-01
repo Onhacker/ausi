@@ -12,6 +12,7 @@
 namespace Monolog\Formatter;
 
 use Monolog\Utils;
+use Monolog\LogRecord;
 
 /**
  * Class FluentdFormatter
@@ -39,14 +40,12 @@ class FluentdFormatter implements FormatterInterface
     /**
      * @var bool $levelTag should message level be a part of the fluentd tag
      */
-    protected $levelTag = false;
+    protected bool $levelTag = false;
+
+    protected bool $useRfc5424Level = false;
 
     public function __construct(bool $levelTag = false)
     {
-        if (!function_exists('json_encode')) {
-            throw new \RuntimeException('PHP\'s json extension is required to use Monolog\'s FluentdUnixFormatter');
-        }
-
         $this->levelTag = $levelTag;
     }
 
@@ -55,25 +54,39 @@ class FluentdFormatter implements FormatterInterface
         return $this->levelTag;
     }
 
-    public function format(array $record): string
+    /**
+     * Write the RFC 5424 severity (0-7) in `level` instead of the internal Monolog value.
+     *
+     * Off by default. Has no effect when the level is encoded in the tag.
+     *
+     * @return $this
+     */
+    public function useRfc5424Level(bool $use = true): self
     {
-        $tag = $record['channel'];
+        $this->useRfc5424Level = $use;
+
+        return $this;
+    }
+
+    public function format(LogRecord $record): string
+    {
+        $tag = $record->channel;
         if ($this->levelTag) {
-            $tag .= '.' . strtolower($record['level_name']);
+            $tag .= '.' . $record->level->toPsrLogLevel();
         }
 
         $message = [
-            'message' => $record['message'],
-            'context' => $record['context'],
-            'extra' => $record['extra'],
+            'message' => $record->message,
+            'context' => $record->context,
+            'extra' => $record->extra,
         ];
 
         if (!$this->levelTag) {
-            $message['level'] = $record['level'];
-            $message['level_name'] = $record['level_name'];
+            $message['level'] = $this->useRfc5424Level ? $record->level->toRFC5424Level() : $record->level->value;
+            $message['level_name'] = $record->level->getName();
         }
 
-        return Utils::jsonEncode([$tag, $record['datetime']->getTimestamp(), $message]);
+        return Utils::jsonEncode([$tag, $record->datetime->getTimestamp(), $message]);
     }
 
     public function formatBatch(array $records): string

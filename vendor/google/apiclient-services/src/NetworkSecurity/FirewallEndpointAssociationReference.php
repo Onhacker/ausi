@@ -20,16 +20,27 @@ namespace Google\Service\NetworkSecurity;
 class FirewallEndpointAssociationReference extends \Google\Model
 {
   /**
+   * Output only. The resource name of the `FirewallEndpointAssociation`.
+   * Format: `projects/{project}/locations/{location}/firewallEndpointAssociatio
+   * ns/{id}`.
+   *
    * @var string
    */
   public $name;
   /**
+   * Output only. The associated VPC network. Format:
+   * `projects/{project}/global/networks/{name}`.
+   *
    * @var string
    */
   public $network;
 
   /**
-   * @param string
+   * Output only. The resource name of the `FirewallEndpointAssociation`.
+   * Format: `projects/{project}/locations/{location}/firewallEndpointAssociatio
+   * ns/{id}`.
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -43,7 +54,10 @@ class FirewallEndpointAssociationReference extends \Google\Model
     return $this->name;
   }
   /**
-   * @param string
+   * Output only. The associated VPC network. Format:
+   * `projects/{project}/global/networks/{name}`.
+   *
+   * @param string $network
    */
   public function setNetwork($network)
   {

@@ -20,26 +20,47 @@ namespace Google\Service\YouTube;
 class LiveChatSuperStickerDetails extends \Google\Model
 {
   /**
+   * A rendered string that displays the purchase amount and currency (for
+   * example, `$1.00`) to the user.
+   *
    * @var string
    */
   public $amountDisplayString;
   /**
+   * The amount purchased by the user, in micros of the purchase currency
+   * (1,750,000 micros = 1.75).
+   *
    * @var string
    */
   public $amountMicros;
   /**
+   * The currency in which the purchase was made, specified as an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
+   *
    * @var string
    */
   public $currency;
   protected $superStickerMetadataType = SuperStickerMetadata::class;
   protected $superStickerMetadataDataType = '';
   /**
+   * The tier for the paid message, matching the `snippet.messageType` property
+   * in a [superChatEvent](https://developers.google.com/youtube/data/reference/
+   * rest/v3/superChatEvents#SuperChatEvent) resource. The tier is based on the
+   * purchase amount and determines the highlight color in the live chat UI,
+   * maximum message length, and ticker pin duration. Super Chat tiers, which
+   * also cover Super Stickers, are documented in the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/7277005); the lowest
+   * purchase amount is tier `1`.
+   *
    * @var string
    */
   public $tier;
 
   /**
-   * @param string
+   * A rendered string that displays the purchase amount and currency (for
+   * example, `$1.00`) to the user.
+   *
+   * @param string $amountDisplayString
    */
   public function setAmountDisplayString($amountDisplayString)
   {
@@ -53,7 +74,10 @@ class LiveChatSuperStickerDetails extends \Google\Model
     return $this->amountDisplayString;
   }
   /**
-   * @param string
+   * The amount purchased by the user, in micros of the purchase currency
+   * (1,750,000 micros = 1.75).
+   *
+   * @param string $amountMicros
    */
   public function setAmountMicros($amountMicros)
   {
@@ -67,7 +91,10 @@ class LiveChatSuperStickerDetails extends \Google\Model
     return $this->amountMicros;
   }
   /**
-   * @param string
+   * The currency in which the purchase was made, specified as an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
+   *
+   * @param string $currency
    */
   public function setCurrency($currency)
   {
@@ -81,7 +108,9 @@ class LiveChatSuperStickerDetails extends \Google\Model
     return $this->currency;
   }
   /**
-   * @param SuperStickerMetadata
+   * Information about the Super Sticker.
+   *
+   * @param SuperStickerMetadata $superStickerMetadata
    */
   public function setSuperStickerMetadata(SuperStickerMetadata $superStickerMetadata)
   {
@@ -95,7 +124,16 @@ class LiveChatSuperStickerDetails extends \Google\Model
     return $this->superStickerMetadata;
   }
   /**
-   * @param string
+   * The tier for the paid message, matching the `snippet.messageType` property
+   * in a [superChatEvent](https://developers.google.com/youtube/data/reference/
+   * rest/v3/superChatEvents#SuperChatEvent) resource. The tier is based on the
+   * purchase amount and determines the highlight color in the live chat UI,
+   * maximum message length, and ticker pin duration. Super Chat tiers, which
+   * also cover Super Stickers, are documented in the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/7277005); the lowest
+   * purchase amount is tier `1`.
+   *
+   * @param string $tier
    */
   public function setTier($tier)
   {

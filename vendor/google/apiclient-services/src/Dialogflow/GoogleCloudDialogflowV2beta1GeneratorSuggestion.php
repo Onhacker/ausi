@@ -20,15 +20,33 @@ namespace Google\Service\Dialogflow;
 class GoogleCloudDialogflowV2beta1GeneratorSuggestion extends \Google\Collection
 {
   protected $collection_key = 'toolCallInfo';
+  protected $agentCoachingSuggestionType = GoogleCloudDialogflowV2beta1AgentCoachingSuggestion::class;
+  protected $agentCoachingSuggestionDataType = '';
   protected $freeFormSuggestionType = GoogleCloudDialogflowV2beta1FreeFormSuggestion::class;
   protected $freeFormSuggestionDataType = '';
   protected $summarySuggestionType = GoogleCloudDialogflowV2beta1SummarySuggestion::class;
   protected $summarySuggestionDataType = '';
   protected $toolCallInfoType = GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo::class;
   protected $toolCallInfoDataType = 'array';
+  protected $translationSuggestionType = GoogleCloudDialogflowV2beta1TranslationSuggestion::class;
+  protected $translationSuggestionDataType = '';
 
   /**
-   * @param GoogleCloudDialogflowV2beta1FreeFormSuggestion
+   * @param GoogleCloudDialogflowV2beta1AgentCoachingSuggestion $agentCoachingSuggestion
+   */
+  public function setAgentCoachingSuggestion(GoogleCloudDialogflowV2beta1AgentCoachingSuggestion $agentCoachingSuggestion)
+  {
+    $this->agentCoachingSuggestion = $agentCoachingSuggestion;
+  }
+  /**
+   * @return GoogleCloudDialogflowV2beta1AgentCoachingSuggestion
+   */
+  public function getAgentCoachingSuggestion()
+  {
+    return $this->agentCoachingSuggestion;
+  }
+  /**
+   * @param GoogleCloudDialogflowV2beta1FreeFormSuggestion $freeFormSuggestion
    */
   public function setFreeFormSuggestion(GoogleCloudDialogflowV2beta1FreeFormSuggestion $freeFormSuggestion)
   {
@@ -42,7 +60,7 @@ class GoogleCloudDialogflowV2beta1GeneratorSuggestion extends \Google\Collection
     return $this->freeFormSuggestion;
   }
   /**
-   * @param GoogleCloudDialogflowV2beta1SummarySuggestion
+   * @param GoogleCloudDialogflowV2beta1SummarySuggestion $summarySuggestion
    */
   public function setSummarySuggestion(GoogleCloudDialogflowV2beta1SummarySuggestion $summarySuggestion)
   {
@@ -56,7 +74,7 @@ class GoogleCloudDialogflowV2beta1GeneratorSuggestion extends \Google\Collection
     return $this->summarySuggestion;
   }
   /**
-   * @param GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo[]
+   * @param GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo[] $toolCallInfo
    */
   public function setToolCallInfo($toolCallInfo)
   {
@@ -68,6 +86,20 @@ class GoogleCloudDialogflowV2beta1GeneratorSuggestion extends \Google\Collection
   public function getToolCallInfo()
   {
     return $this->toolCallInfo;
+  }
+  /**
+   * @param GoogleCloudDialogflowV2beta1TranslationSuggestion $translationSuggestion
+   */
+  public function setTranslationSuggestion(GoogleCloudDialogflowV2beta1TranslationSuggestion $translationSuggestion)
+  {
+    $this->translationSuggestion = $translationSuggestion;
+  }
+  /**
+   * @return GoogleCloudDialogflowV2beta1TranslationSuggestion
+   */
+  public function getTranslationSuggestion()
+  {
+    return $this->translationSuggestion;
   }
 }
 

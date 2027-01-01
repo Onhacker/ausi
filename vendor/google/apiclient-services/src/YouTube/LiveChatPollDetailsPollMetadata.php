@@ -23,12 +23,17 @@ class LiveChatPollDetailsPollMetadata extends \Google\Collection
   protected $optionsType = LiveChatPollDetailsPollMetadataPollOption::class;
   protected $optionsDataType = 'array';
   /**
+   * The question text for the live poll. Maximum length is 100 characters.
+   *
    * @var string
    */
   public $questionText;
 
   /**
-   * @param LiveChatPollDetailsPollMetadataPollOption[]
+   * The list of poll choices, returned in display order. When creating a poll,
+   * provide between 2 and 4 options.
+   *
+   * @param LiveChatPollDetailsPollMetadataPollOption[] $options
    */
   public function setOptions($options)
   {
@@ -42,7 +47,9 @@ class LiveChatPollDetailsPollMetadata extends \Google\Collection
     return $this->options;
   }
   /**
-   * @param string
+   * The question text for the live poll. Maximum length is 100 characters.
+   *
+   * @param string $questionText
    */
   public function setQuestionText($questionText)
   {

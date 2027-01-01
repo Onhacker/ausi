@@ -20,16 +20,25 @@ namespace Google\Service\Aiplatform;
 class GoogleCloudAiplatformV1CacheConfig extends \Google\Model
 {
   /**
+   * If set to true, disables GenAI caching. Otherwise caching is enabled.
+   *
    * @var bool
    */
   public $disableCache;
   /**
+   * Identifier. Name of the cache config. Format: -
+   * `projects/{project}/cacheConfig`.
+   *
    * @var string
    */
   public $name;
+  protected $retentionConfigType = GoogleCloudAiplatformV1CacheConfigRetentionConfig::class;
+  protected $retentionConfigDataType = '';
 
   /**
-   * @param bool
+   * If set to true, disables GenAI caching. Otherwise caching is enabled.
+   *
+   * @param bool $disableCache
    */
   public function setDisableCache($disableCache)
   {
@@ -43,7 +52,10 @@ class GoogleCloudAiplatformV1CacheConfig extends \Google\Model
     return $this->disableCache;
   }
   /**
-   * @param string
+   * Identifier. Name of the cache config. Format: -
+   * `projects/{project}/cacheConfig`.
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -55,6 +67,27 @@ class GoogleCloudAiplatformV1CacheConfig extends \Google\Model
   public function getName()
   {
     return $this->name;
+  }
+  /**
+   * Optional. Project-level retention type for implicit caching. On
+   * `GetCacheConfig` this is populated with the retention the project gets: a
+   * project that has stated no preference reports `DURABLE`. On
+   * `UpdateCacheConfig`, leaving it unset means the project states no
+   * preference. Whether that clears an existing preference depends on
+   * `update_mask`; see that field.
+   *
+   * @param GoogleCloudAiplatformV1CacheConfigRetentionConfig $retentionConfig
+   */
+  public function setRetentionConfig(GoogleCloudAiplatformV1CacheConfigRetentionConfig $retentionConfig)
+  {
+    $this->retentionConfig = $retentionConfig;
+  }
+  /**
+   * @return GoogleCloudAiplatformV1CacheConfigRetentionConfig
+   */
+  public function getRetentionConfig()
+  {
+    return $this->retentionConfig;
   }
 }
 

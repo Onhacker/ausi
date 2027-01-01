@@ -19,23 +19,51 @@ namespace Google\Service\Sheets;
 
 class DataValidationRule extends \Google\Model
 {
+  /**
+   * By default will render as dropdown arrows.
+   */
+  public const CUSTOM_UI_MODE_CUSTOM_UI_MODE_UNSPECIFIED = 'CUSTOM_UI_MODE_UNSPECIFIED';
+  /**
+   * Arrow dropdown.
+   */
+  public const CUSTOM_UI_MODE_ARROW = 'ARROW';
+  /**
+   * Chip dropdown.
+   */
+  public const CUSTOM_UI_MODE_CHIP = 'CHIP';
   protected $conditionType = BooleanCondition::class;
   protected $conditionDataType = '';
   /**
+   * Optional. The custom UI mode to use for dropdowns. Will only be used if
+   * show_custom_ui is true.
+   *
+   * @var string
+   */
+  public $customUiMode;
+  /**
+   * A message to show the user when adding data to the cell.
+   *
    * @var string
    */
   public $inputMessage;
   /**
+   * True if the UI should be customized based on the kind of condition. If
+   * true, "List" conditions will show a dropdown.
+   *
    * @var bool
    */
   public $showCustomUi;
   /**
+   * True if invalid data should be rejected.
+   *
    * @var bool
    */
   public $strict;
 
   /**
-   * @param BooleanCondition
+   * The condition that data in the cell must match.
+   *
+   * @param BooleanCondition $condition
    */
   public function setCondition(BooleanCondition $condition)
   {
@@ -49,7 +77,28 @@ class DataValidationRule extends \Google\Model
     return $this->condition;
   }
   /**
-   * @param string
+   * Optional. The custom UI mode to use for dropdowns. Will only be used if
+   * show_custom_ui is true.
+   *
+   * Accepted values: CUSTOM_UI_MODE_UNSPECIFIED, ARROW, CHIP
+   *
+   * @param self::CUSTOM_UI_MODE_* $customUiMode
+   */
+  public function setCustomUiMode($customUiMode)
+  {
+    $this->customUiMode = $customUiMode;
+  }
+  /**
+   * @return self::CUSTOM_UI_MODE_*
+   */
+  public function getCustomUiMode()
+  {
+    return $this->customUiMode;
+  }
+  /**
+   * A message to show the user when adding data to the cell.
+   *
+   * @param string $inputMessage
    */
   public function setInputMessage($inputMessage)
   {
@@ -63,7 +112,10 @@ class DataValidationRule extends \Google\Model
     return $this->inputMessage;
   }
   /**
-   * @param bool
+   * True if the UI should be customized based on the kind of condition. If
+   * true, "List" conditions will show a dropdown.
+   *
+   * @param bool $showCustomUi
    */
   public function setShowCustomUi($showCustomUi)
   {
@@ -77,7 +129,9 @@ class DataValidationRule extends \Google\Model
     return $this->showCustomUi;
   }
   /**
-   * @param bool
+   * True if invalid data should be rejected.
+   *
+   * @param bool $strict
    */
   public function setStrict($strict)
   {

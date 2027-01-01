@@ -21,26 +21,39 @@ class MembershipsLevelListResponse extends \Google\Collection
 {
   protected $collection_key = 'items';
   /**
+   * Etag of this resource.
+   *
    * @var string
    */
   public $etag;
   /**
+   * Serialized EventId of the request which produced this response.
+   *
+   * @deprecated
    * @var string
    */
   public $eventId;
   protected $itemsType = MembershipsLevel::class;
   protected $itemsDataType = 'array';
   /**
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#membershipsLevelListResponse"`.
+   *
    * @var string
    */
   public $kind;
   /**
+   * Identifies the visitor.
+   *
+   * @deprecated
    * @var string
    */
   public $visitorId;
 
   /**
-   * @param string
+   * Etag of this resource.
+   *
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -54,13 +67,17 @@ class MembershipsLevelListResponse extends \Google\Collection
     return $this->etag;
   }
   /**
-   * @param string
+   * Serialized EventId of the request which produced this response.
+   *
+   * @deprecated
+   * @param string $eventId
    */
   public function setEventId($eventId)
   {
     $this->eventId = $eventId;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getEventId()
@@ -68,7 +85,10 @@ class MembershipsLevelListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * @param MembershipsLevel[]
+   * A list of `membershipsLevel` resources owned by the channel that authorized
+   * the API request.
+   *
+   * @param MembershipsLevel[] $items
    */
   public function setItems($items)
   {
@@ -82,7 +102,10 @@ class MembershipsLevelListResponse extends \Google\Collection
     return $this->items;
   }
   /**
-   * @param string
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#membershipsLevelListResponse"`.
+   *
+   * @param string $kind
    */
   public function setKind($kind)
   {
@@ -96,13 +119,17 @@ class MembershipsLevelListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * @param string
+   * Identifies the visitor.
+   *
+   * @deprecated
+   * @param string $visitorId
    */
   public function setVisitorId($visitorId)
   {
     $this->visitorId = $visitorId;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getVisitorId()

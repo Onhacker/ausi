@@ -20,6 +20,37 @@ namespace Google\Service\DisplayVideo;
 class CreateSdfDownloadTaskRequest extends \Google\Model
 {
   /**
+   * SDF version value is not specified or is unknown in this version.
+   */
+  public const VERSION_SDF_VERSION_UNSPECIFIED = 'SDF_VERSION_UNSPECIFIED';
+  /**
+   * SDF version 9. Read the [v9 migration guide](/display-video/api/structured-
+   * data-file/v9-migration-guide) before migrating to this version.
+   */
+  public const VERSION_SDF_VERSION_9 = 'SDF_VERSION_9';
+  /**
+   * SDF version 9.1.
+   */
+  public const VERSION_SDF_VERSION_9_1 = 'SDF_VERSION_9_1';
+  /**
+   * SDF version 9.2.
+   */
+  public const VERSION_SDF_VERSION_9_2 = 'SDF_VERSION_9_2';
+  /**
+   * SDF version 10.
+   */
+  public const VERSION_SDF_VERSION_10 = 'SDF_VERSION_10';
+  /**
+   * SDF version 10.1.
+   */
+  public const VERSION_SDF_VERSION_10_1 = 'SDF_VERSION_10_1';
+  /**
+   * SDF version 11.
+   */
+  public const VERSION_SDF_VERSION_11 = 'SDF_VERSION_11';
+  /**
+   * The ID of the advertiser to download SDF for.
+   *
    * @var string
    */
   public $advertiserId;
@@ -30,16 +61,25 @@ class CreateSdfDownloadTaskRequest extends \Google\Model
   protected $parentEntityFilterType = ParentEntityFilter::class;
   protected $parentEntityFilterDataType = '';
   /**
+   * The ID of the partner to download SDF for.
+   *
    * @var string
    */
   public $partnerId;
   /**
+   * Required. The SDF version of the downloaded file. If set to
+   * `SDF_VERSION_UNSPECIFIED`, this will default to the version specified by
+   * the advertiser or partner identified by `root_id`. An advertiser inherits
+   * its SDF version from its partner unless configured otherwise.
+   *
    * @var string
    */
   public $version;
 
   /**
-   * @param string
+   * The ID of the advertiser to download SDF for.
+   *
+   * @param string $advertiserId
    */
   public function setAdvertiserId($advertiserId)
   {
@@ -53,7 +93,9 @@ class CreateSdfDownloadTaskRequest extends \Google\Model
     return $this->advertiserId;
   }
   /**
-   * @param IdFilter
+   * Filters on entities by their entity IDs.
+   *
+   * @param IdFilter $idFilter
    */
   public function setIdFilter(IdFilter $idFilter)
   {
@@ -67,7 +109,9 @@ class CreateSdfDownloadTaskRequest extends \Google\Model
     return $this->idFilter;
   }
   /**
-   * @param InventorySourceFilter
+   * Filters on Inventory Sources by their IDs.
+   *
+   * @param InventorySourceFilter $inventorySourceFilter
    */
   public function setInventorySourceFilter(InventorySourceFilter $inventorySourceFilter)
   {
@@ -81,7 +125,11 @@ class CreateSdfDownloadTaskRequest extends \Google\Model
     return $this->inventorySourceFilter;
   }
   /**
-   * @param ParentEntityFilter
+   * Filters on selected file types. The entities in each file are filtered by a
+   * chosen set of filter entities. The filter entities must be the same type
+   * as, or a parent type of, the selected file types.
+   *
+   * @param ParentEntityFilter $parentEntityFilter
    */
   public function setParentEntityFilter(ParentEntityFilter $parentEntityFilter)
   {
@@ -95,7 +143,9 @@ class CreateSdfDownloadTaskRequest extends \Google\Model
     return $this->parentEntityFilter;
   }
   /**
-   * @param string
+   * The ID of the partner to download SDF for.
+   *
+   * @param string $partnerId
    */
   public function setPartnerId($partnerId)
   {
@@ -109,14 +159,22 @@ class CreateSdfDownloadTaskRequest extends \Google\Model
     return $this->partnerId;
   }
   /**
-   * @param string
+   * Required. The SDF version of the downloaded file. If set to
+   * `SDF_VERSION_UNSPECIFIED`, this will default to the version specified by
+   * the advertiser or partner identified by `root_id`. An advertiser inherits
+   * its SDF version from its partner unless configured otherwise.
+   *
+   * Accepted values: SDF_VERSION_UNSPECIFIED, SDF_VERSION_9, SDF_VERSION_9_1,
+   * SDF_VERSION_9_2, SDF_VERSION_10, SDF_VERSION_10_1, SDF_VERSION_11
+   *
+   * @param self::VERSION_* $version
    */
   public function setVersion($version)
   {
     $this->version = $version;
   }
   /**
-   * @return string
+   * @return self::VERSION_*
    */
   public function getVersion()
   {

@@ -21,12 +21,16 @@ class AdminSettings extends \Google\Collection
 {
   protected $collection_key = 'allowedEmailDomains';
   /**
+   * Optional. Email domain allowlist for the instance.
+   *
    * @var string[]
    */
   public $allowedEmailDomains;
 
   /**
-   * @param string[]
+   * Optional. Email domain allowlist for the instance.
+   *
+   * @param string[] $allowedEmailDomains
    */
   public function setAllowedEmailDomains($allowedEmailDomains)
   {

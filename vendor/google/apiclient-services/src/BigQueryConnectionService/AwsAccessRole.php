@@ -20,16 +20,34 @@ namespace Google\Service\BigQueryConnectionService;
 class AwsAccessRole extends \Google\Model
 {
   /**
+   * The user’s AWS IAM Role that trusts the Google-owned AWS IAM user
+   * Connection.
+   *
    * @var string
    */
   public $iamRoleId;
   /**
+   * A unique Google-owned and Google-generated identity for the Connection.
+   * This identity will be used to access the user's AWS IAM Role.
+   *
    * @var string
    */
   public $identity;
+  /**
+   * Output only. The email address of the Google-owned service account that
+   * represents the connection's identity. Grant IAM roles to this service
+   * account, for example, to let the connection resolve the Service Directory
+   * service in `AwsProperties.service_directory_service`.
+   *
+   * @var string
+   */
+  public $serviceAccountId;
 
   /**
-   * @param string
+   * The user’s AWS IAM Role that trusts the Google-owned AWS IAM user
+   * Connection.
+   *
+   * @param string $iamRoleId
    */
   public function setIamRoleId($iamRoleId)
   {
@@ -43,7 +61,10 @@ class AwsAccessRole extends \Google\Model
     return $this->iamRoleId;
   }
   /**
-   * @param string
+   * A unique Google-owned and Google-generated identity for the Connection.
+   * This identity will be used to access the user's AWS IAM Role.
+   *
+   * @param string $identity
    */
   public function setIdentity($identity)
   {
@@ -55,6 +76,25 @@ class AwsAccessRole extends \Google\Model
   public function getIdentity()
   {
     return $this->identity;
+  }
+  /**
+   * Output only. The email address of the Google-owned service account that
+   * represents the connection's identity. Grant IAM roles to this service
+   * account, for example, to let the connection resolve the Service Directory
+   * service in `AwsProperties.service_directory_service`.
+   *
+   * @param string $serviceAccountId
+   */
+  public function setServiceAccountId($serviceAccountId)
+  {
+    $this->serviceAccountId = $serviceAccountId;
+  }
+  /**
+   * @return string
+   */
+  public function getServiceAccountId()
+  {
+    return $this->serviceAccountId;
   }
 }
 

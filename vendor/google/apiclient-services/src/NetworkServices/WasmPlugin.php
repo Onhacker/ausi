@@ -21,28 +21,76 @@ class WasmPlugin extends \Google\Collection
 {
   protected $collection_key = 'usedBy';
   /**
+   * Output only. The timestamp when the resource was created.
+   *
    * @var string
    */
   public $createTime;
   /**
+   * Optional. A human-readable description of the resource.
+   *
    * @var string
    */
   public $description;
   /**
+   * Optional. The name of the customer-managed [CryptoKey](https://cloud.google
+   * .com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to
+   * be used to encrypt the `WasmPlugin` image (provided by image_uri) and
+   * configuration (provided by plugin_config_data or plugin_config_uri) that
+   * are stored by the `Service Extensions` product at rest. Format: `projects/{
+   * project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` By
+   * default, Google Cloud automatically encrypts all data at rest using Google-
+   * owned and Google-managed encryption keys. If you need ownership and control
+   * of the keys that protect your data at rest, you can specify a customer-
+   * managed encryption key (CMEK) to encrypt your `WasmPlugin` data. For more
+   * information, see [Using customer-managed encryption
+   * keys](https://cloud.google.com/service-extensions/docs/cmek).
+   *
+   * @var string
+   */
+  public $kmsKeyName;
+  /**
+   * Output only. The name of the specific [CryptoKeyVersion](https://cloud.goog
+   * le.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.cr
+   * yptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name
+   * field is set. Format: `projects/{project}/locations/{location}/keyRings/{ke
+   * yring}/cryptoKeys/{key}/cryptoKeyVersions/{version}` This is a read-only
+   * field. `WasmPlugin` data is automatically encrypted using the most recent
+   * `CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field.
+   * See [Cloud KMS resources](https://cloud.google.com/kms/docs/resource-
+   * hierarchy) for more information.
+   *
+   * @var string
+   */
+  public $kmsKeyVersion;
+  /**
+   * Optional. Set of labels associated with the `WasmPlugin` resource. The
+   * format must comply with [the following
+   * requirements](/compute/docs/labeling-resources#requirements).
+   *
    * @var string[]
    */
   public $labels;
   protected $logConfigType = WasmPluginLogConfig::class;
   protected $logConfigDataType = '';
   /**
+   * Optional. The ID of the `WasmPluginVersion` resource that is the currently
+   * serving one. The version referred to must be a child of this `WasmPlugin`
+   * resource.
+   *
    * @var string
    */
   public $mainVersionId;
   /**
+   * Identifier. Name of the `WasmPlugin` resource in the following format:
+   * `projects/{project}/locations/{location}/wasmPlugins/{wasm_plugin}`.
+   *
    * @var string
    */
   public $name;
   /**
+   * Output only. The timestamp when the resource was updated.
+   *
    * @var string
    */
   public $updateTime;
@@ -52,7 +100,9 @@ class WasmPlugin extends \Google\Collection
   protected $versionsDataType = 'map';
 
   /**
-   * @param string
+   * Output only. The timestamp when the resource was created.
+   *
+   * @param string $createTime
    */
   public function setCreateTime($createTime)
   {
@@ -66,7 +116,9 @@ class WasmPlugin extends \Google\Collection
     return $this->createTime;
   }
   /**
-   * @param string
+   * Optional. A human-readable description of the resource.
+   *
+   * @param string $description
    */
   public function setDescription($description)
   {
@@ -80,7 +132,62 @@ class WasmPlugin extends \Google\Collection
     return $this->description;
   }
   /**
-   * @param string[]
+   * Optional. The name of the customer-managed [CryptoKey](https://cloud.google
+   * .com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to
+   * be used to encrypt the `WasmPlugin` image (provided by image_uri) and
+   * configuration (provided by plugin_config_data or plugin_config_uri) that
+   * are stored by the `Service Extensions` product at rest. Format: `projects/{
+   * project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` By
+   * default, Google Cloud automatically encrypts all data at rest using Google-
+   * owned and Google-managed encryption keys. If you need ownership and control
+   * of the keys that protect your data at rest, you can specify a customer-
+   * managed encryption key (CMEK) to encrypt your `WasmPlugin` data. For more
+   * information, see [Using customer-managed encryption
+   * keys](https://cloud.google.com/service-extensions/docs/cmek).
+   *
+   * @param string $kmsKeyName
+   */
+  public function setKmsKeyName($kmsKeyName)
+  {
+    $this->kmsKeyName = $kmsKeyName;
+  }
+  /**
+   * @return string
+   */
+  public function getKmsKeyName()
+  {
+    return $this->kmsKeyName;
+  }
+  /**
+   * Output only. The name of the specific [CryptoKeyVersion](https://cloud.goog
+   * le.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.cr
+   * yptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name
+   * field is set. Format: `projects/{project}/locations/{location}/keyRings/{ke
+   * yring}/cryptoKeys/{key}/cryptoKeyVersions/{version}` This is a read-only
+   * field. `WasmPlugin` data is automatically encrypted using the most recent
+   * `CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field.
+   * See [Cloud KMS resources](https://cloud.google.com/kms/docs/resource-
+   * hierarchy) for more information.
+   *
+   * @param string $kmsKeyVersion
+   */
+  public function setKmsKeyVersion($kmsKeyVersion)
+  {
+    $this->kmsKeyVersion = $kmsKeyVersion;
+  }
+  /**
+   * @return string
+   */
+  public function getKmsKeyVersion()
+  {
+    return $this->kmsKeyVersion;
+  }
+  /**
+   * Optional. Set of labels associated with the `WasmPlugin` resource. The
+   * format must comply with [the following
+   * requirements](/compute/docs/labeling-resources#requirements).
+   *
+   * @param string[] $labels
    */
   public function setLabels($labels)
   {
@@ -94,7 +201,12 @@ class WasmPlugin extends \Google\Collection
     return $this->labels;
   }
   /**
-   * @param WasmPluginLogConfig
+   * Optional. Specifies the logging options for the activity performed by this
+   * plugin. If logging is enabled, plugin logs are exported to Cloud Logging.
+   * Note that the settings relate to the logs generated by using logging
+   * statements in your Wasm code.
+   *
+   * @param WasmPluginLogConfig $logConfig
    */
   public function setLogConfig(WasmPluginLogConfig $logConfig)
   {
@@ -108,7 +220,11 @@ class WasmPlugin extends \Google\Collection
     return $this->logConfig;
   }
   /**
-   * @param string
+   * Optional. The ID of the `WasmPluginVersion` resource that is the currently
+   * serving one. The version referred to must be a child of this `WasmPlugin`
+   * resource.
+   *
+   * @param string $mainVersionId
    */
   public function setMainVersionId($mainVersionId)
   {
@@ -122,7 +238,10 @@ class WasmPlugin extends \Google\Collection
     return $this->mainVersionId;
   }
   /**
-   * @param string
+   * Identifier. Name of the `WasmPlugin` resource in the following format:
+   * `projects/{project}/locations/{location}/wasmPlugins/{wasm_plugin}`.
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -136,7 +255,9 @@ class WasmPlugin extends \Google\Collection
     return $this->name;
   }
   /**
-   * @param string
+   * Output only. The timestamp when the resource was updated.
+   *
+   * @param string $updateTime
    */
   public function setUpdateTime($updateTime)
   {
@@ -150,7 +271,10 @@ class WasmPlugin extends \Google\Collection
     return $this->updateTime;
   }
   /**
-   * @param WasmPluginUsedBy[]
+   * Output only. List of all [extensions](https://cloud.google.com/service-
+   * extensions/docs/overview) that use this `WasmPlugin` resource.
+   *
+   * @param WasmPluginUsedBy[] $usedBy
    */
   public function setUsedBy($usedBy)
   {
@@ -164,7 +288,19 @@ class WasmPlugin extends \Google\Collection
     return $this->usedBy;
   }
   /**
-   * @param WasmPluginVersionDetails[]
+   * Optional. All versions of this `WasmPlugin` resource in the key-value
+   * format. The key is the resource ID, and the value is the `VersionDetails`
+   * object. Lets you create or update a `WasmPlugin` resource and its versions
+   * in a single request. When the `main_version_id` field is not empty, it must
+   * point to one of the `VersionDetails` objects in the map. If provided in a
+   * `PATCH` request, the new versions replace the previous set. Any version
+   * omitted from the `versions` field is removed. Because the
+   * `WasmPluginVersion` resource is immutable, if a `WasmPluginVersion`
+   * resource with the same name already exists and differs, the request fails.
+   * Note: In a `GET` request, this field is populated only if the field
+   * `GetWasmPluginRequest.view` is set to `WASM_PLUGIN_VIEW_FULL`.
+   *
+   * @param WasmPluginVersionDetails[] $versions
    */
   public function setVersions($versions)
   {

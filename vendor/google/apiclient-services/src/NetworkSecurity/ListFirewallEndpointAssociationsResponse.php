@@ -23,16 +23,24 @@ class ListFirewallEndpointAssociationsResponse extends \Google\Collection
   protected $firewallEndpointAssociationsType = FirewallEndpointAssociation::class;
   protected $firewallEndpointAssociationsDataType = 'array';
   /**
+   * A token that can be sent as `page_token` to retrieve the next page. If this
+   * field is omitted, there are no subsequent pages.
+   *
    * @var string
    */
   public $nextPageToken;
   /**
+   * Locations that could not be reached. The list of unreachable locations
+   * might expand in the future.
+   *
    * @var string[]
    */
   public $unreachable;
 
   /**
-   * @param FirewallEndpointAssociation[]
+   * The list of associations.
+   *
+   * @param FirewallEndpointAssociation[] $firewallEndpointAssociations
    */
   public function setFirewallEndpointAssociations($firewallEndpointAssociations)
   {
@@ -46,7 +54,10 @@ class ListFirewallEndpointAssociationsResponse extends \Google\Collection
     return $this->firewallEndpointAssociations;
   }
   /**
-   * @param string
+   * A token that can be sent as `page_token` to retrieve the next page. If this
+   * field is omitted, there are no subsequent pages.
+   *
+   * @param string $nextPageToken
    */
   public function setNextPageToken($nextPageToken)
   {
@@ -60,7 +71,10 @@ class ListFirewallEndpointAssociationsResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
-   * @param string[]
+   * Locations that could not be reached. The list of unreachable locations
+   * might expand in the future.
+   *
+   * @param string[] $unreachable
    */
   public function setUnreachable($unreachable)
   {

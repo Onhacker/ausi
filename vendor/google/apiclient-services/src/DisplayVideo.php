@@ -20,7 +20,7 @@ namespace Google\Service;
 use Google\Client;
 
 /**
- * Service definition for DisplayVideo (v4).
+ * Service definition for DisplayVideo (v5).
  *
  * <p>
  * Display & Video 360 API allows users to automate complex Display & Video 360
@@ -50,24 +50,27 @@ class DisplayVideo extends \Google\Service
       "https://www.googleapis.com/auth/doubleclickbidmanager";
 
   public $advertisers;
+  public $advertisers_adAssets;
   public $advertisers_adGroupAds;
   public $advertisers_adGroups;
   public $advertisers_adGroups_targetingTypes_assignedTargetingOptions;
+  public $advertisers_adGroups_youtubeAssetTypes_youtubeAssetAssociations;
   public $advertisers_assets;
   public $advertisers_campaigns;
-  public $advertisers_campaigns_targetingTypes_assignedTargetingOptions;
   public $advertisers_channels;
   public $advertisers_channels_sites;
   public $advertisers_creatives;
   public $advertisers_insertionOrders;
-  public $advertisers_insertionOrders_targetingTypes_assignedTargetingOptions;
+  public $advertisers_inventorySources;
   public $advertisers_invoices;
   public $advertisers_lineItems;
   public $advertisers_lineItems_targetingTypes_assignedTargetingOptions;
+  public $advertisers_lineItems_youtubeAssetTypes_youtubeAssetAssociations;
   public $advertisers_locationLists;
   public $advertisers_locationLists_assignedLocations;
   public $advertisers_negativeKeywordLists;
   public $advertisers_negativeKeywordLists_negativeKeywords;
+  public $advertisers_reachForecast;
   public $advertisers_targetingTypes_assignedTargetingOptions;
   public $combinedAudiences;
   public $customBiddingAlgorithms;
@@ -81,11 +84,12 @@ class DisplayVideo extends \Google\Service
   public $guaranteedOrders;
   public $inventorySourceGroups;
   public $inventorySourceGroups_assignedInventorySources;
-  public $inventorySources;
+  public $lookalikeAudiences;
   public $media;
   public $partners;
   public $partners_channels;
   public $partners_channels_sites;
+  public $partners_inventorySources;
   public $partners_targetingTypes_assignedTargetingOptions;
   public $sdfdownloadtasks;
   public $sdfdownloadtasks_operations;
@@ -108,7 +112,7 @@ class DisplayVideo extends \Google\Service
     $this->rootUrlTemplate = $rootUrl ?: 'https://displayvideo.UNIVERSE_DOMAIN/';
     $this->servicePath = '';
     $this->batchPath = 'batch';
-    $this->version = 'v4';
+    $this->version = 'v5';
     $this->serviceName = 'displayvideo';
 
     $this->advertisers = new DisplayVideo\Resource\Advertisers(
@@ -118,7 +122,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'audit' => [
-              'path' => 'v4/advertisers/{+advertiserId}:audit',
+              'path' => 'v5/advertisers/{+advertiserId}:audit',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -132,11 +136,11 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/advertisers',
+              'path' => 'v5/advertisers',
               'httpMethod' => 'POST',
               'parameters' => [],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}',
+              'path' => 'v5/advertisers/{+advertiserId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -146,7 +150,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'editAssignedTargetingOptions' => [
-              'path' => 'v4/advertisers/{+advertiserId}:editAssignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}:editAssignedTargetingOptions',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -156,7 +160,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}',
+              'path' => 'v5/advertisers/{+advertiserId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -166,7 +170,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers',
+              'path' => 'v5/advertisers',
               'httpMethod' => 'GET',
               'parameters' => [
                 'filter' => [
@@ -191,7 +195,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'listAssignedTargetingOptions' => [
-              'path' => 'v4/advertisers/{+advertiserId}:listAssignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}:listAssignedTargetingOptions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -217,7 +221,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}',
+              'path' => 'v5/advertisers/{+advertiserId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -234,14 +238,34 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
-    $this->advertisers_adGroupAds = new DisplayVideo\Resource\AdvertisersAdGroupAds(
+    $this->advertisers_adAssets = new DisplayVideo\Resource\AdvertisersAdAssets(
         $this,
         $this->serviceName,
-        'adGroupAds',
+        'adAssets',
         [
           'methods' => [
-            'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/adGroupAds/{+adGroupAdId}',
+            'bulkCreate' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adAssets:bulkCreate',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'create' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adAssets',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'get' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adAssets/{+adAssetId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -249,14 +273,14 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                   'required' => true,
                 ],
-                'adGroupAdId' => [
+                'adAssetId' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/adGroupAds',
+              'path' => 'v5/advertisers/{+advertiserId}/adAssets',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -281,6 +305,130 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                 ],
               ],
+            ],'patch' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adAssets/{+adAssetId}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adAssetId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'updateMask' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'upload' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adAssets:uploadAdAsset',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->advertisers_adGroupAds = new DisplayVideo\Resource\AdvertisersAdGroupAds(
+        $this,
+        $this->serviceName,
+        'adGroupAds',
+        [
+          'methods' => [
+            'create' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroupAds',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'delete' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroupAds/{+adGroupAdId}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupAdId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'get' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroupAds/{+adGroupAdId}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupAdId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroupAds',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'orderBy' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'patch' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroupAds/{+adGroupAdId}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupAdId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'updateMask' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
             ],
           ]
         ]
@@ -291,8 +439,18 @@ class DisplayVideo extends \Google\Service
         'adGroups',
         [
           'methods' => [
-            'bulkListAssignedTargetingOptions' => [
-              'path' => 'v4/advertisers/{+advertiserId}/adGroups:bulkListAssignedTargetingOptions',
+            'bulkEditAssignedTargetingOptions' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups:bulkEditAssignedTargetingOptions',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'bulkListAssignedTargetingOptions' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups:bulkListAssignedTargetingOptions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -322,8 +480,33 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                 ],
               ],
+            ],'create' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'delete' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/adGroups/{+adGroupId}',
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -338,10 +521,145 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/adGroups',
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'orderBy' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'patch' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'updateMask' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->advertisers_adGroups_targetingTypes_assignedTargetingOptions = new DisplayVideo\Resource\AdvertisersAdGroupsTargetingTypesAssignedTargetingOptions(
+        $this,
+        $this->serviceName,
+        'assignedTargetingOptions',
+        [
+          'methods' => [
+            'create' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'targetingType' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'delete' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'targetingType' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'assignedTargetingOptionId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'get' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'targetingType' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'assignedTargetingOptionId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'adGroupId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'targetingType' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -367,15 +685,15 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
-    $this->advertisers_adGroups_targetingTypes_assignedTargetingOptions = new DisplayVideo\Resource\AdvertisersAdGroupsTargetingTypesAssignedTargetingOptions(
+    $this->advertisers_adGroups_youtubeAssetTypes_youtubeAssetAssociations = new DisplayVideo\Resource\AdvertisersAdGroupsYoutubeAssetTypesYoutubeAssetAssociations(
         $this,
         $this->serviceName,
-        'assignedTargetingOptions',
+        'youtubeAssetAssociations',
         [
           'methods' => [
-            'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
-              'httpMethod' => 'GET',
+            'create' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}/youtubeAssetTypes/{+youtubeAssetType}/youtubeAssetAssociations',
+              'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
                   'location' => 'path',
@@ -387,19 +705,47 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                   'required' => true,
                 ],
-                'targetingType' => [
+                'youtubeAssetType' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
                 ],
-                'assignedTargetingOptionId' => [
+                'linkedEntity.lineItemId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'delete' => [
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}/youtubeAssetTypes/{+youtubeAssetType}/youtubeAssetAssociations/{+youtubeAssetAssociationId}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'advertiserId' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
+                ],
+                'adGroupId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'youtubeAssetType' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'youtubeAssetAssociationId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'linkedEntity.lineItemId' => [
+                  'location' => 'query',
+                  'type' => 'string',
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/adGroups/{+adGroupId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/adGroups/{+adGroupId}/youtubeAssetTypes/{+youtubeAssetType}/youtubeAssetAssociations',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -412,12 +758,12 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                   'required' => true,
                 ],
-                'targetingType' => [
+                'youtubeAssetType' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
                 ],
-                'filter' => [
+                'linkedEntity.lineItemId' => [
                   'location' => 'query',
                   'type' => 'string',
                 ],
@@ -445,7 +791,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'upload' => [
-              'path' => 'v4/advertisers/{+advertiserId}/assets',
+              'path' => 'v5/advertisers/{+advertiserId}/assets',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -465,7 +811,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns',
+              'path' => 'v5/advertisers/{+advertiserId}/campaigns',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -475,7 +821,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns/{+campaignId}',
+              'path' => 'v5/advertisers/{+advertiserId}/campaigns/{+campaignId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -490,7 +836,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns/{+campaignId}',
+              'path' => 'v5/advertisers/{+advertiserId}/campaigns/{+campaignId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -505,41 +851,10 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns',
+              'path' => 'v5/advertisers/{+advertiserId}/campaigns',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'filter' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'orderBy' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'pageSize' => [
-                  'location' => 'query',
-                  'type' => 'integer',
-                ],
-                'pageToken' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-              ],
-            ],'listAssignedTargetingOptions' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns/{+campaignId}:listAssignedTargetingOptions',
-              'httpMethod' => 'GET',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'campaignId' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -562,7 +877,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns/{+campaignId}',
+              'path' => 'v5/advertisers/{+advertiserId}/campaigns/{+campaignId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -584,77 +899,6 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
-    $this->advertisers_campaigns_targetingTypes_assignedTargetingOptions = new DisplayVideo\Resource\AdvertisersCampaignsTargetingTypesAssignedTargetingOptions(
-        $this,
-        $this->serviceName,
-        'assignedTargetingOptions',
-        [
-          'methods' => [
-            'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns/{+campaignId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
-              'httpMethod' => 'GET',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'campaignId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'targetingType' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'assignedTargetingOptionId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
-            ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/campaigns/{+campaignId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
-              'httpMethod' => 'GET',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'campaignId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'targetingType' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'filter' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'orderBy' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'pageSize' => [
-                  'location' => 'query',
-                  'type' => 'integer',
-                ],
-                'pageToken' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-              ],
-            ],
-          ]
-        ]
-    );
     $this->advertisers_channels = new DisplayVideo\Resource\AdvertisersChannels(
         $this,
         $this->serviceName,
@@ -662,7 +906,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/channels',
+              'path' => 'v5/advertisers/{+advertiserId}/channels',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -676,7 +920,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/channels/{+channelId}',
+              'path' => 'v5/advertisers/{+advertiserId}/channels/{+channelId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -695,7 +939,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/channels',
+              'path' => 'v5/advertisers/{+advertiserId}/channels',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -725,7 +969,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}/channels/{channelId}',
+              'path' => 'v5/advertisers/{+advertiserId}/channels/{channelId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -758,7 +1002,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'bulkEdit' => [
-              'path' => 'v4/advertisers/{advertiserId}/channels/{+channelId}/sites:bulkEdit',
+              'path' => 'v5/advertisers/{advertiserId}/channels/{+channelId}/sites:bulkEdit',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -773,7 +1017,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/advertisers/{advertiserId}/channels/{+channelId}/sites',
+              'path' => 'v5/advertisers/{advertiserId}/channels/{+channelId}/sites',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -792,7 +1036,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{advertiserId}/channels/{+channelId}/sites/{+urlOrAppId}',
+              'path' => 'v5/advertisers/{advertiserId}/channels/{+channelId}/sites/{+urlOrAppId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -816,7 +1060,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/channels/{+channelId}/sites',
+              'path' => 'v5/advertisers/{+advertiserId}/channels/{+channelId}/sites',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -851,7 +1095,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'replace' => [
-              'path' => 'v4/advertisers/{advertiserId}/channels/{+channelId}/sites:replace',
+              'path' => 'v5/advertisers/{advertiserId}/channels/{+channelId}/sites:replace',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -876,7 +1120,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/creatives',
+              'path' => 'v5/advertisers/{+advertiserId}/creatives',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -886,7 +1130,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/creatives/{+creativeId}',
+              'path' => 'v5/advertisers/{+advertiserId}/creatives/{+creativeId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -901,7 +1145,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/creatives/{+creativeId}',
+              'path' => 'v5/advertisers/{+advertiserId}/creatives/{+creativeId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -916,7 +1160,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/creatives',
+              'path' => 'v5/advertisers/{+advertiserId}/creatives',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -942,7 +1186,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}/creatives/{+creativeId}',
+              'path' => 'v5/advertisers/{+advertiserId}/creatives/{+creativeId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -971,7 +1215,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders',
+              'path' => 'v5/advertisers/{+advertiserId}/insertionOrders',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -981,7 +1225,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}',
+              'path' => 'v5/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -996,7 +1240,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}',
+              'path' => 'v5/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1011,41 +1255,10 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders',
+              'path' => 'v5/advertisers/{+advertiserId}/insertionOrders',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'filter' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'orderBy' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'pageSize' => [
-                  'location' => 'query',
-                  'type' => 'integer',
-                ],
-                'pageToken' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-              ],
-            ],'listAssignedTargetingOptions' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}:listAssignedTargetingOptions',
-              'httpMethod' => 'GET',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'insertionOrderId' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -1068,7 +1281,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}',
+              'path' => 'v5/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -1090,59 +1303,14 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
-    $this->advertisers_insertionOrders_targetingTypes_assignedTargetingOptions = new DisplayVideo\Resource\AdvertisersInsertionOrdersTargetingTypesAssignedTargetingOptions(
+    $this->advertisers_inventorySources = new DisplayVideo\Resource\AdvertisersInventorySources(
         $this,
         $this->serviceName,
-        'assignedTargetingOptions',
+        'inventorySources',
         [
           'methods' => [
-            'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'insertionOrderId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'targetingType' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
-            ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
-              'httpMethod' => 'DELETE',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'insertionOrderId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'targetingType' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'assignedTargetingOptionId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
-            ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+            'get' => [
+              'path' => 'v5/advertisers/{+advertiserId}/inventorySources/{+inventorySourceId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1150,37 +1318,21 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                   'required' => true,
                 ],
-                'insertionOrderId' => [
+                'inventorySourceId' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
                 ],
-                'targetingType' => [
-                  'location' => 'path',
+                'partnerId' => [
+                  'location' => 'query',
                   'type' => 'string',
-                  'required' => true,
-                ],
-                'assignedTargetingOptionId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/insertionOrders/{+insertionOrderId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/inventorySources',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'insertionOrderId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'targetingType' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -1201,6 +1353,10 @@ class DisplayVideo extends \Google\Service
                   'location' => 'query',
                   'type' => 'string',
                 ],
+                'partnerId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
               ],
             ],
           ]
@@ -1213,7 +1369,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/invoices',
+              'path' => 'v5/advertisers/{+advertiserId}/invoices',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1239,7 +1395,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'lookupInvoiceCurrency' => [
-              'path' => 'v4/advertisers/{+advertiserId}/invoices:lookupInvoiceCurrency',
+              'path' => 'v5/advertisers/{+advertiserId}/invoices:lookupInvoiceCurrency',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1263,7 +1419,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'bulkEditAssignedTargetingOptions' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems:bulkEditAssignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems:bulkEditAssignedTargetingOptions',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1273,7 +1429,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'bulkListAssignedTargetingOptions' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems:bulkListAssignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems:bulkListAssignedTargetingOptions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1304,7 +1460,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'bulkUpdate' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems:bulkUpdate',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems:bulkUpdate',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1314,7 +1470,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1324,7 +1480,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -1339,7 +1495,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'duplicate' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}:duplicate',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}:duplicate',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1353,18 +1509,8 @@ class DisplayVideo extends \Google\Service
                   'required' => true,
                 ],
               ],
-            ],'generateDefault' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems:generateDefault',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1379,7 +1525,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1405,7 +1551,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -1434,7 +1580,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1454,7 +1600,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -1479,7 +1625,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1504,7 +1650,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1543,6 +1689,105 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
+    $this->advertisers_lineItems_youtubeAssetTypes_youtubeAssetAssociations = new DisplayVideo\Resource\AdvertisersLineItemsYoutubeAssetTypesYoutubeAssetAssociations(
+        $this,
+        $this->serviceName,
+        'youtubeAssetAssociations',
+        [
+          'methods' => [
+            'create' => [
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}/youtubeAssetTypes/{+youtubeAssetType}/youtubeAssetAssociations',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'lineItemId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'youtubeAssetType' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'linkedEntity.adGroupId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'delete' => [
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}/youtubeAssetTypes/{+youtubeAssetType}/youtubeAssetAssociations/{+youtubeAssetAssociationId}',
+              'httpMethod' => 'DELETE',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'lineItemId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'youtubeAssetType' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'youtubeAssetAssociationId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'linkedEntity.adGroupId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v5/advertisers/{+advertiserId}/lineItems/{+lineItemId}/youtubeAssetTypes/{+youtubeAssetType}/youtubeAssetAssociations',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'lineItemId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'youtubeAssetType' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'linkedEntity.adGroupId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'orderBy' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
     $this->advertisers_locationLists = new DisplayVideo\Resource\AdvertisersLocationLists(
         $this,
         $this->serviceName,
@@ -1550,7 +1795,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/locationLists',
+              'path' => 'v5/advertisers/{+advertiserId}/locationLists',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1560,7 +1805,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/locationLists/{+locationListId}',
+              'path' => 'v5/advertisers/{+advertiserId}/locationLists/{+locationListId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1575,7 +1820,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/locationLists',
+              'path' => 'v5/advertisers/{+advertiserId}/locationLists',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1601,7 +1846,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}/locationLists/{locationListId}',
+              'path' => 'v5/advertisers/{+advertiserId}/locationLists/{locationListId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -1630,7 +1875,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'bulkEdit' => [
-              'path' => 'v4/advertisers/{advertiserId}/locationLists/{+locationListId}/assignedLocations:bulkEdit',
+              'path' => 'v5/advertisers/{advertiserId}/locationLists/{+locationListId}/assignedLocations:bulkEdit',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1645,7 +1890,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations',
+              'path' => 'v5/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1660,7 +1905,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations/{+assignedLocationId}',
+              'path' => 'v5/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations/{+assignedLocationId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -1680,7 +1925,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations',
+              'path' => 'v5/advertisers/{advertiserId}/locationLists/{locationListId}/assignedLocations',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1721,7 +1966,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/negativeKeywordLists',
+              'path' => 'v5/advertisers/{+advertiserId}/negativeKeywordLists',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1731,7 +1976,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}',
+              'path' => 'v5/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -1746,7 +1991,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}',
+              'path' => 'v5/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1761,7 +2006,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/negativeKeywordLists',
+              'path' => 'v5/advertisers/{+advertiserId}/negativeKeywordLists',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1779,7 +2024,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/advertisers/{+advertiserId}/negativeKeywordLists/{negativeKeywordListId}',
+              'path' => 'v5/advertisers/{+advertiserId}/negativeKeywordLists/{negativeKeywordListId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'advertiserId' => [
@@ -1808,7 +2053,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'bulkEdit' => [
-              'path' => 'v4/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords:bulkEdit',
+              'path' => 'v5/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords:bulkEdit',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1823,7 +2068,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords',
+              'path' => 'v5/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1838,7 +2083,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords/{+keywordValue}',
+              'path' => 'v5/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords/{+keywordValue}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -1858,7 +2103,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords',
+              'path' => 'v5/advertisers/{+advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1889,7 +2134,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'replace' => [
-              'path' => 'v4/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords:replace',
+              'path' => 'v5/advertisers/{advertiserId}/negativeKeywordLists/{+negativeKeywordListId}/negativeKeywords:replace',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1907,6 +2152,118 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
+    $this->advertisers_reachForecast = new DisplayVideo\Resource\AdvertisersReachForecast(
+        $this,
+        $this->serviceName,
+        'reachForecast',
+        [
+          'methods' => [
+            'generateReachForecast' => [
+              'path' => 'v5/advertisers/{+advertiserId}/reachForecast:generateReachForecast',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'retrievePlannableLocations' => [
+              'path' => 'v5/advertisers/{+advertiserId}/reachForecast:retrievePlannableLocations',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'additionalApplicationInfo.applicationId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'additionalApplicationInfo.applicationInstance' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'retrievePlannableProducts' => [
+              'path' => 'v5/advertisers/{+advertiserId}/reachForecast:retrievePlannableProducts',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'additionalApplicationInfo.applicationId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'additionalApplicationInfo.applicationInstance' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'plannableLocationId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'retrievePlannableUserInterests' => [
+              'path' => 'v5/advertisers/{+advertiserId}/reachForecast:retrievePlannableUserInterests',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'additionalApplicationInfo.applicationId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'additionalApplicationInfo.applicationInstance' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'productCategory' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'retrievePlannableUserLists' => [
+              'path' => 'v5/advertisers/{+advertiserId}/reachForecast:retrievePlannableUserLists',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'advertiserId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'additionalApplicationInfo.applicationId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'additionalApplicationInfo.applicationInstance' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
     $this->advertisers_targetingTypes_assignedTargetingOptions = new DisplayVideo\Resource\AdvertisersTargetingTypesAssignedTargetingOptions(
         $this,
         $this->serviceName,
@@ -1914,7 +2271,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -1929,7 +2286,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'path' => 'v5/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'advertiserId' => [
@@ -1949,7 +2306,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'path' => 'v5/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -1969,7 +2326,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/advertisers/{+advertiserId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2010,7 +2367,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/combinedAudiences/{+combinedAudienceId}',
+              'path' => 'v5/combinedAudiences/{+combinedAudienceId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'combinedAudienceId' => [
@@ -2028,7 +2385,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/combinedAudiences',
+              'path' => 'v5/combinedAudiences',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2067,11 +2424,11 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/customBiddingAlgorithms',
+              'path' => 'v5/customBiddingAlgorithms',
               'httpMethod' => 'POST',
               'parameters' => [],
             ],'get' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2089,7 +2446,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/customBiddingAlgorithms',
+              'path' => 'v5/customBiddingAlgorithms',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2118,7 +2475,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2132,7 +2489,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'uploadRules' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}:uploadRules',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}:uploadRules',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2150,7 +2507,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'uploadScript' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}:uploadScript',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}:uploadScript',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2178,7 +2535,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules',
               'httpMethod' => 'POST',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2196,7 +2553,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules/{+customBiddingAlgorithmRulesId}',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules/{+customBiddingAlgorithmRulesId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2219,7 +2576,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}/rules',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2259,7 +2616,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts',
               'httpMethod' => 'POST',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2277,7 +2634,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts/{+customBiddingScriptId}',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts/{+customBiddingScriptId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2300,7 +2657,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts',
+              'path' => 'v5/customBiddingAlgorithms/{+customBiddingAlgorithmId}/scripts',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customBiddingAlgorithmId' => [
@@ -2340,7 +2697,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/customLists/{+customListId}',
+              'path' => 'v5/customLists/{+customListId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'customListId' => [
@@ -2354,7 +2711,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/customLists',
+              'path' => 'v5/customLists',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2388,27 +2745,8 @@ class DisplayVideo extends \Google\Service
         'firstPartyAndPartnerAudiences',
         [
           'methods' => [
-            'create' => [
-              'path' => 'v4/firstPartyAndPartnerAudiences',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'advertiserId' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-              ],
-            ],'editCustomerMatchMembers' => [
-              'path' => 'v4/firstPartyAndPartnerAudiences/{+firstPartyAndPartnerAudienceId}:editCustomerMatchMembers',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'firstPartyAndPartnerAudienceId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
-            ],'get' => [
-              'path' => 'v4/firstPartyAndPartnerAudiences/{+firstPartyAndPartnerAudienceId}',
+            'get' => [
+              'path' => 'v5/firstPartyAndPartnerAudiences/{+firstPartyAndPartnerAudienceId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'firstPartyAndPartnerAudienceId' => [
@@ -2426,7 +2764,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/firstPartyAndPartnerAudiences',
+              'path' => 'v5/firstPartyAndPartnerAudiences',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2454,24 +2792,6 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                 ],
               ],
-            ],'patch' => [
-              'path' => 'v4/firstPartyAndPartnerAudiences/{+firstPartyAndPartnerAudienceId}',
-              'httpMethod' => 'PATCH',
-              'parameters' => [
-                'firstPartyAndPartnerAudienceId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'advertiserId' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'updateMask' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-              ],
             ],
           ]
         ]
@@ -2483,7 +2803,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/floodlightGroups/{+floodlightGroupId}',
+              'path' => 'v5/floodlightGroups/{+floodlightGroupId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'floodlightGroupId' => [
@@ -2497,7 +2817,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/floodlightGroups/{floodlightGroupId}',
+              'path' => 'v5/floodlightGroups/{floodlightGroupId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'floodlightGroupId' => [
@@ -2525,7 +2845,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/floodlightGroups/{+floodlightGroupId}/floodlightActivities/{+floodlightActivityId}',
+              'path' => 'v5/floodlightGroups/{+floodlightGroupId}/floodlightActivities/{+floodlightActivityId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'floodlightGroupId' => [
@@ -2544,7 +2864,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/floodlightGroups/{+floodlightGroupId}/floodlightActivities',
+              'path' => 'v5/floodlightGroups/{+floodlightGroupId}/floodlightActivities',
               'httpMethod' => 'GET',
               'parameters' => [
                 'floodlightGroupId' => [
@@ -2580,7 +2900,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/googleAudiences/{+googleAudienceId}',
+              'path' => 'v5/googleAudiences/{+googleAudienceId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'googleAudienceId' => [
@@ -2598,7 +2918,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/googleAudiences',
+              'path' => 'v5/googleAudiences',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2637,7 +2957,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/guaranteedOrders',
+              'path' => 'v5/guaranteedOrders',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -2650,7 +2970,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'editGuaranteedOrderReadAccessors' => [
-              'path' => 'v4/guaranteedOrders/{+guaranteedOrderId}:editGuaranteedOrderReadAccessors',
+              'path' => 'v5/guaranteedOrders/{+guaranteedOrderId}:editGuaranteedOrderReadAccessors',
               'httpMethod' => 'POST',
               'parameters' => [
                 'guaranteedOrderId' => [
@@ -2660,7 +2980,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/guaranteedOrders/{+guaranteedOrderId}',
+              'path' => 'v5/guaranteedOrders/{+guaranteedOrderId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'guaranteedOrderId' => [
@@ -2678,7 +2998,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/guaranteedOrders',
+              'path' => 'v5/guaranteedOrders',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2707,7 +3027,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/guaranteedOrders/{+guaranteedOrderId}',
+              'path' => 'v5/guaranteedOrders/{+guaranteedOrderId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'guaranteedOrderId' => [
@@ -2739,7 +3059,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/inventorySourceGroups',
+              'path' => 'v5/inventorySourceGroups',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
@@ -2752,7 +3072,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/inventorySourceGroups/{+inventorySourceGroupId}',
+              'path' => 'v5/inventorySourceGroups/{+inventorySourceGroupId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'inventorySourceGroupId' => [
@@ -2770,7 +3090,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/inventorySourceGroups/{+inventorySourceGroupId}',
+              'path' => 'v5/inventorySourceGroups/{+inventorySourceGroupId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'inventorySourceGroupId' => [
@@ -2788,7 +3108,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/inventorySourceGroups',
+              'path' => 'v5/inventorySourceGroups',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -2817,7 +3137,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/inventorySourceGroups/{inventorySourceGroupId}',
+              'path' => 'v5/inventorySourceGroups/{inventorySourceGroupId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'inventorySourceGroupId' => [
@@ -2849,7 +3169,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'bulkEdit' => [
-              'path' => 'v4/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources:bulkEdit',
+              'path' => 'v5/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources:bulkEdit',
               'httpMethod' => 'POST',
               'parameters' => [
                 'inventorySourceGroupId' => [
@@ -2859,7 +3179,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources',
+              'path' => 'v5/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources',
               'httpMethod' => 'POST',
               'parameters' => [
                 'inventorySourceGroupId' => [
@@ -2877,7 +3197,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources/{+assignedInventorySourceId}',
+              'path' => 'v5/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources/{+assignedInventorySourceId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'inventorySourceGroupId' => [
@@ -2900,7 +3220,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources',
+              'path' => 'v5/inventorySourceGroups/{+inventorySourceGroupId}/assignedInventorySources',
               'httpMethod' => 'GET',
               'parameters' => [
                 'inventorySourceGroupId' => [
@@ -2937,40 +3257,26 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
-    $this->inventorySources = new DisplayVideo\Resource\InventorySources(
+    $this->lookalikeAudiences = new DisplayVideo\Resource\LookalikeAudiences(
         $this,
         $this->serviceName,
-        'inventorySources',
+        'lookalikeAudiences',
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/inventorySources',
+              'path' => 'v5/lookalikeAudiences',
               'httpMethod' => 'POST',
               'parameters' => [
                 'advertiserId' => [
                   'location' => 'query',
                   'type' => 'string',
                 ],
-                'partnerId' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-              ],
-            ],'editInventorySourceReadWriteAccessors' => [
-              'path' => 'v4/inventorySources/{+inventorySourceId}:editInventorySourceReadWriteAccessors',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'inventorySourceId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
               ],
             ],'get' => [
-              'path' => 'v4/inventorySources/{+inventorySourceId}',
+              'path' => 'v5/lookalikeAudiences/{+lookalikeAudienceId}',
               'httpMethod' => 'GET',
               'parameters' => [
-                'inventorySourceId' => [
+                'lookalikeAudienceId' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -2985,7 +3291,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/inventorySources',
+              'path' => 'v5/lookalikeAudiences',
               'httpMethod' => 'GET',
               'parameters' => [
                 'advertiserId' => [
@@ -3009,28 +3315,6 @@ class DisplayVideo extends \Google\Service
                   'type' => 'string',
                 ],
                 'partnerId' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-              ],
-            ],'patch' => [
-              'path' => 'v4/inventorySources/{+inventorySourceId}',
-              'httpMethod' => 'PATCH',
-              'parameters' => [
-                'inventorySourceId' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-                'advertiserId' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'partnerId' => [
-                  'location' => 'query',
-                  'type' => 'string',
-                ],
-                'updateMask' => [
                   'location' => 'query',
                   'type' => 'string',
                 ],
@@ -3076,7 +3360,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'editAssignedTargetingOptions' => [
-              'path' => 'v4/partners/{+partnerId}:editAssignedTargetingOptions',
+              'path' => 'v5/partners/{+partnerId}:editAssignedTargetingOptions',
               'httpMethod' => 'POST',
               'parameters' => [
                 'partnerId' => [
@@ -3086,7 +3370,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/partners/{+partnerId}',
+              'path' => 'v5/partners/{+partnerId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'partnerId' => [
@@ -3096,7 +3380,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/partners',
+              'path' => 'v5/partners',
               'httpMethod' => 'GET',
               'parameters' => [
                 'filter' => [
@@ -3127,7 +3411,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/partners/{+partnerId}/channels',
+              'path' => 'v5/partners/{+partnerId}/channels',
               'httpMethod' => 'POST',
               'parameters' => [
                 'partnerId' => [
@@ -3141,7 +3425,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/partners/{+partnerId}/channels/{+channelId}',
+              'path' => 'v5/partners/{+partnerId}/channels/{+channelId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'partnerId' => [
@@ -3160,7 +3444,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/partners/{+partnerId}/channels',
+              'path' => 'v5/partners/{+partnerId}/channels',
               'httpMethod' => 'GET',
               'parameters' => [
                 'partnerId' => [
@@ -3190,7 +3474,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/partners/{+partnerId}/channels/{channelId}',
+              'path' => 'v5/partners/{+partnerId}/channels/{channelId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'partnerId' => [
@@ -3223,7 +3507,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'bulkEdit' => [
-              'path' => 'v4/partners/{partnerId}/channels/{+channelId}/sites:bulkEdit',
+              'path' => 'v5/partners/{partnerId}/channels/{+channelId}/sites:bulkEdit',
               'httpMethod' => 'POST',
               'parameters' => [
                 'partnerId' => [
@@ -3238,7 +3522,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/partners/{partnerId}/channels/{+channelId}/sites',
+              'path' => 'v5/partners/{partnerId}/channels/{+channelId}/sites',
               'httpMethod' => 'POST',
               'parameters' => [
                 'partnerId' => [
@@ -3257,7 +3541,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/partners/{partnerId}/channels/{+channelId}/sites/{+urlOrAppId}',
+              'path' => 'v5/partners/{partnerId}/channels/{+channelId}/sites/{+urlOrAppId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'partnerId' => [
@@ -3281,7 +3565,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/partners/{+partnerId}/channels/{+channelId}/sites',
+              'path' => 'v5/partners/{+partnerId}/channels/{+channelId}/sites',
               'httpMethod' => 'GET',
               'parameters' => [
                 'partnerId' => [
@@ -3316,7 +3600,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'replace' => [
-              'path' => 'v4/partners/{partnerId}/channels/{+channelId}/sites:replace',
+              'path' => 'v5/partners/{partnerId}/channels/{+channelId}/sites:replace',
               'httpMethod' => 'POST',
               'parameters' => [
                 'partnerId' => [
@@ -3334,6 +3618,65 @@ class DisplayVideo extends \Google\Service
           ]
         ]
     );
+    $this->partners_inventorySources = new DisplayVideo\Resource\PartnersInventorySources(
+        $this,
+        $this->serviceName,
+        'inventorySources',
+        [
+          'methods' => [
+            'get' => [
+              'path' => 'v5/partners/{+partnerId}/inventorySources/{+inventorySourceId}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'partnerId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'inventorySourceId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'advertiserId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v5/partners/{+partnerId}/inventorySources',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'partnerId' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'advertiserId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'orderBy' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
     $this->partners_targetingTypes_assignedTargetingOptions = new DisplayVideo\Resource\PartnersTargetingTypesAssignedTargetingOptions(
         $this,
         $this->serviceName,
@@ -3341,7 +3684,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
               'httpMethod' => 'POST',
               'parameters' => [
                 'partnerId' => [
@@ -3356,7 +3699,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'delete' => [
-              'path' => 'v4/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'path' => 'v5/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'partnerId' => [
@@ -3376,7 +3719,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
+              'path' => 'v5/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions/{+assignedTargetingOptionId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'partnerId' => [
@@ -3396,7 +3739,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
+              'path' => 'v5/partners/{+partnerId}/targetingTypes/{+targetingType}/assignedTargetingOptions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'partnerId' => [
@@ -3437,7 +3780,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'create' => [
-              'path' => 'v4/sdfdownloadtasks',
+              'path' => 'v5/sdfdownloadtasks',
               'httpMethod' => 'POST',
               'parameters' => [],
             ],
@@ -3451,7 +3794,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/{+name}',
+              'path' => 'v5/{+name}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'name' => [
@@ -3471,7 +3814,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/{+name}',
+              'path' => 'v5/{+name}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'name' => [
@@ -3491,7 +3834,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'get' => [
-              'path' => 'v4/targetingTypes/{+targetingType}/targetingOptions/{+targetingOptionId}',
+              'path' => 'v5/targetingTypes/{+targetingType}/targetingOptions/{+targetingOptionId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'targetingType' => [
@@ -3510,7 +3853,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/targetingTypes/{+targetingType}/targetingOptions',
+              'path' => 'v5/targetingTypes/{+targetingType}/targetingOptions',
               'httpMethod' => 'GET',
               'parameters' => [
                 'targetingType' => [
@@ -3540,7 +3883,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'search' => [
-              'path' => 'v4/targetingTypes/{+targetingType}/targetingOptions:search',
+              'path' => 'v5/targetingTypes/{+targetingType}/targetingOptions:search',
               'httpMethod' => 'POST',
               'parameters' => [
                 'targetingType' => [
@@ -3560,7 +3903,7 @@ class DisplayVideo extends \Google\Service
         [
           'methods' => [
             'bulkEditAssignedUserRoles' => [
-              'path' => 'v4/users/{+userId}:bulkEditAssignedUserRoles',
+              'path' => 'v5/users/{+userId}:bulkEditAssignedUserRoles',
               'httpMethod' => 'POST',
               'parameters' => [
                 'userId' => [
@@ -3570,11 +3913,11 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'create' => [
-              'path' => 'v4/users',
+              'path' => 'v5/users',
               'httpMethod' => 'POST',
               'parameters' => [],
             ],'delete' => [
-              'path' => 'v4/users/{+userId}',
+              'path' => 'v5/users/{+userId}',
               'httpMethod' => 'DELETE',
               'parameters' => [
                 'userId' => [
@@ -3584,7 +3927,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'get' => [
-              'path' => 'v4/users/{+userId}',
+              'path' => 'v5/users/{+userId}',
               'httpMethod' => 'GET',
               'parameters' => [
                 'userId' => [
@@ -3594,7 +3937,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'list' => [
-              'path' => 'v4/users',
+              'path' => 'v5/users',
               'httpMethod' => 'GET',
               'parameters' => [
                 'filter' => [
@@ -3615,7 +3958,7 @@ class DisplayVideo extends \Google\Service
                 ],
               ],
             ],'patch' => [
-              'path' => 'v4/users/{+userId}',
+              'path' => 'v5/users/{+userId}',
               'httpMethod' => 'PATCH',
               'parameters' => [
                 'userId' => [

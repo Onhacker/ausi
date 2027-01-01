@@ -20,12 +20,16 @@ namespace Google\Service\YouTube;
 class LevelDetails extends \Google\Model
 {
   /**
+   * The level's display name.
+   *
    * @var string
    */
   public $displayName;
 
   /**
-   * @param string
+   * The level's display name.
+   *
+   * @param string $displayName
    */
   public function setDisplayName($displayName)
   {

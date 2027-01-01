@@ -20,16 +20,25 @@ namespace Google\Service\YouTube;
 class I18nLanguageSnippet extends \Google\Model
 {
   /**
+   * A BCP-47 code that uniquely identifies a language.
+   *
    * @var string
    */
   public $hl;
   /**
+   * The human-readable name of the language as written in the language
+   * specified by the `i18nLanguages.list` method's [`hl`](https://developers.go
+   * ogle.com/youtube/data/reference/rest/v3/i18nLanguages/list#body.QUERY_PARAM
+   * ETERS.hl) parameter.
+   *
    * @var string
    */
   public $name;
 
   /**
-   * @param string
+   * A BCP-47 code that uniquely identifies a language.
+   *
+   * @param string $hl
    */
   public function setHl($hl)
   {
@@ -43,7 +52,12 @@ class I18nLanguageSnippet extends \Google\Model
     return $this->hl;
   }
   /**
-   * @param string
+   * The human-readable name of the language as written in the language
+   * specified by the `i18nLanguages.list` method's [`hl`](https://developers.go
+   * ogle.com/youtube/data/reference/rest/v3/i18nLanguages/list#body.QUERY_PARAM
+   * ETERS.hl) parameter.
+   *
+   * @param string $name
    */
   public function setName($name)
   {

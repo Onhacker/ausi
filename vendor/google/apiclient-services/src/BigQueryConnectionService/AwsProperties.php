@@ -21,9 +21,23 @@ class AwsProperties extends \Google\Model
 {
   protected $accessRoleType = AwsAccessRole::class;
   protected $accessRoleDataType = '';
+  protected $crossCloudCacheOptionsType = CrossCloudCacheOptions::class;
+  protected $crossCloudCacheOptionsDataType = '';
+  /**
+   * Optional. The Service Directory resource name for routing traffic to AWS
+   * over a private network connection through Cross-Cloud Interconnect, in the
+   * format `projects/{project_id}/locations/{location}/namespaces/{namespace_id
+   * }/services/{service_id}`.
+   *
+   * @var string
+   */
+  public $serviceDirectoryService;
 
   /**
-   * @param AwsAccessRole
+   * Authentication using Google owned service account to assume into customer's
+   * AWS IAM Role.
+   *
+   * @param AwsAccessRole $accessRole
    */
   public function setAccessRole(AwsAccessRole $accessRole)
   {
@@ -35,6 +49,42 @@ class AwsProperties extends \Google\Model
   public function getAccessRole()
   {
     return $this->accessRole;
+  }
+  /**
+   * Optional. Configuration options for cross-cloud caching of data and
+   * metadata files.
+   *
+   * @param CrossCloudCacheOptions $crossCloudCacheOptions
+   */
+  public function setCrossCloudCacheOptions(CrossCloudCacheOptions $crossCloudCacheOptions)
+  {
+    $this->crossCloudCacheOptions = $crossCloudCacheOptions;
+  }
+  /**
+   * @return CrossCloudCacheOptions
+   */
+  public function getCrossCloudCacheOptions()
+  {
+    return $this->crossCloudCacheOptions;
+  }
+  /**
+   * Optional. The Service Directory resource name for routing traffic to AWS
+   * over a private network connection through Cross-Cloud Interconnect, in the
+   * format `projects/{project_id}/locations/{location}/namespaces/{namespace_id
+   * }/services/{service_id}`.
+   *
+   * @param string $serviceDirectoryService
+   */
+  public function setServiceDirectoryService($serviceDirectoryService)
+  {
+    $this->serviceDirectoryService = $serviceDirectoryService;
+  }
+  /**
+   * @return string
+   */
+  public function getServiceDirectoryService()
+  {
+    return $this->serviceDirectoryService;
   }
 }
 

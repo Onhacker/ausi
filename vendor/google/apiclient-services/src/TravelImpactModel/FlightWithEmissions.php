@@ -17,15 +17,105 @@
 
 namespace Google\Service\TravelImpactModel;
 
-class FlightWithEmissions extends \Google\Model
+class FlightWithEmissions extends \Google\Collection
 {
+  /**
+   * The contrails impact is unspecified.
+   */
+  public const CONTRAILS_IMPACT_BUCKET_CONTRAILS_IMPACT_UNSPECIFIED = 'CONTRAILS_IMPACT_UNSPECIFIED';
+  /**
+   * The contrails impact is negligible compared to the total CO2e emissions.
+   */
+  public const CONTRAILS_IMPACT_BUCKET_CONTRAILS_IMPACT_NEGLIGIBLE = 'CONTRAILS_IMPACT_NEGLIGIBLE';
+  /**
+   * The contrails impact is comparable to the total CO2e emissions.
+   */
+  public const CONTRAILS_IMPACT_BUCKET_CONTRAILS_IMPACT_MODERATE = 'CONTRAILS_IMPACT_MODERATE';
+  /**
+   * The contrails impact is higher than the total CO2e emissions impact.
+   */
+  public const CONTRAILS_IMPACT_BUCKET_CONTRAILS_IMPACT_SEVERE = 'CONTRAILS_IMPACT_SEVERE';
+  /**
+   * The source of the emissions data is unspecified.
+   */
+  public const SOURCE_SOURCE_UNSPECIFIED = 'SOURCE_UNSPECIFIED';
+  /**
+   * The emissions data is from the Travel Impact Model.
+   */
+  public const SOURCE_TIM = 'TIM';
+  /**
+   * The emissions data is from the EASA environmental labels.
+   */
+  public const SOURCE_EASA = 'EASA';
+  protected $collection_key = 'errors';
+  /**
+   * Optional. The significance of contrails warming impact compared to the
+   * total CO2e emissions impact.
+   *
+   * @var string
+   */
+  public $contrailsImpactBucket;
+  protected $easaLabelMetadataType = EasaLabelMetadata::class;
+  protected $easaLabelMetadataDataType = '';
   protected $emissionsGramsPerPaxType = EmissionsGramsPerPax::class;
   protected $emissionsGramsPerPaxDataType = '';
+  protected $errorsType = Status::class;
+  protected $errorsDataType = 'array';
   protected $flightType = Flight::class;
   protected $flightDataType = '';
+  /**
+   * Optional. The source of the emissions data.
+   *
+   * @var string
+   */
+  public $source;
 
   /**
-   * @param EmissionsGramsPerPax
+   * Optional. The significance of contrails warming impact compared to the
+   * total CO2e emissions impact.
+   *
+   * Accepted values: CONTRAILS_IMPACT_UNSPECIFIED, CONTRAILS_IMPACT_NEGLIGIBLE,
+   * CONTRAILS_IMPACT_MODERATE, CONTRAILS_IMPACT_SEVERE
+   *
+   * @param self::CONTRAILS_IMPACT_BUCKET_* $contrailsImpactBucket
+   */
+  public function setContrailsImpactBucket($contrailsImpactBucket)
+  {
+    $this->contrailsImpactBucket = $contrailsImpactBucket;
+  }
+  /**
+   * @return self::CONTRAILS_IMPACT_BUCKET_*
+   */
+  public function getContrailsImpactBucket()
+  {
+    return $this->contrailsImpactBucket;
+  }
+  /**
+   * Optional. Metadata about the EASA Flight Emissions Label. Only set when the
+   * emissions data source is EASA.
+   *
+   * @param EasaLabelMetadata $easaLabelMetadata
+   */
+  public function setEasaLabelMetadata(EasaLabelMetadata $easaLabelMetadata)
+  {
+    $this->easaLabelMetadata = $easaLabelMetadata;
+  }
+  /**
+   * @return EasaLabelMetadata
+   */
+  public function getEasaLabelMetadata()
+  {
+    return $this->easaLabelMetadata;
+  }
+  /**
+   * Optional. Per-passenger emission estimate numbers. Will not be present if
+   * emissions could not be computed. For the list of reasons why emissions
+   * could not be computed, see ComputeFlightEmissions. This value represents
+   * the sum of well-to-tank and tank-to-wake emissions. It includes SLCP
+   * emissions and the SAF adjustment when a SAF mandate applies to the flight.
+   * For a detailed breakdown, use the computeDetailedFlightEmissions API.
+   *
+   * @param EmissionsGramsPerPax $emissionsGramsPerPax
    */
   public function setEmissionsGramsPerPax(EmissionsGramsPerPax $emissionsGramsPerPax)
   {
@@ -39,7 +129,27 @@ class FlightWithEmissions extends \Google\Model
     return $this->emissionsGramsPerPax;
   }
   /**
-   * @param Flight
+   * Output only. Errors detailing why emission estimates could not be returned
+   * for the flight. Empty when emission estimates are present.
+   *
+   * @param Status[] $errors
+   */
+  public function setErrors($errors)
+  {
+    $this->errors = $errors;
+  }
+  /**
+   * @return Status[]
+   */
+  public function getErrors()
+  {
+    return $this->errors;
+  }
+  /**
+   * Identifier. Matches the flight identifiers in the request. Note: all IATA
+   * codes are capitalized.
+   *
+   * @param Flight $flight
    */
   public function setFlight(Flight $flight)
   {
@@ -51,6 +161,24 @@ class FlightWithEmissions extends \Google\Model
   public function getFlight()
   {
     return $this->flight;
+  }
+  /**
+   * Optional. The source of the emissions data.
+   *
+   * Accepted values: SOURCE_UNSPECIFIED, TIM, EASA
+   *
+   * @param self::SOURCE_* $source
+   */
+  public function setSource($source)
+  {
+    $this->source = $source;
+  }
+  /**
+   * @return self::SOURCE_*
+   */
+  public function getSource()
+  {
+    return $this->source;
   }
 }
 

@@ -22,14 +22,22 @@ class Subscription extends \Google\Model
   protected $contentDetailsType = SubscriptionContentDetails::class;
   protected $contentDetailsDataType = '';
   /**
+   * Output only. Etag of this resource.
+   *
    * @var string
    */
   public $etag;
   /**
+   * Output only. The ID that YouTube uses to uniquely identify the
+   * subscription.
+   *
    * @var string
    */
   public $id;
   /**
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#subscription"`.
+   *
    * @var string
    */
   public $kind;
@@ -39,7 +47,10 @@ class Subscription extends \Google\Model
   protected $subscriberSnippetDataType = '';
 
   /**
-   * @param SubscriptionContentDetails
+   * The `contentDetails` object contains basic statistics about the
+   * subscription.
+   *
+   * @param SubscriptionContentDetails $contentDetails
    */
   public function setContentDetails(SubscriptionContentDetails $contentDetails)
   {
@@ -53,7 +64,9 @@ class Subscription extends \Google\Model
     return $this->contentDetails;
   }
   /**
-   * @param string
+   * Output only. Etag of this resource.
+   *
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -67,7 +80,10 @@ class Subscription extends \Google\Model
     return $this->etag;
   }
   /**
-   * @param string
+   * Output only. The ID that YouTube uses to uniquely identify the
+   * subscription.
+   *
+   * @param string $id
    */
   public function setId($id)
   {
@@ -81,7 +97,10 @@ class Subscription extends \Google\Model
     return $this->id;
   }
   /**
-   * @param string
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#subscription"`.
+   *
+   * @param string $kind
    */
   public function setKind($kind)
   {
@@ -95,7 +114,10 @@ class Subscription extends \Google\Model
     return $this->kind;
   }
   /**
-   * @param SubscriptionSnippet
+   * The `snippet` object contains basic details about the subscription,
+   * including its title and the channel that the user subscribed to.
+   *
+   * @param SubscriptionSnippet $snippet
    */
   public function setSnippet(SubscriptionSnippet $snippet)
   {
@@ -109,7 +131,11 @@ class Subscription extends \Google\Model
     return $this->snippet;
   }
   /**
-   * @param SubscriptionSubscriberSnippet
+   * Output only. The `subscriberSnippet` object contains basic details about
+   * the subscriber. This object is empty (`{}`) if the subscriber doesn't have
+   * a YouTube channel.
+   *
+   * @param SubscriptionSubscriberSnippet $subscriberSnippet
    */
   public function setSubscriberSnippet(SubscriptionSubscriberSnippet $subscriberSnippet)
   {

@@ -19,21 +19,43 @@ namespace Google\Service\CloudDomains;
 
 class WrrPolicyItem extends \Google\Collection
 {
-  protected $collection_key = 'signatureRrdata';
+  protected $collection_key = 'signatureRrdatas';
   protected $healthCheckedTargetsType = HealthCheckTargets::class;
   protected $healthCheckedTargetsDataType = '';
   /**
-   * @var string[]
+   * @var string
    */
-  public $rrdata;
+  public $kind;
   /**
    * @var string[]
    */
-  public $signatureRrdata;
+  public $rrdatas;
+  /**
+   * DNSSEC generated signatures for all the `rrdata` within this item. When
+   * using health-checked targets for DNSSEC-enabled zones, you can only use at
+   * most one health-checked IP address per item.
+   *
+   * @var string[]
+   */
+  public $signatureRrdatas;
+  /**
+   * The weight corresponding to this `WrrPolicyItem` object. When multiple
+   * `WrrPolicyItem` objects are configured, the probability of returning an
+   * `WrrPolicyItem` object's data is proportional to its weight relative to the
+   * sum of weights configured for all items. This weight must be non-negative.
+   *
+   * @var 
+   */
   public $weight;
 
   /**
-   * @param HealthCheckTargets
+   * Endpoints that are health checked before making the routing decision. The
+   * unhealthy endpoints are omitted from the result. If all endpoints within a
+   * bucket are unhealthy, we choose a different bucket (sampled with respect to
+   * its weight) for responding. If DNSSEC is enabled for this zone, only one of
+   * `rrdata` or `health_checked_targets` can be set.
+   *
+   * @param HealthCheckTargets $healthCheckedTargets
    */
   public function setHealthCheckedTargets(HealthCheckTargets $healthCheckedTargets)
   {
@@ -47,32 +69,50 @@ class WrrPolicyItem extends \Google\Collection
     return $this->healthCheckedTargets;
   }
   /**
-   * @param string[]
+   * @param string $kind
    */
-  public function setRrdata($rrdata)
+  public function setKind($kind)
   {
-    $this->rrdata = $rrdata;
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
+  }
+  /**
+   * @param string[] $rrdatas
+   */
+  public function setRrdatas($rrdatas)
+  {
+    $this->rrdatas = $rrdatas;
   }
   /**
    * @return string[]
    */
-  public function getRrdata()
+  public function getRrdatas()
   {
-    return $this->rrdata;
+    return $this->rrdatas;
   }
   /**
-   * @param string[]
+   * DNSSEC generated signatures for all the `rrdata` within this item. When
+   * using health-checked targets for DNSSEC-enabled zones, you can only use at
+   * most one health-checked IP address per item.
+   *
+   * @param string[] $signatureRrdatas
    */
-  public function setSignatureRrdata($signatureRrdata)
+  public function setSignatureRrdatas($signatureRrdatas)
   {
-    $this->signatureRrdata = $signatureRrdata;
+    $this->signatureRrdatas = $signatureRrdatas;
   }
   /**
    * @return string[]
    */
-  public function getSignatureRrdata()
+  public function getSignatureRrdatas()
   {
-    return $this->signatureRrdata;
+    return $this->signatureRrdatas;
   }
   public function setWeight($weight)
   {

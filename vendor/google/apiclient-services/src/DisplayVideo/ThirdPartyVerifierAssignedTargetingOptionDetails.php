@@ -19,29 +19,17 @@ namespace Google\Service\DisplayVideo;
 
 class ThirdPartyVerifierAssignedTargetingOptionDetails extends \Google\Model
 {
-  protected $adlooxType = Adloox::class;
-  protected $adlooxDataType = '';
   protected $doubleVerifyType = DoubleVerify::class;
   protected $doubleVerifyDataType = '';
   protected $integralAdScienceType = IntegralAdScience::class;
   protected $integralAdScienceDataType = '';
+  protected $peer39Type = Peer39::class;
+  protected $peer39DataType = '';
 
   /**
-   * @param Adloox
-   */
-  public function setAdloox(Adloox $adloox)
-  {
-    $this->adloox = $adloox;
-  }
-  /**
-   * @return Adloox
-   */
-  public function getAdloox()
-  {
-    return $this->adloox;
-  }
-  /**
-   * @param DoubleVerify
+   * Third party brand verifier -- DoubleVerify.
+   *
+   * @param DoubleVerify $doubleVerify
    */
   public function setDoubleVerify(DoubleVerify $doubleVerify)
   {
@@ -55,7 +43,9 @@ class ThirdPartyVerifierAssignedTargetingOptionDetails extends \Google\Model
     return $this->doubleVerify;
   }
   /**
-   * @param IntegralAdScience
+   * Third party brand verifier -- Integral Ad Science.
+   *
+   * @param IntegralAdScience $integralAdScience
    */
   public function setIntegralAdScience(IntegralAdScience $integralAdScience)
   {
@@ -67,6 +57,22 @@ class ThirdPartyVerifierAssignedTargetingOptionDetails extends \Google\Model
   public function getIntegralAdScience()
   {
     return $this->integralAdScience;
+  }
+  /**
+   * Third party brand verifier -- Peer39.
+   *
+   * @param Peer39 $peer39
+   */
+  public function setPeer39(Peer39 $peer39)
+  {
+    $this->peer39 = $peer39;
+  }
+  /**
+   * @return Peer39
+   */
+  public function getPeer39()
+  {
+    return $this->peer39;
   }
 }
 

@@ -22,14 +22,21 @@ class LiveBroadcast extends \Google\Model
   protected $contentDetailsType = LiveBroadcastContentDetails::class;
   protected $contentDetailsDataType = '';
   /**
+   * Etag of this resource.
+   *
    * @var string
    */
   public $etag;
   /**
+   * The ID that YouTube assigns to uniquely identify the broadcast.
+   *
    * @var string
    */
   public $id;
   /**
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveBroadcast"`.
+   *
    * @var string
    */
   public $kind;
@@ -43,7 +50,11 @@ class LiveBroadcast extends \Google\Model
   protected $statusDataType = '';
 
   /**
-   * @param LiveBroadcastContentDetails
+   * The `contentDetails` object contains information about the event's video
+   * content, such as whether the content can play in an embedded player or is
+   * recorded so viewers can watch it after the event ends.
+   *
+   * @param LiveBroadcastContentDetails $contentDetails
    */
   public function setContentDetails(LiveBroadcastContentDetails $contentDetails)
   {
@@ -57,7 +68,9 @@ class LiveBroadcast extends \Google\Model
     return $this->contentDetails;
   }
   /**
-   * @param string
+   * Etag of this resource.
+   *
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -71,7 +84,9 @@ class LiveBroadcast extends \Google\Model
     return $this->etag;
   }
   /**
-   * @param string
+   * The ID that YouTube assigns to uniquely identify the broadcast.
+   *
+   * @param string $id
    */
   public function setId($id)
   {
@@ -85,7 +100,10 @@ class LiveBroadcast extends \Google\Model
     return $this->id;
   }
   /**
-   * @param string
+   * Output only. Identifies what kind of resource this is. Value: the fixed
+   * string `"youtube#liveBroadcast"`.
+   *
+   * @param string $kind
    */
   public function setKind($kind)
   {
@@ -99,7 +117,11 @@ class LiveBroadcast extends \Google\Model
     return $this->kind;
   }
   /**
-   * @param LiveBroadcastMonetizationDetails
+   * The `monetizationDetails` object contains monetization details for the
+   * broadcast. This object is available only to channels eligible for
+   * monetization through the YouTube Partner Program (YPP).
+   *
+   * @param LiveBroadcastMonetizationDetails $monetizationDetails
    */
   public function setMonetizationDetails(LiveBroadcastMonetizationDetails $monetizationDetails)
   {
@@ -113,7 +135,10 @@ class LiveBroadcast extends \Google\Model
     return $this->monetizationDetails;
   }
   /**
-   * @param LiveBroadcastSnippet
+   * The `snippet` object contains basic details about the event, including its
+   * title, description, start time, and end time.
+   *
+   * @param LiveBroadcastSnippet $snippet
    */
   public function setSnippet(LiveBroadcastSnippet $snippet)
   {
@@ -127,7 +152,11 @@ class LiveBroadcast extends \Google\Model
     return $this->snippet;
   }
   /**
-   * @param LiveBroadcastStatistics
+   * Output only. The `statistics` object contains snapshot statistics for the
+   * broadcast, such as the number of concurrent viewers. Statistics can
+   * increase or decrease over the lifetime of an event.
+   *
+   * @param LiveBroadcastStatistics $statistics
    */
   public function setStatistics(LiveBroadcastStatistics $statistics)
   {
@@ -141,7 +170,9 @@ class LiveBroadcast extends \Google\Model
     return $this->statistics;
   }
   /**
-   * @param LiveBroadcastStatus
+   * The `status` object contains information about the event's status.
+   *
+   * @param LiveBroadcastStatus $status
    */
   public function setStatus(LiveBroadcastStatus $status)
   {

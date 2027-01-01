@@ -20,16 +20,29 @@ namespace Google\Service\Storage;
 class BucketSoftDeletePolicy extends \Google\Model
 {
   /**
+   * Server-determined value that indicates the time from which the policy, or
+   * one with a greater retention, was effective. This value is in RFC 3339
+   * format.
+   *
    * @var string
    */
   public $effectiveTime;
+  protected $hardDeletePauseType = BucketSoftDeletePolicyHardDeletePause::class;
+  protected $hardDeletePauseDataType = '';
   /**
+   * The duration in seconds that soft-deleted objects in the bucket will be
+   * retained and cannot be permanently deleted.
+   *
    * @var string
    */
   public $retentionDurationSeconds;
 
   /**
-   * @param string
+   * Server-determined value that indicates the time from which the policy, or
+   * one with a greater retention, was effective. This value is in RFC 3339
+   * format.
+   *
+   * @param string $effectiveTime
    */
   public function setEffectiveTime($effectiveTime)
   {
@@ -43,7 +56,28 @@ class BucketSoftDeletePolicy extends \Google\Model
     return $this->effectiveTime;
   }
   /**
-   * @param string
+   * The bucket's hard delete pause configuration. If set, soft-deleted objects
+   * in the bucket will not be permanently deleted until the hard delete pause
+   * is disabled.
+   *
+   * @param BucketSoftDeletePolicyHardDeletePause $hardDeletePause
+   */
+  public function setHardDeletePause(BucketSoftDeletePolicyHardDeletePause $hardDeletePause)
+  {
+    $this->hardDeletePause = $hardDeletePause;
+  }
+  /**
+   * @return BucketSoftDeletePolicyHardDeletePause
+   */
+  public function getHardDeletePause()
+  {
+    return $this->hardDeletePause;
+  }
+  /**
+   * The duration in seconds that soft-deleted objects in the bucket will be
+   * retained and cannot be permanently deleted.
+   *
+   * @param string $retentionDurationSeconds
    */
   public function setRetentionDurationSeconds($retentionDurationSeconds)
   {

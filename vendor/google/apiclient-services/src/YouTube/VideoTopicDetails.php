@@ -21,26 +21,45 @@ class VideoTopicDetails extends \Google\Collection
 {
   protected $collection_key = 'topicIds';
   /**
+   * Deprecated: Announced November 10, 2016, and supported until November 10,
+   * 2017. The API no longer returns values for this property; use
+   * `topicDetails.topicCategories` instead.
+   *
+   * @deprecated
    * @var string[]
    */
   public $relevantTopicIds;
   /**
+   * A list of Wikipedia URLs that provide a high-level description of the
+   * video's content.
+   *
    * @var string[]
    */
   public $topicCategories;
   /**
+   * Deprecated: Announced November 10, 2016; the API stopped returning values
+   * for this property after February 10, 2017. Use
+   * `topicDetails.topicCategories` instead.
+   *
+   * @deprecated
    * @var string[]
    */
   public $topicIds;
 
   /**
-   * @param string[]
+   * Deprecated: Announced November 10, 2016, and supported until November 10,
+   * 2017. The API no longer returns values for this property; use
+   * `topicDetails.topicCategories` instead.
+   *
+   * @deprecated
+   * @param string[] $relevantTopicIds
    */
   public function setRelevantTopicIds($relevantTopicIds)
   {
     $this->relevantTopicIds = $relevantTopicIds;
   }
   /**
+   * @deprecated
    * @return string[]
    */
   public function getRelevantTopicIds()
@@ -48,7 +67,10 @@ class VideoTopicDetails extends \Google\Collection
     return $this->relevantTopicIds;
   }
   /**
-   * @param string[]
+   * A list of Wikipedia URLs that provide a high-level description of the
+   * video's content.
+   *
+   * @param string[] $topicCategories
    */
   public function setTopicCategories($topicCategories)
   {
@@ -62,13 +84,19 @@ class VideoTopicDetails extends \Google\Collection
     return $this->topicCategories;
   }
   /**
-   * @param string[]
+   * Deprecated: Announced November 10, 2016; the API stopped returning values
+   * for this property after February 10, 2017. Use
+   * `topicDetails.topicCategories` instead.
+   *
+   * @deprecated
+   * @param string[] $topicIds
    */
   public function setTopicIds($topicIds)
   {
     $this->topicIds = $topicIds;
   }
   /**
+   * @deprecated
    * @return string[]
    */
   public function getTopicIds()

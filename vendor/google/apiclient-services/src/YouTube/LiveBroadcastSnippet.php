@@ -20,50 +20,102 @@ namespace Google\Service\YouTube;
 class LiveBroadcastSnippet extends \Google\Model
 {
   /**
+   * The date and time that the broadcast actually ended. This information is
+   * only available once the broadcast's state is complete.
+   *
    * @var string
    */
   public $actualEndTime;
   /**
+   * The date and time that the broadcast actually started. This information is
+   * only available once the broadcast's state is live.
+   *
    * @var string
    */
   public $actualStartTime;
   /**
+   * The YouTube [video category](https://developers.google.com/youtube/data/ref
+   * erence/rest/v3/videoCategories/list) associated with the broadcast. If
+   * omitted when creating a broadcast, YouTube assigns the Entertainment
+   * category.
+   *
+   * @var string
+   */
+  public $categoryId;
+  /**
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * is publishing the broadcast.
+   *
    * @var string
    */
   public $channelId;
   /**
+   * The broadcast's description, up to 5000 characters long. You can set this
+   * field by modifying the broadcast resource or by setting the [`description`]
+   * (https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.
+   * FIELDS.snippet) field of the corresponding video resource.
+   *
    * @var string
    */
   public $description;
   /**
+   * Whether this broadcast is the channel's default broadcast for the
+   * deprecated Stream Now workflow. See the [YouTube Live Streaming API
+   * revision history](https://developers.google.com/youtube/data/live/revision_
+   * history#release_notes_04_16_2020) for details. This field is read-only;
+   * setting it to `true` in `liveBroadcasts.insert` or changing it in
+   * `liveBroadcasts.update` returns an error.
+   *
    * @var bool
    */
   public $isDefaultBroadcast;
   /**
+   * Output only. The ID of the live chat bound to this broadcast. You can use
+   * this value with `liveChatMessages`, `liveChatModerators`, and
+   * `liveChatBans` methods to manage live chat messages (see the [`liveChatMess
+   * age`](https://developers.google.com/youtube/data/reference/rest/v3/liveChat
+   * Messages#LiveChatMessage) resource).
+   *
    * @var string
    */
   public $liveChatId;
   /**
+   * The date and time that the broadcast was added to YouTube's live broadcast
+   * schedule.
+   *
    * @var string
    */
   public $publishedAt;
   /**
+   * The date and time that the broadcast is scheduled to end.
+   *
    * @var string
    */
   public $scheduledEndTime;
   /**
+   * The date and time that the broadcast is scheduled to start.
+   *
    * @var string
    */
   public $scheduledStartTime;
   protected $thumbnailsType = ThumbnailDetails::class;
   protected $thumbnailsDataType = '';
   /**
+   * The broadcast's title, up to 100 characters long. Required when creating a
+   * broadcast. Each broadcast represents one YouTube video, so you can set this
+   * field by modifying the broadcast resource or by setting the [`title`](https
+   * ://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS
+   * .snippet) field of the corresponding video resource.
+   *
    * @var string
    */
   public $title;
 
   /**
-   * @param string
+   * The date and time that the broadcast actually ended. This information is
+   * only available once the broadcast's state is complete.
+   *
+   * @param string $actualEndTime
    */
   public function setActualEndTime($actualEndTime)
   {
@@ -77,7 +129,10 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->actualEndTime;
   }
   /**
-   * @param string
+   * The date and time that the broadcast actually started. This information is
+   * only available once the broadcast's state is live.
+   *
+   * @param string $actualStartTime
    */
   public function setActualStartTime($actualStartTime)
   {
@@ -91,7 +146,29 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->actualStartTime;
   }
   /**
-   * @param string
+   * The YouTube [video category](https://developers.google.com/youtube/data/ref
+   * erence/rest/v3/videoCategories/list) associated with the broadcast. If
+   * omitted when creating a broadcast, YouTube assigns the Entertainment
+   * category.
+   *
+   * @param string $categoryId
+   */
+  public function setCategoryId($categoryId)
+  {
+    $this->categoryId = $categoryId;
+  }
+  /**
+   * @return string
+   */
+  public function getCategoryId()
+  {
+    return $this->categoryId;
+  }
+  /**
+   * Output only. The ID that YouTube uses to uniquely identify the channel that
+   * is publishing the broadcast.
+   *
+   * @param string $channelId
    */
   public function setChannelId($channelId)
   {
@@ -105,7 +182,12 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->channelId;
   }
   /**
-   * @param string
+   * The broadcast's description, up to 5000 characters long. You can set this
+   * field by modifying the broadcast resource or by setting the [`description`]
+   * (https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.
+   * FIELDS.snippet) field of the corresponding video resource.
+   *
+   * @param string $description
    */
   public function setDescription($description)
   {
@@ -119,7 +201,14 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->description;
   }
   /**
-   * @param bool
+   * Whether this broadcast is the channel's default broadcast for the
+   * deprecated Stream Now workflow. See the [YouTube Live Streaming API
+   * revision history](https://developers.google.com/youtube/data/live/revision_
+   * history#release_notes_04_16_2020) for details. This field is read-only;
+   * setting it to `true` in `liveBroadcasts.insert` or changing it in
+   * `liveBroadcasts.update` returns an error.
+   *
+   * @param bool $isDefaultBroadcast
    */
   public function setIsDefaultBroadcast($isDefaultBroadcast)
   {
@@ -133,7 +222,13 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->isDefaultBroadcast;
   }
   /**
-   * @param string
+   * Output only. The ID of the live chat bound to this broadcast. You can use
+   * this value with `liveChatMessages`, `liveChatModerators`, and
+   * `liveChatBans` methods to manage live chat messages (see the [`liveChatMess
+   * age`](https://developers.google.com/youtube/data/reference/rest/v3/liveChat
+   * Messages#LiveChatMessage) resource).
+   *
+   * @param string $liveChatId
    */
   public function setLiveChatId($liveChatId)
   {
@@ -147,7 +242,10 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->liveChatId;
   }
   /**
-   * @param string
+   * The date and time that the broadcast was added to YouTube's live broadcast
+   * schedule.
+   *
+   * @param string $publishedAt
    */
   public function setPublishedAt($publishedAt)
   {
@@ -161,7 +259,9 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->publishedAt;
   }
   /**
-   * @param string
+   * The date and time that the broadcast is scheduled to end.
+   *
+   * @param string $scheduledEndTime
    */
   public function setScheduledEndTime($scheduledEndTime)
   {
@@ -175,7 +275,9 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->scheduledEndTime;
   }
   /**
-   * @param string
+   * The date and time that the broadcast is scheduled to start.
+   *
+   * @param string $scheduledStartTime
    */
   public function setScheduledStartTime($scheduledStartTime)
   {
@@ -189,7 +291,12 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->scheduledStartTime;
   }
   /**
-   * @param ThumbnailDetails
+   * Output only. A map of thumbnail images associated with the broadcast. For
+   * each nested object in this object, the key is the name of the thumbnail
+   * image, and the value is an object that contains other information about the
+   * thumbnail.
+   *
+   * @param ThumbnailDetails $thumbnails
    */
   public function setThumbnails(ThumbnailDetails $thumbnails)
   {
@@ -203,7 +310,13 @@ class LiveBroadcastSnippet extends \Google\Model
     return $this->thumbnails;
   }
   /**
-   * @param string
+   * The broadcast's title, up to 100 characters long. Required when creating a
+   * broadcast. Each broadcast represents one YouTube video, so you can set this
+   * field by modifying the broadcast resource or by setting the [`title`](https
+   * ://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS
+   * .snippet) field of the corresponding video resource.
+   *
+   * @param string $title
    */
   public function setTitle($title)
   {

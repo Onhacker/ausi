@@ -20,20 +20,42 @@ namespace Google\Service\Drive;
 class DriveFileShortcutDetails extends \Google\Model
 {
   /**
+   * The ID of the file that this shortcut points to. Can only be set on
+   * `files.create` requests.
+   *
    * @var string
    */
   public $targetId;
   /**
+   * Output only. The MIME type of the file that this shortcut points to. The
+   * value of this field is a snapshot of the target's MIME type, captured when
+   * the shortcut is created. For external shortcuts, the MIME type of the
+   * linked resource, such as `text/x-url`. You can't search for external
+   * shortcuts by `targetMimeType`.
+   *
    * @var string
    */
   public $targetMimeType;
   /**
+   * Output only. The `resourceKey` for the target file.
+   *
    * @var string
    */
   public $targetResourceKey;
+  /**
+   * Output only. The URL that this shortcut points to. Only populated for
+   * shortcuts with the MIME type `application/vnd.google-apps.external-
+   * shortcut`. Never set together with `targetId`.
+   *
+   * @var string
+   */
+  public $targetUrl;
 
   /**
-   * @param string
+   * The ID of the file that this shortcut points to. Can only be set on
+   * `files.create` requests.
+   *
+   * @param string $targetId
    */
   public function setTargetId($targetId)
   {
@@ -47,7 +69,13 @@ class DriveFileShortcutDetails extends \Google\Model
     return $this->targetId;
   }
   /**
-   * @param string
+   * Output only. The MIME type of the file that this shortcut points to. The
+   * value of this field is a snapshot of the target's MIME type, captured when
+   * the shortcut is created. For external shortcuts, the MIME type of the
+   * linked resource, such as `text/x-url`. You can't search for external
+   * shortcuts by `targetMimeType`.
+   *
+   * @param string $targetMimeType
    */
   public function setTargetMimeType($targetMimeType)
   {
@@ -61,7 +89,9 @@ class DriveFileShortcutDetails extends \Google\Model
     return $this->targetMimeType;
   }
   /**
-   * @param string
+   * Output only. The `resourceKey` for the target file.
+   *
+   * @param string $targetResourceKey
    */
   public function setTargetResourceKey($targetResourceKey)
   {
@@ -73,6 +103,24 @@ class DriveFileShortcutDetails extends \Google\Model
   public function getTargetResourceKey()
   {
     return $this->targetResourceKey;
+  }
+  /**
+   * Output only. The URL that this shortcut points to. Only populated for
+   * shortcuts with the MIME type `application/vnd.google-apps.external-
+   * shortcut`. Never set together with `targetId`.
+   *
+   * @param string $targetUrl
+   */
+  public function setTargetUrl($targetUrl)
+  {
+    $this->targetUrl = $targetUrl;
+  }
+  /**
+   * @return string
+   */
+  public function getTargetUrl()
+  {
+    return $this->targetUrl;
   }
 }
 

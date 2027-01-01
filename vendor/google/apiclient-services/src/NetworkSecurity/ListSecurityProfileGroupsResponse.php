@@ -21,6 +21,9 @@ class ListSecurityProfileGroupsResponse extends \Google\Collection
 {
   protected $collection_key = 'securityProfileGroups';
   /**
+   * A token that can be sent as `page_token` to retrieve the next page. If this
+   * field is omitted, there are no subsequent pages.
+   *
    * @var string
    */
   public $nextPageToken;
@@ -28,7 +31,10 @@ class ListSecurityProfileGroupsResponse extends \Google\Collection
   protected $securityProfileGroupsDataType = 'array';
 
   /**
-   * @param string
+   * A token that can be sent as `page_token` to retrieve the next page. If this
+   * field is omitted, there are no subsequent pages.
+   *
+   * @param string $nextPageToken
    */
   public function setNextPageToken($nextPageToken)
   {
@@ -42,7 +48,9 @@ class ListSecurityProfileGroupsResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
-   * @param SecurityProfileGroup[]
+   * List of `SecurityProfileGroup` resources.
+   *
+   * @param SecurityProfileGroup[] $securityProfileGroups
    */
   public function setSecurityProfileGroups($securityProfileGroups)
   {

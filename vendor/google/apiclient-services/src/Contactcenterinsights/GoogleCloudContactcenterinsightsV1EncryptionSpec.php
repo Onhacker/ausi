@@ -20,16 +20,43 @@ namespace Google\Service\Contactcenterinsights;
 class GoogleCloudContactcenterinsightsV1EncryptionSpec extends \Google\Model
 {
   /**
+   * Required. The name of customer-managed encryption key that is used to
+   * secure a resource and its sub-resources. If empty, the resource is secured
+   * by our default encryption key. Only the key in the same location as this
+   * resource is allowed to be used for encryption. Format: `projects/{project}/
+   * locations/{location}/keyRings/{keyRing}/cryptoKeys/{key}`
+   *
    * @var string
    */
   public $kmsKey;
   /**
+   * Immutable. The resource name of the encryption key specification resource.
+   * Format: projects/{project}/locations/{location}/encryptionSpec
+   *
    * @var string
    */
   public $name;
+  /**
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzi;
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzs;
 
   /**
-   * @param string
+   * Required. The name of customer-managed encryption key that is used to
+   * secure a resource and its sub-resources. If empty, the resource is secured
+   * by our default encryption key. Only the key in the same location as this
+   * resource is allowed to be used for encryption. Format: `projects/{project}/
+   * locations/{location}/keyRings/{keyRing}/cryptoKeys/{key}`
+   *
+   * @param string $kmsKey
    */
   public function setKmsKey($kmsKey)
   {
@@ -43,7 +70,10 @@ class GoogleCloudContactcenterinsightsV1EncryptionSpec extends \Google\Model
     return $this->kmsKey;
   }
   /**
-   * @param string
+   * Immutable. The resource name of the encryption key specification resource.
+   * Format: projects/{project}/locations/{location}/encryptionSpec
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -55,6 +85,38 @@ class GoogleCloudContactcenterinsightsV1EncryptionSpec extends \Google\Model
   public function getName()
   {
     return $this->name;
+  }
+  /**
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @param bool $satisfiesPzi
+   */
+  public function setSatisfiesPzi($satisfiesPzi)
+  {
+    $this->satisfiesPzi = $satisfiesPzi;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzi()
+  {
+    return $this->satisfiesPzi;
+  }
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @param bool $satisfiesPzs
+   */
+  public function setSatisfiesPzs($satisfiesPzs)
+  {
+    $this->satisfiesPzs = $satisfiesPzs;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzs()
+  {
+    return $this->satisfiesPzs;
   }
 }
 

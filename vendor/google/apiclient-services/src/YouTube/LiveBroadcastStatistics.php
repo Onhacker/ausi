@@ -20,12 +20,22 @@ namespace Google\Service\YouTube;
 class LiveBroadcastStatistics extends \Google\Model
 {
   /**
+   * Output only. Number of viewers watching the broadcast. Defaults to `0` when
+   * the broadcast isn't live or when view counts are hidden or unavailable.
+   * YouTube stops tracking concurrent viewers when the broadcast ends, so this
+   * property doesn't reflect viewers watching an archived replay.
+   *
    * @var string
    */
   public $concurrentViewers;
 
   /**
-   * @param string
+   * Output only. Number of viewers watching the broadcast. Defaults to `0` when
+   * the broadcast isn't live or when view counts are hidden or unavailable.
+   * YouTube stops tracking concurrent viewers when the broadcast ends, so this
+   * property doesn't reflect viewers watching an archived replay.
+   *
+   * @param string $concurrentViewers
    */
   public function setConcurrentViewers($concurrentViewers)
   {

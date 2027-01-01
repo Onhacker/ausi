@@ -20,34 +20,54 @@ namespace Google\Service\YouTube;
 class PlaylistItemContentDetails extends \Google\Model
 {
   /**
+   * Deprecated: This property is ignored if set.
+   *
+   * @deprecated
    * @var string
    */
   public $endAt;
   /**
+   * A user-generated note for this item. The property value has a maximum
+   * length of 280 characters. Set this property using `playlistItems.update`.
+   *
    * @var string
    */
   public $note;
   /**
+   * Deprecated: This property is ignored if set.
+   *
+   * @deprecated
    * @var string
    */
   public $startAt;
   /**
+   * Output only. The ID that YouTube uses to uniquely identify a video. To
+   * retrieve the [`video`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/list) resource, set the `id` query parameter to this value
+   * in your API request.
+   *
    * @var string
    */
   public $videoId;
   /**
+   * The date and time that the video was published to YouTube.
+   *
    * @var string
    */
   public $videoPublishedAt;
 
   /**
-   * @param string
+   * Deprecated: This property is ignored if set.
+   *
+   * @deprecated
+   * @param string $endAt
    */
   public function setEndAt($endAt)
   {
     $this->endAt = $endAt;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getEndAt()
@@ -55,7 +75,10 @@ class PlaylistItemContentDetails extends \Google\Model
     return $this->endAt;
   }
   /**
-   * @param string
+   * A user-generated note for this item. The property value has a maximum
+   * length of 280 characters. Set this property using `playlistItems.update`.
+   *
+   * @param string $note
    */
   public function setNote($note)
   {
@@ -69,13 +92,17 @@ class PlaylistItemContentDetails extends \Google\Model
     return $this->note;
   }
   /**
-   * @param string
+   * Deprecated: This property is ignored if set.
+   *
+   * @deprecated
+   * @param string $startAt
    */
   public function setStartAt($startAt)
   {
     $this->startAt = $startAt;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getStartAt()
@@ -83,7 +110,12 @@ class PlaylistItemContentDetails extends \Google\Model
     return $this->startAt;
   }
   /**
-   * @param string
+   * Output only. The ID that YouTube uses to uniquely identify a video. To
+   * retrieve the [`video`](https://developers.google.com/youtube/data/reference
+   * /rest/v3/videos/list) resource, set the `id` query parameter to this value
+   * in your API request.
+   *
+   * @param string $videoId
    */
   public function setVideoId($videoId)
   {
@@ -97,7 +129,9 @@ class PlaylistItemContentDetails extends \Google\Model
     return $this->videoId;
   }
   /**
-   * @param string
+   * The date and time that the video was published to YouTube.
+   *
+   * @param string $videoPublishedAt
    */
   public function setVideoPublishedAt($videoPublishedAt)
   {

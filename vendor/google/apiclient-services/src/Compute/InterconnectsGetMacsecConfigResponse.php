@@ -27,7 +27,7 @@ class InterconnectsGetMacsecConfigResponse extends \Google\Model
   protected $resultDataType = '';
 
   /**
-   * @param string
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -41,7 +41,7 @@ class InterconnectsGetMacsecConfigResponse extends \Google\Model
     return $this->etag;
   }
   /**
-   * @param InterconnectMacsecConfig
+   * @param InterconnectMacsecConfig $result
    */
   public function setResult(InterconnectMacsecConfig $result)
   {

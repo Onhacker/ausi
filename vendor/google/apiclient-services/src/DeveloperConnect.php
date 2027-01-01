@@ -37,6 +37,12 @@ class DeveloperConnect extends \Google\Service
   /** See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.. */
   const CLOUD_PLATFORM =
       "https://www.googleapis.com/auth/cloud-platform";
+  /** See your Google Cloud Developer Connect data and the email address of your Google Account. */
+  const DEVELOPERCONNECT_READ_ONLY =
+      "https://www.googleapis.com/auth/developerconnect.read-only";
+  /** See, edit, configure, and delete your Google Cloud Developer Connect data and see the email address for your Google Account. */
+  const DEVELOPERCONNECT_READ_WRITE =
+      "https://www.googleapis.com/auth/developerconnect.read-write";
 
   public $projects_locations;
   public $projects_locations_accountConnectors;
@@ -44,6 +50,7 @@ class DeveloperConnect extends \Google\Service
   public $projects_locations_connections;
   public $projects_locations_connections_gitRepositoryLinks;
   public $projects_locations_insightsConfigs;
+  public $projects_locations_insightsConfigs_deploymentEvents;
   public $projects_locations_operations;
   public $rootUrlTemplate;
 
@@ -163,6 +170,28 @@ class DeveloperConnect extends \Google\Service
                 'validateOnly' => [
                   'location' => 'query',
                   'type' => 'boolean',
+                ],
+              ],
+            ],'fetchUserRepositories' => [
+              'path' => 'v1/{+accountConnector}:fetchUserRepositories',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'accountConnector' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'repository' => [
+                  'location' => 'query',
+                  'type' => 'string',
                 ],
               ],
             ],'get' => [
@@ -289,6 +318,37 @@ class DeveloperConnect extends \Google\Service
                   'required' => true,
                 ],
               ],
+            ],'finishOAuthFlow' => [
+              'path' => 'v1/{+accountConnector}/users:finishOAuthFlow',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'accountConnector' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'googleOauthParams.scopes' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
+                ],
+                'googleOauthParams.ticket' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'googleOauthParams.versionInfo' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'oauthParams.code' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'oauthParams.ticket' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
             ],'list' => [
               'path' => 'v1/{+parent}/users',
               'httpMethod' => 'GET',
@@ -313,6 +373,16 @@ class DeveloperConnect extends \Google\Service
                 'pageToken' => [
                   'location' => 'query',
                   'type' => 'string',
+                ],
+              ],
+            ],'startOAuthFlow' => [
+              'path' => 'v1/{+accountConnector}/users:startOAuthFlow',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'accountConnector' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],
@@ -479,7 +549,27 @@ class DeveloperConnect extends \Google\Service
         'gitRepositoryLinks',
         [
           'methods' => [
-            'create' => [
+            'addPullRequestComment' => [
+              'path' => 'v1/{+name}:addPullRequestComment',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'addPullRequestReviewComment' => [
+              'path' => 'v1/{+name}:addPullRequestReviewComment',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'create' => [
               'path' => 'v1/{+parent}/gitRepositoryLinks',
               'httpMethod' => 'POST',
               'parameters' => [
@@ -523,6 +613,104 @@ class DeveloperConnect extends \Google\Service
                   'type' => 'boolean',
                 ],
               ],
+            ],'diffCommit' => [
+              'path' => 'v1/{+name}:diffCommit',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'baseSha' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'headSha' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pathFilters' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
+                ],
+              ],
+            ],'fetchCommit' => [
+              'path' => 'v1/{+name}:fetchCommit',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'commitSha' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pathFilters' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                  'repeated' => true,
+                ],
+                'view' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'fetchCommitList' => [
+              'path' => 'v1/{+name}:fetchCommitList',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'ref' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'view' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'fetchFileBlame' => [
+              'path' => 'v1/{+name}:fetchFileBlame',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'firstLine' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'lastLine' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'path' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'ref' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
             ],'fetchGitRefs' => [
               'path' => 'v1/{+gitRepositoryLink}:fetchGitRefs',
               'httpMethod' => 'GET',
@@ -541,6 +729,42 @@ class DeveloperConnect extends \Google\Service
                   'type' => 'string',
                 ],
                 'refType' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'fetchPullRequest' => [
+              'path' => 'v1/{+name}:fetchPullRequest',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'pullRequestId' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],'fetchPullRequestList' => [
+              'path' => 'v1/{+name}:fetchPullRequestList',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
                   'location' => 'query',
                   'type' => 'string',
                 ],
@@ -599,6 +823,26 @@ class DeveloperConnect extends \Google\Service
                 'pageToken' => [
                   'location' => 'query',
                   'type' => 'string',
+                ],
+              ],
+            ],'modifyPullRequest' => [
+              'path' => 'v1/{+name}:modifyPullRequest',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'openPullRequest' => [
+              'path' => 'v1/{+name}:openPullRequest',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],'processBitbucketCloudWebhook' => [
@@ -753,6 +997,52 @@ class DeveloperConnect extends \Google\Service
           ]
         ]
     );
+    $this->projects_locations_insightsConfigs_deploymentEvents = new DeveloperConnect\Resource\ProjectsLocationsInsightsConfigsDeploymentEvents(
+        $this,
+        $this->serviceName,
+        'deploymentEvents',
+        [
+          'methods' => [
+            'get' => [
+              'path' => 'v1/{+name}',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'list' => [
+              'path' => 'v1/{+parent}/deploymentEvents',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'filter' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'orderBy' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'pageSize' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+                'pageToken' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
     $this->projects_locations_operations = new DeveloperConnect\Resource\ProjectsLocationsOperations(
         $this,
         $this->serviceName,
@@ -809,6 +1099,10 @@ class DeveloperConnect extends \Google\Service
                 'pageToken' => [
                   'location' => 'query',
                   'type' => 'string',
+                ],
+                'returnPartialSuccess' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
                 ],
               ],
             ],

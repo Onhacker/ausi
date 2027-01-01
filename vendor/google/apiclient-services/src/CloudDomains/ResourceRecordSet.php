@@ -19,32 +19,62 @@ namespace Google\Service\CloudDomains;
 
 class ResourceRecordSet extends \Google\Collection
 {
-  protected $collection_key = 'signatureRrdata';
+  protected $collection_key = 'signatureRrdatas';
   /**
+   * @var string
+   */
+  public $kind;
+  /**
+   * For example, www.example.com.
+   *
    * @var string
    */
   public $name;
   protected $routingPolicyType = RRSetRoutingPolicy::class;
   protected $routingPolicyDataType = '';
   /**
+   * As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see
+   * examples.
+   *
    * @var string[]
    */
-  public $rrdata;
+  public $rrdatas;
   /**
    * @var string[]
    */
-  public $signatureRrdata;
+  public $signatureRrdatas;
   /**
+   * Number of seconds that this `ResourceRecordSet` can be cached by resolvers.
+   *
    * @var int
    */
   public $ttl;
   /**
+   * The identifier of a supported record type. See the list of Supported DNS
+   * record types.
+   *
    * @var string
    */
   public $type;
 
   /**
-   * @param string
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
+  }
+  /**
+   * For example, www.example.com.
+   *
+   * @param string $name
    */
   public function setName($name)
   {
@@ -58,7 +88,12 @@ class ResourceRecordSet extends \Google\Collection
     return $this->name;
   }
   /**
-   * @param RRSetRoutingPolicy
+   * Configures dynamic query responses based on either the geo location of the
+   * querying user or a weighted round robin based routing policy. A valid
+   * `ResourceRecordSet` contains only `rrdata` (for static resolution) or a
+   * `routing_policy` (for dynamic resolution).
+   *
+   * @param RRSetRoutingPolicy $routingPolicy
    */
   public function setRoutingPolicy(RRSetRoutingPolicy $routingPolicy)
   {
@@ -72,35 +107,40 @@ class ResourceRecordSet extends \Google\Collection
     return $this->routingPolicy;
   }
   /**
-   * @param string[]
+   * As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see
+   * examples.
+   *
+   * @param string[] $rrdatas
    */
-  public function setRrdata($rrdata)
+  public function setRrdatas($rrdatas)
   {
-    $this->rrdata = $rrdata;
+    $this->rrdatas = $rrdatas;
   }
   /**
    * @return string[]
    */
-  public function getRrdata()
+  public function getRrdatas()
   {
-    return $this->rrdata;
+    return $this->rrdatas;
   }
   /**
-   * @param string[]
+   * @param string[] $signatureRrdatas
    */
-  public function setSignatureRrdata($signatureRrdata)
+  public function setSignatureRrdatas($signatureRrdatas)
   {
-    $this->signatureRrdata = $signatureRrdata;
+    $this->signatureRrdatas = $signatureRrdatas;
   }
   /**
    * @return string[]
    */
-  public function getSignatureRrdata()
+  public function getSignatureRrdatas()
   {
-    return $this->signatureRrdata;
+    return $this->signatureRrdatas;
   }
   /**
-   * @param int
+   * Number of seconds that this `ResourceRecordSet` can be cached by resolvers.
+   *
+   * @param int $ttl
    */
   public function setTtl($ttl)
   {
@@ -114,7 +154,10 @@ class ResourceRecordSet extends \Google\Collection
     return $this->ttl;
   }
   /**
-   * @param string
+   * The identifier of a supported record type. See the list of Supported DNS
+   * record types.
+   *
+   * @param string $type
    */
   public function setType($type)
   {

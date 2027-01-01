@@ -21,20 +21,29 @@ class SuperChatEventListResponse extends \Google\Collection
 {
   protected $collection_key = 'items';
   /**
+   * Etag of this resource.
+   *
    * @var string
    */
   public $etag;
   /**
+   * @deprecated
    * @var string
    */
   public $eventId;
   protected $itemsType = SuperChatEvent::class;
   protected $itemsDataType = 'array';
   /**
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#superChatEventListResponse"`.
+   *
    * @var string
    */
   public $kind;
   /**
+   * The token that can be used as the value of the `pageToken` parameter to
+   * retrieve the next page in the result set.
+   *
    * @var string
    */
   public $nextPageToken;
@@ -43,12 +52,15 @@ class SuperChatEventListResponse extends \Google\Collection
   protected $tokenPaginationType = TokenPagination::class;
   protected $tokenPaginationDataType = '';
   /**
+   * @deprecated
    * @var string
    */
   public $visitorId;
 
   /**
-   * @param string
+   * Etag of this resource.
+   *
+   * @param string $etag
    */
   public function setEtag($etag)
   {
@@ -62,13 +74,15 @@ class SuperChatEventListResponse extends \Google\Collection
     return $this->etag;
   }
   /**
-   * @param string
+   * @deprecated
+   * @param string $eventId
    */
   public function setEventId($eventId)
   {
     $this->eventId = $eventId;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getEventId()
@@ -76,7 +90,10 @@ class SuperChatEventListResponse extends \Google\Collection
     return $this->eventId;
   }
   /**
-   * @param SuperChatEvent[]
+   * A list of Super Chat and Super Sticker purchases that match the request
+   * criteria.
+   *
+   * @param SuperChatEvent[] $items
    */
   public function setItems($items)
   {
@@ -90,7 +107,10 @@ class SuperChatEventListResponse extends \Google\Collection
     return $this->items;
   }
   /**
-   * @param string
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#superChatEventListResponse"`.
+   *
+   * @param string $kind
    */
   public function setKind($kind)
   {
@@ -104,7 +124,10 @@ class SuperChatEventListResponse extends \Google\Collection
     return $this->kind;
   }
   /**
-   * @param string
+   * The token that can be used as the value of the `pageToken` parameter to
+   * retrieve the next page in the result set.
+   *
+   * @param string $nextPageToken
    */
   public function setNextPageToken($nextPageToken)
   {
@@ -118,7 +141,12 @@ class SuperChatEventListResponse extends \Google\Collection
     return $this->nextPageToken;
   }
   /**
-   * @param PageInfo
+   * The `pageInfo` object encapsulates paging information for the result set.
+   * `totalResults` counts at most the 50 most recent matching events, and both
+   * `totalResults` and `resultsPerPage` include removed events and events from
+   * blocked users that are omitted from `items`.
+   *
+   * @param PageInfo $pageInfo
    */
   public function setPageInfo(PageInfo $pageInfo)
   {
@@ -132,13 +160,15 @@ class SuperChatEventListResponse extends \Google\Collection
     return $this->pageInfo;
   }
   /**
-   * @param TokenPagination
+   * @deprecated
+   * @param TokenPagination $tokenPagination
    */
   public function setTokenPagination(TokenPagination $tokenPagination)
   {
     $this->tokenPagination = $tokenPagination;
   }
   /**
+   * @deprecated
    * @return TokenPagination
    */
   public function getTokenPagination()
@@ -146,13 +176,15 @@ class SuperChatEventListResponse extends \Google\Collection
     return $this->tokenPagination;
   }
   /**
-   * @param string
+   * @deprecated
+   * @param string $visitorId
    */
   public function setVisitorId($visitorId)
   {
     $this->visitorId = $visitorId;
   }
   /**
+   * @deprecated
    * @return string
    */
   public function getVisitorId()

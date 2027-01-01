@@ -21,16 +21,26 @@ class ChannelTopicDetails extends \Google\Collection
 {
   protected $collection_key = 'topicIds';
   /**
+   * A list of Wikipedia URLs that describe the channel's content.
+   *
    * @var string[]
    */
   public $topicCategories;
   /**
+   * Deprecated: A list of Freebase topic IDs associated with the channel.
+   * Freebase topic IDs were deprecated on November 10, 2016, as announced in
+   * the [API revision history](https://developers.google.com/youtube/data/revis
+   * ion_history#release_notes_11_10_2016); use `topicCategories` instead.
+   *
+   * @deprecated
    * @var string[]
    */
   public $topicIds;
 
   /**
-   * @param string[]
+   * A list of Wikipedia URLs that describe the channel's content.
+   *
+   * @param string[] $topicCategories
    */
   public function setTopicCategories($topicCategories)
   {
@@ -44,13 +54,20 @@ class ChannelTopicDetails extends \Google\Collection
     return $this->topicCategories;
   }
   /**
-   * @param string[]
+   * Deprecated: A list of Freebase topic IDs associated with the channel.
+   * Freebase topic IDs were deprecated on November 10, 2016, as announced in
+   * the [API revision history](https://developers.google.com/youtube/data/revis
+   * ion_history#release_notes_11_10_2016); use `topicCategories` instead.
+   *
+   * @deprecated
+   * @param string[] $topicIds
    */
   public function setTopicIds($topicIds)
   {
     $this->topicIds = $topicIds;
   }
   /**
+   * @deprecated
    * @return string[]
    */
   public function getTopicIds()

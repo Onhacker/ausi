@@ -19,24 +19,40 @@ namespace Google\Service\CloudDomains;
 
 class GeoPolicyItem extends \Google\Collection
 {
-  protected $collection_key = 'signatureRrdata';
+  protected $collection_key = 'signatureRrdatas';
   protected $healthCheckedTargetsType = HealthCheckTargets::class;
   protected $healthCheckedTargetsDataType = '';
   /**
+   * @var string
+   */
+  public $kind;
+  /**
+   * The geo-location granularity is a GCP region. This location string should
+   * correspond to a GCP region. e.g. "us-east1", "southamerica-east1", "asia-
+   * east1", etc.
+   *
    * @var string
    */
   public $location;
   /**
    * @var string[]
    */
-  public $rrdata;
+  public $rrdatas;
   /**
+   * DNSSEC generated signatures for all the `rrdata` within this item. When
+   * using health-checked targets for DNSSEC-enabled zones, you can only use at
+   * most one health-checked IP address per item.
+   *
    * @var string[]
    */
-  public $signatureRrdata;
+  public $signatureRrdatas;
 
   /**
-   * @param HealthCheckTargets
+   * For A and AAAA types only. Endpoints to return in the query result only if
+   * they are healthy. These can be specified along with `rrdata` within this
+   * item.
+   *
+   * @param HealthCheckTargets $healthCheckedTargets
    */
   public function setHealthCheckedTargets(HealthCheckTargets $healthCheckedTargets)
   {
@@ -50,7 +66,25 @@ class GeoPolicyItem extends \Google\Collection
     return $this->healthCheckedTargets;
   }
   /**
-   * @param string
+   * @param string $kind
+   */
+  public function setKind($kind)
+  {
+    $this->kind = $kind;
+  }
+  /**
+   * @return string
+   */
+  public function getKind()
+  {
+    return $this->kind;
+  }
+  /**
+   * The geo-location granularity is a GCP region. This location string should
+   * correspond to a GCP region. e.g. "us-east1", "southamerica-east1", "asia-
+   * east1", etc.
+   *
+   * @param string $location
    */
   public function setLocation($location)
   {
@@ -64,32 +98,36 @@ class GeoPolicyItem extends \Google\Collection
     return $this->location;
   }
   /**
-   * @param string[]
+   * @param string[] $rrdatas
    */
-  public function setRrdata($rrdata)
+  public function setRrdatas($rrdatas)
   {
-    $this->rrdata = $rrdata;
+    $this->rrdatas = $rrdatas;
   }
   /**
    * @return string[]
    */
-  public function getRrdata()
+  public function getRrdatas()
   {
-    return $this->rrdata;
+    return $this->rrdatas;
   }
   /**
-   * @param string[]
+   * DNSSEC generated signatures for all the `rrdata` within this item. When
+   * using health-checked targets for DNSSEC-enabled zones, you can only use at
+   * most one health-checked IP address per item.
+   *
+   * @param string[] $signatureRrdatas
    */
-  public function setSignatureRrdata($signatureRrdata)
+  public function setSignatureRrdatas($signatureRrdatas)
   {
-    $this->signatureRrdata = $signatureRrdata;
+    $this->signatureRrdatas = $signatureRrdatas;
   }
   /**
    * @return string[]
    */
-  public function getSignatureRrdata()
+  public function getSignatureRrdatas()
   {
-    return $this->signatureRrdata;
+    return $this->signatureRrdatas;
   }
 }
 

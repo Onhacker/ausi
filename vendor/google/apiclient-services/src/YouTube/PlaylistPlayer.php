@@ -20,12 +20,16 @@ namespace Google\Service\YouTube;
 class PlaylistPlayer extends \Google\Model
 {
   /**
+   * Output only. An `` tag that embeds a player that plays the playlist.
+   *
    * @var string
    */
   public $embedHtml;
 
   /**
-   * @param string
+   * Output only. An `` tag that embeds a player that plays the playlist.
+   *
+   * @param string $embedHtml
    */
   public function setEmbedHtml($embedHtml)
   {

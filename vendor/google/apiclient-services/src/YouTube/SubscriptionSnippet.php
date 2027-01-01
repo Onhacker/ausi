@@ -20,14 +20,23 @@ namespace Google\Service\YouTube;
 class SubscriptionSnippet extends \Google\Model
 {
   /**
+   * The ID that YouTube uses to uniquely identify the subscriber's channel. The
+   * `snippet.resourceId` object identifies the channel that the user subscribed
+   * to. In `subscriptions.insert` requests, if this property is specified, it
+   * must match the authenticated user's channel ID.
+   *
    * @var string
    */
   public $channelId;
   /**
+   * Output only. The subscription's details.
+   *
    * @var string
    */
   public $description;
   /**
+   * The date and time that the subscription was created.
+   *
    * @var string
    */
   public $publishedAt;
@@ -36,12 +45,19 @@ class SubscriptionSnippet extends \Google\Model
   protected $thumbnailsType = ThumbnailDetails::class;
   protected $thumbnailsDataType = '';
   /**
+   * Output only. The subscription's title.
+   *
    * @var string
    */
   public $title;
 
   /**
-   * @param string
+   * The ID that YouTube uses to uniquely identify the subscriber's channel. The
+   * `snippet.resourceId` object identifies the channel that the user subscribed
+   * to. In `subscriptions.insert` requests, if this property is specified, it
+   * must match the authenticated user's channel ID.
+   *
+   * @param string $channelId
    */
   public function setChannelId($channelId)
   {
@@ -55,7 +71,9 @@ class SubscriptionSnippet extends \Google\Model
     return $this->channelId;
   }
   /**
-   * @param string
+   * Output only. The subscription's details.
+   *
+   * @param string $description
    */
   public function setDescription($description)
   {
@@ -69,7 +87,9 @@ class SubscriptionSnippet extends \Google\Model
     return $this->description;
   }
   /**
-   * @param string
+   * The date and time that the subscription was created.
+   *
+   * @param string $publishedAt
    */
   public function setPublishedAt($publishedAt)
   {
@@ -83,7 +103,13 @@ class SubscriptionSnippet extends \Google\Model
     return $this->publishedAt;
   }
   /**
-   * @param ResourceId
+   * The `resourceId` object contains information about the channel that the
+   * user subscribed to. For subscriptions, `resourceId.kind` is always
+   * `"youtube#channel"` and `resourceId.channelId` identifies the subscribed
+   * channel (`videoId` and `playlistId` aren't used). In `subscriptions.insert`
+   * requests, `snippet.resourceId.channelId` is required.
+   *
+   * @param ResourceId $resourceId
    */
   public function setResourceId(ResourceId $resourceId)
   {
@@ -97,7 +123,14 @@ class SubscriptionSnippet extends \Google\Model
     return $this->resourceId;
   }
   /**
-   * @param ThumbnailDetails
+   * Output only. A map of thumbnail images associated with the subscribed
+   * channel. For each object in the map, the key is the name of the thumbnail
+   * image, and the value is an object that contains the image URL.
+   * Subscriptions populate only the `default` (88x88 px), `medium` (240x240
+   * px), and `high` (800x800 px) `url` fields without `width` or `height`
+   * values.
+   *
+   * @param ThumbnailDetails $thumbnails
    */
   public function setThumbnails(ThumbnailDetails $thumbnails)
   {
@@ -111,7 +144,9 @@ class SubscriptionSnippet extends \Google\Model
     return $this->thumbnails;
   }
   /**
-   * @param string
+   * Output only. The subscription's title.
+   *
+   * @param string $title
    */
   public function setTitle($title)
   {

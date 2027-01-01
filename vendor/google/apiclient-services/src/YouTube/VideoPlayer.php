@@ -20,20 +20,53 @@ namespace Google\Service\YouTube;
 class VideoPlayer extends \Google\Model
 {
   /**
+   * The height of the embedded player returned in `player.embedHtml`. Returned
+   * only if the request specifies [`maxHeight`](https://developers.google.com/y
+   * outube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+   * or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v
+   * 3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://d
+   * evelopers.google.com/youtube/data/reference/rest/v3/videos/list) and the
+   * video's aspect ratio is known.
+   *
    * @var string
    */
   public $embedHeight;
   /**
+   * An `` tag that embeds a player that plays the video. * If the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/referenc
+   * e/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](htt
+   * ps://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.
+   * QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.co
+   * m/youtube/data/reference/rest/v3/videos/list), the embedded player scales
+   * proportionally to fit within those dimensions. * If the video's aspect
+   * ratio is unknown, the embedded player defaults to a 4:3 format.
+   *
    * @var string
    */
   public $embedHtml;
   /**
+   * The width of the embedded player returned in `player.embedHtml`. Returned
+   * only if the request specifies [`maxHeight`](https://developers.google.com/y
+   * outube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+   * or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v
+   * 3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://d
+   * evelopers.google.com/youtube/data/reference/rest/v3/videos/list) and the
+   * video's aspect ratio is known.
+   *
    * @var string
    */
   public $embedWidth;
 
   /**
-   * @param string
+   * The height of the embedded player returned in `player.embedHtml`. Returned
+   * only if the request specifies [`maxHeight`](https://developers.google.com/y
+   * outube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+   * or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v
+   * 3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://d
+   * evelopers.google.com/youtube/data/reference/rest/v3/videos/list) and the
+   * video's aspect ratio is known.
+   *
+   * @param string $embedHeight
    */
   public function setEmbedHeight($embedHeight)
   {
@@ -47,7 +80,16 @@ class VideoPlayer extends \Google\Model
     return $this->embedHeight;
   }
   /**
-   * @param string
+   * An `` tag that embeds a player that plays the video. * If the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/referenc
+   * e/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](htt
+   * ps://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.
+   * QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.co
+   * m/youtube/data/reference/rest/v3/videos/list), the embedded player scales
+   * proportionally to fit within those dimensions. * If the video's aspect
+   * ratio is unknown, the embedded player defaults to a 4:3 format.
+   *
+   * @param string $embedHtml
    */
   public function setEmbedHtml($embedHtml)
   {
@@ -61,7 +103,15 @@ class VideoPlayer extends \Google\Model
     return $this->embedHtml;
   }
   /**
-   * @param string
+   * The width of the embedded player returned in `player.embedHtml`. Returned
+   * only if the request specifies [`maxHeight`](https://developers.google.com/y
+   * outube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+   * or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v
+   * 3/videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://d
+   * evelopers.google.com/youtube/data/reference/rest/v3/videos/list) and the
+   * video's aspect ratio is known.
+   *
+   * @param string $embedWidth
    */
   public function setEmbedWidth($embedWidth)
   {

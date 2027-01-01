@@ -19,30 +19,63 @@ namespace Google\Service\NetworkManagement;
 
 class LoadBalancerBackend extends \Google\Collection
 {
+  /**
+   * State is unspecified. Default state if not populated.
+   */
+  public const HEALTH_CHECK_FIREWALL_STATE_HEALTH_CHECK_FIREWALL_STATE_UNSPECIFIED = 'HEALTH_CHECK_FIREWALL_STATE_UNSPECIFIED';
+  /**
+   * There are configured firewall rules to allow health check probes to the
+   * backend.
+   */
+  public const HEALTH_CHECK_FIREWALL_STATE_CONFIGURED = 'CONFIGURED';
+  /**
+   * There are firewall rules configured to allow partial health check ranges or
+   * block all health check ranges. If a health check probe is sent from denied
+   * IP ranges, the health check to the backend will fail. Then, the backend
+   * will be marked unhealthy and will not receive traffic sent to the load
+   * balancer.
+   */
+  public const HEALTH_CHECK_FIREWALL_STATE_MISCONFIGURED = 'MISCONFIGURED';
   protected $collection_key = 'healthCheckBlockingFirewallRules';
   /**
+   * Name of a Compute Engine instance or network endpoint.
+   *
    * @var string
    */
   public $displayName;
   /**
+   * A list of firewall rule URIs allowing probes from health check IP ranges.
+   *
    * @var string[]
    */
   public $healthCheckAllowingFirewallRules;
   /**
+   * A list of firewall rule URIs blocking probes from health check IP ranges.
+   *
    * @var string[]
    */
   public $healthCheckBlockingFirewallRules;
   /**
+   * State of the health check firewall configuration.
+   *
    * @var string
    */
   public $healthCheckFirewallState;
   /**
+   * URI of the backend instance or network endpoint. Format: *
+   * `projects/{project}/zones/{zone}/instances/{instance}` (instance) *
+   * `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) *
+   * `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional
+   * NEG) * `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG)
+   *
    * @var string
    */
   public $uri;
 
   /**
-   * @param string
+   * Name of a Compute Engine instance or network endpoint.
+   *
+   * @param string $displayName
    */
   public function setDisplayName($displayName)
   {
@@ -56,7 +89,9 @@ class LoadBalancerBackend extends \Google\Collection
     return $this->displayName;
   }
   /**
-   * @param string[]
+   * A list of firewall rule URIs allowing probes from health check IP ranges.
+   *
+   * @param string[] $healthCheckAllowingFirewallRules
    */
   public function setHealthCheckAllowingFirewallRules($healthCheckAllowingFirewallRules)
   {
@@ -70,7 +105,9 @@ class LoadBalancerBackend extends \Google\Collection
     return $this->healthCheckAllowingFirewallRules;
   }
   /**
-   * @param string[]
+   * A list of firewall rule URIs blocking probes from health check IP ranges.
+   *
+   * @param string[] $healthCheckBlockingFirewallRules
    */
   public function setHealthCheckBlockingFirewallRules($healthCheckBlockingFirewallRules)
   {
@@ -84,21 +121,32 @@ class LoadBalancerBackend extends \Google\Collection
     return $this->healthCheckBlockingFirewallRules;
   }
   /**
-   * @param string
+   * State of the health check firewall configuration.
+   *
+   * Accepted values: HEALTH_CHECK_FIREWALL_STATE_UNSPECIFIED, CONFIGURED,
+   * MISCONFIGURED
+   *
+   * @param self::HEALTH_CHECK_FIREWALL_STATE_* $healthCheckFirewallState
    */
   public function setHealthCheckFirewallState($healthCheckFirewallState)
   {
     $this->healthCheckFirewallState = $healthCheckFirewallState;
   }
   /**
-   * @return string
+   * @return self::HEALTH_CHECK_FIREWALL_STATE_*
    */
   public function getHealthCheckFirewallState()
   {
     return $this->healthCheckFirewallState;
   }
   /**
-   * @param string
+   * URI of the backend instance or network endpoint. Format: *
+   * `projects/{project}/zones/{zone}/instances/{instance}` (instance) *
+   * `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) *
+   * `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional
+   * NEG) * `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG)
+   *
+   * @param string $uri
    */
   public function setUri($uri)
   {

@@ -20,16 +20,27 @@ namespace Google\Service\YouTube;
 class InvideoBranding extends \Google\Model
 {
   /**
+   * Ignored in API requests. To set a watermark image, upload the image as
+   * media content with `watermarks.set`.
+   *
    * @var string
    */
   public $imageBytes;
   /**
+   * The URL of the uploaded watermark image. Ignored in `watermarks.set`
+   * requests; upload the image as media content instead.
+   *
    * @var string
    */
   public $imageUrl;
   protected $positionType = InvideoPosition::class;
   protected $positionDataType = '';
   /**
+   * The YouTube channel ID of the channel that the watermark image links to. If
+   * omitted, the watermark links to the channel specified by the `channelId`
+   * query parameter. If set to a different channel ID, the authenticated user
+   * must also have write permission on that target channel.
+   *
    * @var string
    */
   public $targetChannelId;
@@ -37,7 +48,10 @@ class InvideoBranding extends \Google\Model
   protected $timingDataType = '';
 
   /**
-   * @param string
+   * Ignored in API requests. To set a watermark image, upload the image as
+   * media content with `watermarks.set`.
+   *
+   * @param string $imageBytes
    */
   public function setImageBytes($imageBytes)
   {
@@ -51,7 +65,10 @@ class InvideoBranding extends \Google\Model
     return $this->imageBytes;
   }
   /**
-   * @param string
+   * The URL of the uploaded watermark image. Ignored in `watermarks.set`
+   * requests; upload the image as media content instead.
+   *
+   * @param string $imageUrl
    */
   public function setImageUrl($imageUrl)
   {
@@ -65,13 +82,18 @@ class InvideoBranding extends \Google\Model
     return $this->imageUrl;
   }
   /**
-   * @param InvideoPosition
+   * The spatial position within the video where the branding watermark will be
+   * displayed.
+   *
+   * @deprecated
+   * @param InvideoPosition $position
    */
   public function setPosition(InvideoPosition $position)
   {
     $this->position = $position;
   }
   /**
+   * @deprecated
    * @return InvideoPosition
    */
   public function getPosition()
@@ -79,7 +101,12 @@ class InvideoBranding extends \Google\Model
     return $this->position;
   }
   /**
-   * @param string
+   * The YouTube channel ID of the channel that the watermark image links to. If
+   * omitted, the watermark links to the channel specified by the `channelId`
+   * query parameter. If set to a different channel ID, the authenticated user
+   * must also have write permission on that target channel.
+   *
+   * @param string $targetChannelId
    */
   public function setTargetChannelId($targetChannelId)
   {
@@ -93,7 +120,10 @@ class InvideoBranding extends \Google\Model
     return $this->targetChannelId;
   }
   /**
-   * @param InvideoTiming
+   * Required. The temporal position within a video where the watermark image
+   * displays.
+   *
+   * @param InvideoTiming $timing
    */
   public function setTiming(InvideoTiming $timing)
   {

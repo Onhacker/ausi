@@ -20,34 +20,48 @@ namespace Google\Service\YouTube;
 class CommentThreadSnippet extends \Google\Model
 {
   /**
+   * Indicates whether the viewer can reply to the thread. This value is viewer-
+   * specific; other viewers might see a different value.
+   *
    * @var bool
    */
   public $canReply;
   /**
+   * The YouTube channel associated with the comments in the thread. The
+   * `snippet.videoId` or `snippet.postId` property identifies the video or
+   * post.
+   *
    * @var string
    */
   public $channelId;
   /**
+   * Indicates whether the thread, including all of its comments and replies, is
+   * visible to all YouTube users. Always `true`.
+   *
    * @var bool
    */
   public $isPublic;
-  /**
-   * @var string
-   */
-  public $postId;
   protected $topLevelCommentType = Comment::class;
   protected $topLevelCommentDataType = '';
   /**
+   * The total number of replies submitted in response to the top-level comment
+   * (excluding the top-level comment itself).
+   *
    * @var string
    */
   public $totalReplyCount;
   /**
+   * The ID of the video the comments refer to, if any.
+   *
    * @var string
    */
   public $videoId;
 
   /**
-   * @param bool
+   * Indicates whether the viewer can reply to the thread. This value is viewer-
+   * specific; other viewers might see a different value.
+   *
+   * @param bool $canReply
    */
   public function setCanReply($canReply)
   {
@@ -61,7 +75,11 @@ class CommentThreadSnippet extends \Google\Model
     return $this->canReply;
   }
   /**
-   * @param string
+   * The YouTube channel associated with the comments in the thread. The
+   * `snippet.videoId` or `snippet.postId` property identifies the video or
+   * post.
+   *
+   * @param string $channelId
    */
   public function setChannelId($channelId)
   {
@@ -75,7 +93,10 @@ class CommentThreadSnippet extends \Google\Model
     return $this->channelId;
   }
   /**
-   * @param bool
+   * Indicates whether the thread, including all of its comments and replies, is
+   * visible to all YouTube users. Always `true`.
+   *
+   * @param bool $isPublic
    */
   public function setIsPublic($isPublic)
   {
@@ -89,21 +110,9 @@ class CommentThreadSnippet extends \Google\Model
     return $this->isPublic;
   }
   /**
-   * @param string
-   */
-  public function setPostId($postId)
-  {
-    $this->postId = $postId;
-  }
-  /**
-   * @return string
-   */
-  public function getPostId()
-  {
-    return $this->postId;
-  }
-  /**
-   * @param Comment
+   * The thread's top-level comment.
+   *
+   * @param Comment $topLevelComment
    */
   public function setTopLevelComment(Comment $topLevelComment)
   {
@@ -117,7 +126,10 @@ class CommentThreadSnippet extends \Google\Model
     return $this->topLevelComment;
   }
   /**
-   * @param string
+   * The total number of replies submitted in response to the top-level comment
+   * (excluding the top-level comment itself).
+   *
+   * @param string $totalReplyCount
    */
   public function setTotalReplyCount($totalReplyCount)
   {
@@ -131,7 +143,9 @@ class CommentThreadSnippet extends \Google\Model
     return $this->totalReplyCount;
   }
   /**
-   * @param string
+   * The ID of the video the comments refer to, if any.
+   *
+   * @param string $videoId
    */
   public function setVideoId($videoId)
   {

@@ -19,6 +19,8 @@ namespace Google\Service\DLP;
 
 class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
 {
+  protected $alloydbTargetType = GooglePrivacyDlpV2AlloyDBDiscoveryTarget::class;
+  protected $alloydbTargetDataType = '';
   protected $bigQueryTargetType = GooglePrivacyDlpV2BigQueryDiscoveryTarget::class;
   protected $bigQueryTargetDataType = '';
   protected $cloudSqlTargetType = GooglePrivacyDlpV2CloudSqlDiscoveryTarget::class;
@@ -33,7 +35,27 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
   protected $vertexDatasetTargetDataType = '';
 
   /**
-   * @param GooglePrivacyDlpV2BigQueryDiscoveryTarget
+   * AlloyDB target for Discovery. The first target to match a table will be the
+   * one applied.
+   *
+   * @param GooglePrivacyDlpV2AlloyDBDiscoveryTarget $alloydbTarget
+   */
+  public function setAlloydbTarget(GooglePrivacyDlpV2AlloyDBDiscoveryTarget $alloydbTarget)
+  {
+    $this->alloydbTarget = $alloydbTarget;
+  }
+  /**
+   * @return GooglePrivacyDlpV2AlloyDBDiscoveryTarget
+   */
+  public function getAlloydbTarget()
+  {
+    return $this->alloydbTarget;
+  }
+  /**
+   * BigQuery target for Discovery. The first target to match a table will be
+   * the one applied.
+   *
+   * @param GooglePrivacyDlpV2BigQueryDiscoveryTarget $bigQueryTarget
    */
   public function setBigQueryTarget(GooglePrivacyDlpV2BigQueryDiscoveryTarget $bigQueryTarget)
   {
@@ -47,7 +69,10 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
     return $this->bigQueryTarget;
   }
   /**
-   * @param GooglePrivacyDlpV2CloudSqlDiscoveryTarget
+   * Cloud SQL target for Discovery. The first target to match a table will be
+   * the one applied.
+   *
+   * @param GooglePrivacyDlpV2CloudSqlDiscoveryTarget $cloudSqlTarget
    */
   public function setCloudSqlTarget(GooglePrivacyDlpV2CloudSqlDiscoveryTarget $cloudSqlTarget)
   {
@@ -61,7 +86,10 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
     return $this->cloudSqlTarget;
   }
   /**
-   * @param GooglePrivacyDlpV2CloudStorageDiscoveryTarget
+   * Cloud Storage target for Discovery. The first target to match a table will
+   * be the one applied.
+   *
+   * @param GooglePrivacyDlpV2CloudStorageDiscoveryTarget $cloudStorageTarget
    */
   public function setCloudStorageTarget(GooglePrivacyDlpV2CloudStorageDiscoveryTarget $cloudStorageTarget)
   {
@@ -75,7 +103,10 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
     return $this->cloudStorageTarget;
   }
   /**
-   * @param GooglePrivacyDlpV2OtherCloudDiscoveryTarget
+   * Other clouds target for discovery. The first target to match a resource
+   * will be the one applied.
+   *
+   * @param GooglePrivacyDlpV2OtherCloudDiscoveryTarget $otherCloudTarget
    */
   public function setOtherCloudTarget(GooglePrivacyDlpV2OtherCloudDiscoveryTarget $otherCloudTarget)
   {
@@ -89,7 +120,11 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
     return $this->otherCloudTarget;
   }
   /**
-   * @param GooglePrivacyDlpV2SecretsDiscoveryTarget
+   * Discovery target that looks for credentials and secrets stored in cloud
+   * resource metadata and reports them as vulnerabilities to Security Command
+   * Center. Only one target of this type is allowed.
+   *
+   * @param GooglePrivacyDlpV2SecretsDiscoveryTarget $secretsTarget
    */
   public function setSecretsTarget(GooglePrivacyDlpV2SecretsDiscoveryTarget $secretsTarget)
   {
@@ -103,7 +138,19 @@ class GooglePrivacyDlpV2DiscoveryTarget extends \Google\Model
     return $this->secretsTarget;
   }
   /**
-   * @param GooglePrivacyDlpV2VertexDatasetDiscoveryTarget
+   * Discovery target for [managed datasets in
+   * Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-
+   * platform/machine-learning/datasets/overview) (also called _managed
+   * datasets_). The first target to match a dataset is the one applied.
+   * Discovery for managed datasets can incur Cloud Storage Class B operation
+   * charges for storage.objects.get operations and retrieval fees. For more
+   * information, see [Cloud Storage
+   * pricing](https://cloud.google.com/storage/pricing#price-tables). Discovery
+   * for managed datasets can't scan images unless
+   * DiscoveryConfig.processing_location.image_fallback_location has
+   * multi_region_processing or global_processing configured.
+   *
+   * @param GooglePrivacyDlpV2VertexDatasetDiscoveryTarget $vertexDatasetTarget
    */
   public function setVertexDatasetTarget(GooglePrivacyDlpV2VertexDatasetDiscoveryTarget $vertexDatasetTarget)
   {

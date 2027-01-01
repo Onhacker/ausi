@@ -22,16 +22,34 @@ class VideoRecordingDetails extends \Google\Model
   protected $locationType = GeoPoint::class;
   protected $locationDataType = '';
   /**
+   * Deprecated: Effective June 1, 2017. See the [deprecation announcement](http
+   * s://developers.google.com/youtube/data/revision_history#release_notes_06_01
+   * _2017) for details. This field is cleared on `videos.insert` and
+   * `videos.update` requests, though legacy values can still appear in
+   * `videos.list` responses. The text description of the location where the
+   * video was recorded.
+   *
    * @var string
    */
   public $locationDescription;
   /**
+   * The date and time when the video was recorded.
+   *
    * @var string
    */
   public $recordingDate;
 
   /**
-   * @param GeoPoint
+   * Deprecated: Effective June 1, 2017 (`latitude` and `longitude`) and July 9,
+   * 2018 (`altitude`). See the [June 1, 2017](https://developers.google.com/you
+   * tube/data/revision_history#release_notes_06_01_2017) and [July 9, 2018](htt
+   * ps://developers.google.com/youtube/data/revision_history#release_notes_07_0
+   * 9_2018) deprecation announcements for details. This field is cleared on
+   * `videos.insert` and `videos.update` requests, though legacy coordinates
+   * (with `altitude` set to `0`) can still appear in `videos.list` responses.
+   * The geolocation information associated with the video.
+   *
+   * @param GeoPoint $location
    */
   public function setLocation(GeoPoint $location)
   {
@@ -45,7 +63,14 @@ class VideoRecordingDetails extends \Google\Model
     return $this->location;
   }
   /**
-   * @param string
+   * Deprecated: Effective June 1, 2017. See the [deprecation announcement](http
+   * s://developers.google.com/youtube/data/revision_history#release_notes_06_01
+   * _2017) for details. This field is cleared on `videos.insert` and
+   * `videos.update` requests, though legacy values can still appear in
+   * `videos.list` responses. The text description of the location where the
+   * video was recorded.
+   *
+   * @param string $locationDescription
    */
   public function setLocationDescription($locationDescription)
   {
@@ -59,7 +84,9 @@ class VideoRecordingDetails extends \Google\Model
     return $this->locationDescription;
   }
   /**
-   * @param string
+   * The date and time when the video was recorded.
+   *
+   * @param string $recordingDate
    */
   public function setRecordingDate($recordingDate)
   {

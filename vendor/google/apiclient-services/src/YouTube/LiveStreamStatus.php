@@ -19,15 +19,29 @@ namespace Google\Service\YouTube;
 
 class LiveStreamStatus extends \Google\Model
 {
+  public const STREAM_STATUS_created = 'created';
+  public const STREAM_STATUS_ready = 'ready';
+  public const STREAM_STATUS_active = 'active';
+  public const STREAM_STATUS_inactive = 'inactive';
+  public const STREAM_STATUS_error = 'error';
   protected $healthStatusType = LiveStreamHealthStatus::class;
   protected $healthStatusDataType = '';
   /**
+   * Output only. The stream's status. The API returns `ready` (the stream has
+   * valid CDN settings), `active` (YouTube is receiving data on the stream), or
+   * `inactive` (YouTube isn't receiving data on the stream). Legacy enum values
+   * `created` (stream created without valid CDN settings) and `error` (an error
+   * condition exists on the stream) aren't returned.
+   *
    * @var string
    */
   public $streamStatus;
 
   /**
-   * @param LiveStreamHealthStatus
+   * Output only. Contains information about the live stream's health status,
+   * which helps identify, diagnose, and resolve streaming problems.
+   *
+   * @param LiveStreamHealthStatus $healthStatus
    */
   public function setHealthStatus(LiveStreamHealthStatus $healthStatus)
   {
@@ -41,14 +55,22 @@ class LiveStreamStatus extends \Google\Model
     return $this->healthStatus;
   }
   /**
-   * @param string
+   * Output only. The stream's status. The API returns `ready` (the stream has
+   * valid CDN settings), `active` (YouTube is receiving data on the stream), or
+   * `inactive` (YouTube isn't receiving data on the stream). Legacy enum values
+   * `created` (stream created without valid CDN settings) and `error` (an error
+   * condition exists on the stream) aren't returned.
+   *
+   * Accepted values: created, ready, active, inactive, error
+   *
+   * @param self::STREAM_STATUS_* $streamStatus
    */
   public function setStreamStatus($streamStatus)
   {
     $this->streamStatus = $streamStatus;
   }
   /**
-   * @return string
+   * @return self::STREAM_STATUS_*
    */
   public function getStreamStatus()
   {

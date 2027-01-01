@@ -19,8 +19,186 @@ namespace Google\Service\SQLAdmin;
 
 class Settings extends \Google\Collection
 {
+  /**
+   * Unknown activation plan.
+   */
+  public const ACTIVATION_POLICY_SQL_ACTIVATION_POLICY_UNSPECIFIED = 'SQL_ACTIVATION_POLICY_UNSPECIFIED';
+  /**
+   * The instance is always up and running.
+   */
+  public const ACTIVATION_POLICY_ALWAYS = 'ALWAYS';
+  /**
+   * The instance never starts.
+   */
+  public const ACTIVATION_POLICY_NEVER = 'NEVER';
+  /**
+   * The instance starts upon receiving requests.
+   *
+   * @deprecated
+   */
+  public const ACTIVATION_POLICY_ON_DEMAND = 'ON_DEMAND';
+  /**
+   * This is an unknown Availability type.
+   */
+  public const AVAILABILITY_TYPE_SQL_AVAILABILITY_TYPE_UNSPECIFIED = 'SQL_AVAILABILITY_TYPE_UNSPECIFIED';
+  /**
+   * Zonal available instance.
+   */
+  public const AVAILABILITY_TYPE_ZONAL = 'ZONAL';
+  /**
+   * Regional available instance.
+   */
+  public const AVAILABILITY_TYPE_REGIONAL = 'REGIONAL';
+  /**
+   * Unspecified, effectively the same as `DISABLED`.
+   */
+  public const CONNECT_TUNNEL_ACCESS_CONNECT_TUNNEL_ACCESS_UNSPECIFIED = 'CONNECT_TUNNEL_ACCESS_UNSPECIFIED';
+  /**
+   * Disallow connecting to the instance using the managed connect tunnel.
+   */
+  public const CONNECT_TUNNEL_ACCESS_DISABLED = 'DISABLED';
+  /**
+   * Allow connecting to the instance using the managed connect tunnel. This
+   * allows authorized users to connect to the instance through the managed
+   * connect tunnel without configuring network peering or authorized networks.
+   */
+  public const CONNECT_TUNNEL_ACCESS_ENABLED = 'ENABLED';
+  /**
+   * The requirement for Cloud SQL connectors is unknown.
+   */
+  public const CONNECTOR_ENFORCEMENT_CONNECTOR_ENFORCEMENT_UNSPECIFIED = 'CONNECTOR_ENFORCEMENT_UNSPECIFIED';
+  /**
+   * Do not require Cloud SQL connectors.
+   */
+  public const CONNECTOR_ENFORCEMENT_NOT_REQUIRED = 'NOT_REQUIRED';
+  /**
+   * Require all connections to use Cloud SQL connectors, including the Cloud
+   * SQL Auth Proxy and Cloud SQL Java, Python, and Go connectors. Note: This
+   * disables all existing authorized networks.
+   */
+  public const CONNECTOR_ENFORCEMENT_REQUIRED = 'REQUIRED';
+  /**
+   * Unspecified, effectively the same as `DISALLOW_DATA_API`.
+   */
+  public const DATA_API_ACCESS_DATA_API_ACCESS_UNSPECIFIED = 'DATA_API_ACCESS_UNSPECIFIED';
+  /**
+   * Disallow using ExecuteSql API to connect to the instance.
+   */
+  public const DATA_API_ACCESS_DISALLOW_DATA_API = 'DISALLOW_DATA_API';
+  /**
+   * Allow using ExecuteSql API to connect to the instance. For private IP
+   * instances, this allows authorized users to access the instance from the
+   * public internet using ExecuteSql API.
+   */
+  public const DATA_API_ACCESS_ALLOW_DATA_API = 'ALLOW_DATA_API';
+  /**
+   * This is an unknown data disk type.
+   */
+  public const DATA_DISK_TYPE_SQL_DATA_DISK_TYPE_UNSPECIFIED = 'SQL_DATA_DISK_TYPE_UNSPECIFIED';
+  /**
+   * An SSD data disk.
+   */
+  public const DATA_DISK_TYPE_PD_SSD = 'PD_SSD';
+  /**
+   * An HDD data disk.
+   */
+  public const DATA_DISK_TYPE_PD_HDD = 'PD_HDD';
+  /**
+   * This field is deprecated and will be removed from a future version of the
+   * API.
+   *
+   * @deprecated
+   */
+  public const DATA_DISK_TYPE_OBSOLETE_LOCAL_SSD = 'OBSOLETE_LOCAL_SSD';
+  /**
+   * A Hyperdisk Balanced data disk.
+   */
+  public const DATA_DISK_TYPE_HYPERDISK_BALANCED = 'HYPERDISK_BALANCED';
+  /**
+   * The instance did not specify the edition.
+   */
+  public const EDITION_EDITION_UNSPECIFIED = 'EDITION_UNSPECIFIED';
+  /**
+   * The instance is an enterprise edition.
+   */
+  public const EDITION_ENTERPRISE = 'ENTERPRISE';
+  /**
+   * The instance is an Enterprise Plus edition.
+   */
+  public const EDITION_ENTERPRISE_PLUS = 'ENTERPRISE_PLUS';
+  /**
+   * This instance is a Cloud SQL developer edition instance.
+   */
+  public const EDITION_DEVELOPER = 'DEVELOPER';
+  /**
+   * Unspecified RPC authentication mode.
+   */
+  public const MSDTC_RPC_AUTH_MODE_MSDTC_RPC_AUTH_MODE_UNSPECIFIED = 'MSDTC_RPC_AUTH_MODE_UNSPECIFIED';
+  /**
+   * Allows only mutually authenticated RPC calls. The caller and the receiver
+   * each verify the other's identity, typically with Active Directory machine
+   * accounts and Kerberos service principal names (SPNs). This is equivalent to
+   * the Mutual Authentication Required setting for MSDTC on Windows.
+   */
+  public const MSDTC_RPC_AUTH_MODE_ALLOW_ONLY_SECURE_RPC_CALLS = 'ALLOW_ONLY_SECURE_RPC_CALLS';
+  /**
+   * Authenticates the caller to the receiver, but the receiver doesn't
+   * authenticate itself back to the caller. This is equivalent to the Incoming
+   * Caller Authentication Required setting for MSDTC on Windows.
+   */
+  public const MSDTC_RPC_AUTH_MODE_FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY = 'FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY';
+  /**
+   * Turns off RPC authentication. MSDTC accepts RPC calls without verifying the
+   * identity of the caller, so any client that can reach the instance can send
+   * MSDTC RPC calls to it. Use this mode only on a trusted network, and use VPC
+   * firewall rules to limit which clients can reach TCP ports 135 and 51999 on
+   * the instance. This is equivalent to the No Authentication Required setting
+   * for MSDTC on Windows.
+   */
+  public const MSDTC_RPC_AUTH_MODE_TURN_OFF_RPC_SECURITY = 'TURN_OFF_RPC_SECURITY';
+  /**
+   * This is an unknown pricing plan for this instance.
+   */
+  public const PRICING_PLAN_SQL_PRICING_PLAN_UNSPECIFIED = 'SQL_PRICING_PLAN_UNSPECIFIED';
+  /**
+   * The instance is billed at a monthly flat rate.
+   */
+  public const PRICING_PLAN_PACKAGE = 'PACKAGE';
+  /**
+   * The instance is billed per usage.
+   */
+  public const PRICING_PLAN_PER_USE = 'PER_USE';
+  /**
+   * This is an unknown replication type for a Cloud SQL instance.
+   */
+  public const REPLICATION_TYPE_SQL_REPLICATION_TYPE_UNSPECIFIED = 'SQL_REPLICATION_TYPE_UNSPECIFIED';
+  /**
+   * The synchronous replication mode for First Generation instances. It is the
+   * default value.
+   */
+  public const REPLICATION_TYPE_SYNCHRONOUS = 'SYNCHRONOUS';
+  /**
+   * The asynchronous replication mode for First Generation instances. It
+   * provides a slight performance gain, but if an outage occurs while this
+   * option is set to asynchronous, you can lose up to a few seconds of updates
+   * to your data.
+   */
+  public const REPLICATION_TYPE_ASYNCHRONOUS = 'ASYNCHRONOUS';
   protected $collection_key = 'denyMaintenancePeriods';
   /**
+   * Optional. Whether the replica is in accelerated mode. This feature is in
+   * private preview and requires allowlisting to take effect.
+   *
+   * @var bool
+   */
+  public $acceleratedReplicaMode;
+  /**
+   * The activation policy specifies when the instance is activated; it is
+   * applicable only when the instance state is RUNNABLE. Valid values: *
+   * `ALWAYS`: The instance is on, and remains so even in the absence of
+   * connection requests. * `NEVER`: The instance is off; it is not activated,
+   * even if a connection request arrives.
+   *
    * @var string
    */
   public $activationPolicy;
@@ -29,76 +207,163 @@ class Settings extends \Google\Collection
   protected $advancedMachineFeaturesType = AdvancedMachineFeatures::class;
   protected $advancedMachineFeaturesDataType = '';
   /**
+   * The App Engine app IDs that can access this instance. (Deprecated) Applied
+   * to First Generation instances only.
+   *
+   * @deprecated
    * @var string[]
    */
   public $authorizedGaeApplications;
   /**
+   * Optional. Cloud SQL for MySQL auto-upgrade configuration. When this
+   * parameter is set to true, auto-upgrade is enabled for MySQL 8.0 minor
+   * versions. The MySQL version must be 8.0.35 or higher.
+   *
+   * @var bool
+   */
+  public $autoUpgradeEnabled;
+  /**
+   * Availability type. Potential values: * `ZONAL`: The instance serves data
+   * from only one zone. Outages in that zone affect data accessibility. *
+   * `REGIONAL`: The instance can serve data from more than one zone in a region
+   * (it is highly available)./ For more information, see [Overview of the High
+   * Availability Configuration](https://cloud.google.com/sql/docs/mysql/high-
+   * availability).
+   *
    * @var string
    */
   public $availabilityType;
   protected $backupConfigurationType = BackupConfiguration::class;
   protected $backupConfigurationDataType = '';
   /**
+   * The name of server Instance collation.
+   *
    * @var string
    */
   public $collation;
+  /**
+   * Optional. Controls whether to allow connecting to the instance using the
+   * managed connect tunnel. When `ENABLED`, authorized users can connect to the
+   * instance through the managed connect tunnel. When `DISABLED` (the default),
+   * connections through the managed connect tunnel are rejected.
+   *
+   * @var string
+   */
+  public $connectTunnelAccess;
   protected $connectionPoolConfigType = ConnectionPoolConfig::class;
   protected $connectionPoolConfigDataType = '';
   /**
+   * Specifies if connections must use Cloud SQL connectors. Option values
+   * include the following: `NOT_REQUIRED` (Cloud SQL instances can be connected
+   * without Cloud SQL Connectors) and `REQUIRED` (Only allow connections that
+   * use Cloud SQL Connectors). Note that using REQUIRED disables all existing
+   * authorized networks. If this field is not specified when creating a new
+   * instance, NOT_REQUIRED is used. If this field is not specified when
+   * patching or updating an existing instance, it is left unchanged in the
+   * instance.
+   *
    * @var string
    */
   public $connectorEnforcement;
   /**
+   * Configuration specific to read replica instances. Indicates whether
+   * database flags for crash-safe replication are enabled. This property was
+   * only applicable to First Generation instances.
+   *
+   * @deprecated
    * @var bool
    */
   public $crashSafeReplicationEnabled;
+  /**
+   * This parameter controls whether to allow using ExecuteSql API to connect to
+   * the instance. Not allowed by default.
+   *
+   * @var string
+   */
+  public $dataApiAccess;
   protected $dataCacheConfigType = DataCacheConfig::class;
   protected $dataCacheConfigDataType = '';
   /**
+   * Optional. Provisioned number of I/O operations per second for the data
+   * disk. This field is only used for hyperdisk-balanced disk types.
+   *
    * @var string
    */
   public $dataDiskProvisionedIops;
   /**
+   * Optional. Provisioned throughput measured in MiB per second for the data
+   * disk. This field is only used for hyperdisk-balanced disk types.
+   *
    * @var string
    */
   public $dataDiskProvisionedThroughput;
   /**
+   * The size of data disk, in GB. The data disk size minimum is 10GB.
+   *
    * @var string
    */
   public $dataDiskSizeGb;
   /**
+   * The type of data disk: `PD_SSD` (default) or `PD_HDD`. Not used for First
+   * Generation instances.
+   *
    * @var string
    */
   public $dataDiskType;
   protected $databaseFlagsType = DatabaseFlags::class;
   protected $databaseFlagsDataType = 'array';
   /**
+   * Configuration specific to read replica instances. Indicates whether
+   * replication is enabled or not. WARNING: Changing this restarts the
+   * instance.
+   *
    * @var bool
    */
   public $databaseReplicationEnabled;
   /**
+   * Configuration to protect against accidental instance deletion.
+   *
    * @var bool
    */
   public $deletionProtectionEnabled;
   protected $denyMaintenancePeriodsType = DenyMaintenancePeriod::class;
   protected $denyMaintenancePeriodsDataType = 'array';
   /**
+   * Optional. The edition type of the Cloud SQL instance.
+   *
    * @var string
    */
   public $edition;
   /**
+   * Optional. By default, Cloud SQL instances have schema extraction disabled
+   * for Dataplex. When this parameter is set to true, schema extraction for
+   * Dataplex on Cloud SQL instances is activated.
+   *
    * @var bool
    */
   public $enableDataplexIntegration;
   /**
+   * Optional. When this parameter is set to true, Cloud SQL instances can
+   * connect to Vertex AI to pass requests for real-time predictions and
+   * insights to the AI. The default value is false. This applies only to Cloud
+   * SQL for MySQL and Cloud SQL for PostgreSQL instances.
+   *
    * @var bool
    */
   public $enableGoogleMlIntegration;
+  protected $entraidConfigType = SqlServerEntraIdConfig::class;
+  protected $entraidConfigDataType = '';
+  protected $finalBackupConfigType = FinalBackupConfig::class;
+  protected $finalBackupConfigDataType = '';
+  protected $initialUsersConfigType = InitialUsersConfig::class;
+  protected $initialUsersConfigDataType = '';
   protected $insightsConfigType = InsightsConfig::class;
   protected $insightsConfigDataType = '';
   protected $ipConfigurationType = IpConfiguration::class;
   protected $ipConfigurationDataType = '';
   /**
+   * This is always `sql#settings`.
+   *
    * @var string
    */
   public $kind;
@@ -106,67 +371,152 @@ class Settings extends \Google\Collection
   protected $locationPreferenceDataType = '';
   protected $maintenanceWindowType = MaintenanceWindow::class;
   protected $maintenanceWindowDataType = '';
+  /**
+   * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is
+   * enabled for the instance. MSDTC is supported only for Cloud SQL for SQL
+   * Server instances that use private services access, with public IP and
+   * Private Service Connect disabled.
+   *
+   * @var bool
+   */
+  public $msdtcEnabled;
+  /**
+   * Optional. The RPC authentication mode for Microsoft Distributed Transaction
+   * Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+   *
+   * @var string
+   */
+  public $msdtcRpcAuthMode;
   protected $passwordValidationPolicyType = PasswordValidationPolicy::class;
   protected $passwordValidationPolicyDataType = '';
+  protected $performanceCaptureConfigType = PerformanceCaptureConfig::class;
+  protected $performanceCaptureConfigDataType = '';
   /**
+   * The pricing plan for this instance. This can be either `PER_USE` or
+   * `PACKAGE`. Only `PER_USE` is supported for Second Generation instances.
+   *
    * @var string
    */
   public $pricingPlan;
+  protected $readPoolAutoScaleConfigType = ReadPoolAutoScaleConfig::class;
+  protected $readPoolAutoScaleConfigDataType = '';
   /**
+   * Optional. Configuration value for recreation of replica after certain
+   * replication lag
+   *
    * @var int
    */
   public $replicationLagMaxSeconds;
   /**
+   * The type of replication this instance uses. This can be either
+   * `ASYNCHRONOUS` or `SYNCHRONOUS`. (Deprecated) This property was only
+   * applicable to First Generation instances.
+   *
+   * @deprecated
    * @var string
    */
   public $replicationType;
   /**
+   * Optional. When this parameter is set to true, Cloud SQL retains backups of
+   * the instance even after the instance is deleted. The ON_DEMAND backup will
+   * be retained until customer deletes the backup or the project. The AUTOMATED
+   * backup will be retained based on the backups retention setting.
+   *
    * @var bool
    */
   public $retainBackupsOnDelete;
   /**
+   * The version of instance settings. This is a required field for update
+   * method to make sure concurrent updates are handled properly. During update,
+   * use the most recent settingsVersion value for this instance and do not try
+   * to update this value.
+   *
    * @var string
    */
   public $settingsVersion;
   protected $sqlServerAuditConfigType = SqlServerAuditConfig::class;
   protected $sqlServerAuditConfigDataType = '';
+  protected $sqlServerPasswordValidationPolicyType = SqlServerPasswordValidationPolicy::class;
+  protected $sqlServerPasswordValidationPolicyDataType = '';
   /**
+   * Configuration to increase storage size automatically. The default value is
+   * true.
+   *
    * @var bool
    */
   public $storageAutoResize;
   /**
+   * The maximum size to which storage capacity can be automatically increased.
+   * The default value is 0, which specifies that there is no limit.
+   *
    * @var string
    */
   public $storageAutoResizeLimit;
   /**
+   * The tier (or machine type) for this instance, for example `db-
+   * custom-1-3840`. WARNING: Changing this restarts the instance.
+   *
    * @var string
    */
   public $tier;
   /**
+   * Server timezone, relevant only for Cloud SQL for SQL Server.
+   *
    * @var string
    */
   public $timeZone;
   /**
+   * User-provided labels, represented as a dictionary where each label is a
+   * single key value pair.
+   *
    * @var string[]
    */
   public $userLabels;
 
   /**
-   * @param string
+   * Optional. Whether the replica is in accelerated mode. This feature is in
+   * private preview and requires allowlisting to take effect.
+   *
+   * @param bool $acceleratedReplicaMode
+   */
+  public function setAcceleratedReplicaMode($acceleratedReplicaMode)
+  {
+    $this->acceleratedReplicaMode = $acceleratedReplicaMode;
+  }
+  /**
+   * @return bool
+   */
+  public function getAcceleratedReplicaMode()
+  {
+    return $this->acceleratedReplicaMode;
+  }
+  /**
+   * The activation policy specifies when the instance is activated; it is
+   * applicable only when the instance state is RUNNABLE. Valid values: *
+   * `ALWAYS`: The instance is on, and remains so even in the absence of
+   * connection requests. * `NEVER`: The instance is off; it is not activated,
+   * even if a connection request arrives.
+   *
+   * Accepted values: SQL_ACTIVATION_POLICY_UNSPECIFIED, ALWAYS, NEVER,
+   * ON_DEMAND
+   *
+   * @param self::ACTIVATION_POLICY_* $activationPolicy
    */
   public function setActivationPolicy($activationPolicy)
   {
     $this->activationPolicy = $activationPolicy;
   }
   /**
-   * @return string
+   * @return self::ACTIVATION_POLICY_*
    */
   public function getActivationPolicy()
   {
     return $this->activationPolicy;
   }
   /**
-   * @param SqlActiveDirectoryConfig
+   * Active Directory configuration, relevant only for Cloud SQL for SQL Server.
+   *
+   * @param SqlActiveDirectoryConfig $activeDirectoryConfig
    */
   public function setActiveDirectoryConfig(SqlActiveDirectoryConfig $activeDirectoryConfig)
   {
@@ -180,7 +530,10 @@ class Settings extends \Google\Collection
     return $this->activeDirectoryConfig;
   }
   /**
-   * @param AdvancedMachineFeatures
+   * Specifies advanced machine configuration for the instances relevant only
+   * for SQL Server.
+   *
+   * @param AdvancedMachineFeatures $advancedMachineFeatures
    */
   public function setAdvancedMachineFeatures(AdvancedMachineFeatures $advancedMachineFeatures)
   {
@@ -194,13 +547,18 @@ class Settings extends \Google\Collection
     return $this->advancedMachineFeatures;
   }
   /**
-   * @param string[]
+   * The App Engine app IDs that can access this instance. (Deprecated) Applied
+   * to First Generation instances only.
+   *
+   * @deprecated
+   * @param string[] $authorizedGaeApplications
    */
   public function setAuthorizedGaeApplications($authorizedGaeApplications)
   {
     $this->authorizedGaeApplications = $authorizedGaeApplications;
   }
   /**
+   * @deprecated
    * @return string[]
    */
   public function getAuthorizedGaeApplications()
@@ -208,21 +566,50 @@ class Settings extends \Google\Collection
     return $this->authorizedGaeApplications;
   }
   /**
-   * @param string
+   * Optional. Cloud SQL for MySQL auto-upgrade configuration. When this
+   * parameter is set to true, auto-upgrade is enabled for MySQL 8.0 minor
+   * versions. The MySQL version must be 8.0.35 or higher.
+   *
+   * @param bool $autoUpgradeEnabled
+   */
+  public function setAutoUpgradeEnabled($autoUpgradeEnabled)
+  {
+    $this->autoUpgradeEnabled = $autoUpgradeEnabled;
+  }
+  /**
+   * @return bool
+   */
+  public function getAutoUpgradeEnabled()
+  {
+    return $this->autoUpgradeEnabled;
+  }
+  /**
+   * Availability type. Potential values: * `ZONAL`: The instance serves data
+   * from only one zone. Outages in that zone affect data accessibility. *
+   * `REGIONAL`: The instance can serve data from more than one zone in a region
+   * (it is highly available)./ For more information, see [Overview of the High
+   * Availability Configuration](https://cloud.google.com/sql/docs/mysql/high-
+   * availability).
+   *
+   * Accepted values: SQL_AVAILABILITY_TYPE_UNSPECIFIED, ZONAL, REGIONAL
+   *
+   * @param self::AVAILABILITY_TYPE_* $availabilityType
    */
   public function setAvailabilityType($availabilityType)
   {
     $this->availabilityType = $availabilityType;
   }
   /**
-   * @return string
+   * @return self::AVAILABILITY_TYPE_*
    */
   public function getAvailabilityType()
   {
     return $this->availabilityType;
   }
   /**
-   * @param BackupConfiguration
+   * The daily backup configuration for the instance.
+   *
+   * @param BackupConfiguration $backupConfiguration
    */
   public function setBackupConfiguration(BackupConfiguration $backupConfiguration)
   {
@@ -236,7 +623,9 @@ class Settings extends \Google\Collection
     return $this->backupConfiguration;
   }
   /**
-   * @param string
+   * The name of server Instance collation.
+   *
+   * @param string $collation
    */
   public function setCollation($collation)
   {
@@ -250,7 +639,30 @@ class Settings extends \Google\Collection
     return $this->collation;
   }
   /**
-   * @param ConnectionPoolConfig
+   * Optional. Controls whether to allow connecting to the instance using the
+   * managed connect tunnel. When `ENABLED`, authorized users can connect to the
+   * instance through the managed connect tunnel. When `DISABLED` (the default),
+   * connections through the managed connect tunnel are rejected.
+   *
+   * Accepted values: CONNECT_TUNNEL_ACCESS_UNSPECIFIED, DISABLED, ENABLED
+   *
+   * @param self::CONNECT_TUNNEL_ACCESS_* $connectTunnelAccess
+   */
+  public function setConnectTunnelAccess($connectTunnelAccess)
+  {
+    $this->connectTunnelAccess = $connectTunnelAccess;
+  }
+  /**
+   * @return self::CONNECT_TUNNEL_ACCESS_*
+   */
+  public function getConnectTunnelAccess()
+  {
+    return $this->connectTunnelAccess;
+  }
+  /**
+   * Optional. The managed connection pooling configuration for the instance.
+   *
+   * @param ConnectionPoolConfig $connectionPoolConfig
    */
   public function setConnectionPoolConfig(ConnectionPoolConfig $connectionPoolConfig)
   {
@@ -264,27 +676,44 @@ class Settings extends \Google\Collection
     return $this->connectionPoolConfig;
   }
   /**
-   * @param string
+   * Specifies if connections must use Cloud SQL connectors. Option values
+   * include the following: `NOT_REQUIRED` (Cloud SQL instances can be connected
+   * without Cloud SQL Connectors) and `REQUIRED` (Only allow connections that
+   * use Cloud SQL Connectors). Note that using REQUIRED disables all existing
+   * authorized networks. If this field is not specified when creating a new
+   * instance, NOT_REQUIRED is used. If this field is not specified when
+   * patching or updating an existing instance, it is left unchanged in the
+   * instance.
+   *
+   * Accepted values: CONNECTOR_ENFORCEMENT_UNSPECIFIED, NOT_REQUIRED, REQUIRED
+   *
+   * @param self::CONNECTOR_ENFORCEMENT_* $connectorEnforcement
    */
   public function setConnectorEnforcement($connectorEnforcement)
   {
     $this->connectorEnforcement = $connectorEnforcement;
   }
   /**
-   * @return string
+   * @return self::CONNECTOR_ENFORCEMENT_*
    */
   public function getConnectorEnforcement()
   {
     return $this->connectorEnforcement;
   }
   /**
-   * @param bool
+   * Configuration specific to read replica instances. Indicates whether
+   * database flags for crash-safe replication are enabled. This property was
+   * only applicable to First Generation instances.
+   *
+   * @deprecated
+   * @param bool $crashSafeReplicationEnabled
    */
   public function setCrashSafeReplicationEnabled($crashSafeReplicationEnabled)
   {
     $this->crashSafeReplicationEnabled = $crashSafeReplicationEnabled;
   }
   /**
+   * @deprecated
    * @return bool
    */
   public function getCrashSafeReplicationEnabled()
@@ -292,7 +721,29 @@ class Settings extends \Google\Collection
     return $this->crashSafeReplicationEnabled;
   }
   /**
-   * @param DataCacheConfig
+   * This parameter controls whether to allow using ExecuteSql API to connect to
+   * the instance. Not allowed by default.
+   *
+   * Accepted values: DATA_API_ACCESS_UNSPECIFIED, DISALLOW_DATA_API,
+   * ALLOW_DATA_API
+   *
+   * @param self::DATA_API_ACCESS_* $dataApiAccess
+   */
+  public function setDataApiAccess($dataApiAccess)
+  {
+    $this->dataApiAccess = $dataApiAccess;
+  }
+  /**
+   * @return self::DATA_API_ACCESS_*
+   */
+  public function getDataApiAccess()
+  {
+    return $this->dataApiAccess;
+  }
+  /**
+   * Configuration for data cache.
+   *
+   * @param DataCacheConfig $dataCacheConfig
    */
   public function setDataCacheConfig(DataCacheConfig $dataCacheConfig)
   {
@@ -306,7 +757,10 @@ class Settings extends \Google\Collection
     return $this->dataCacheConfig;
   }
   /**
-   * @param string
+   * Optional. Provisioned number of I/O operations per second for the data
+   * disk. This field is only used for hyperdisk-balanced disk types.
+   *
+   * @param string $dataDiskProvisionedIops
    */
   public function setDataDiskProvisionedIops($dataDiskProvisionedIops)
   {
@@ -320,7 +774,10 @@ class Settings extends \Google\Collection
     return $this->dataDiskProvisionedIops;
   }
   /**
-   * @param string
+   * Optional. Provisioned throughput measured in MiB per second for the data
+   * disk. This field is only used for hyperdisk-balanced disk types.
+   *
+   * @param string $dataDiskProvisionedThroughput
    */
   public function setDataDiskProvisionedThroughput($dataDiskProvisionedThroughput)
   {
@@ -334,7 +791,9 @@ class Settings extends \Google\Collection
     return $this->dataDiskProvisionedThroughput;
   }
   /**
-   * @param string
+   * The size of data disk, in GB. The data disk size minimum is 10GB.
+   *
+   * @param string $dataDiskSizeGb
    */
   public function setDataDiskSizeGb($dataDiskSizeGb)
   {
@@ -348,21 +807,29 @@ class Settings extends \Google\Collection
     return $this->dataDiskSizeGb;
   }
   /**
-   * @param string
+   * The type of data disk: `PD_SSD` (default) or `PD_HDD`. Not used for First
+   * Generation instances.
+   *
+   * Accepted values: SQL_DATA_DISK_TYPE_UNSPECIFIED, PD_SSD, PD_HDD,
+   * OBSOLETE_LOCAL_SSD, HYPERDISK_BALANCED
+   *
+   * @param self::DATA_DISK_TYPE_* $dataDiskType
    */
   public function setDataDiskType($dataDiskType)
   {
     $this->dataDiskType = $dataDiskType;
   }
   /**
-   * @return string
+   * @return self::DATA_DISK_TYPE_*
    */
   public function getDataDiskType()
   {
     return $this->dataDiskType;
   }
   /**
-   * @param DatabaseFlags[]
+   * The database flags passed to the instance at startup.
+   *
+   * @param DatabaseFlags[] $databaseFlags
    */
   public function setDatabaseFlags($databaseFlags)
   {
@@ -376,7 +843,11 @@ class Settings extends \Google\Collection
     return $this->databaseFlags;
   }
   /**
-   * @param bool
+   * Configuration specific to read replica instances. Indicates whether
+   * replication is enabled or not. WARNING: Changing this restarts the
+   * instance.
+   *
+   * @param bool $databaseReplicationEnabled
    */
   public function setDatabaseReplicationEnabled($databaseReplicationEnabled)
   {
@@ -390,7 +861,9 @@ class Settings extends \Google\Collection
     return $this->databaseReplicationEnabled;
   }
   /**
-   * @param bool
+   * Configuration to protect against accidental instance deletion.
+   *
+   * @param bool $deletionProtectionEnabled
    */
   public function setDeletionProtectionEnabled($deletionProtectionEnabled)
   {
@@ -404,7 +877,9 @@ class Settings extends \Google\Collection
     return $this->deletionProtectionEnabled;
   }
   /**
-   * @param DenyMaintenancePeriod[]
+   * Deny maintenance periods
+   *
+   * @param DenyMaintenancePeriod[] $denyMaintenancePeriods
    */
   public function setDenyMaintenancePeriods($denyMaintenancePeriods)
   {
@@ -418,21 +893,30 @@ class Settings extends \Google\Collection
     return $this->denyMaintenancePeriods;
   }
   /**
-   * @param string
+   * Optional. The edition type of the Cloud SQL instance.
+   *
+   * Accepted values: EDITION_UNSPECIFIED, ENTERPRISE, ENTERPRISE_PLUS,
+   * DEVELOPER
+   *
+   * @param self::EDITION_* $edition
    */
   public function setEdition($edition)
   {
     $this->edition = $edition;
   }
   /**
-   * @return string
+   * @return self::EDITION_*
    */
   public function getEdition()
   {
     return $this->edition;
   }
   /**
-   * @param bool
+   * Optional. By default, Cloud SQL instances have schema extraction disabled
+   * for Dataplex. When this parameter is set to true, schema extraction for
+   * Dataplex on Cloud SQL instances is activated.
+   *
+   * @param bool $enableDataplexIntegration
    */
   public function setEnableDataplexIntegration($enableDataplexIntegration)
   {
@@ -446,7 +930,12 @@ class Settings extends \Google\Collection
     return $this->enableDataplexIntegration;
   }
   /**
-   * @param bool
+   * Optional. When this parameter is set to true, Cloud SQL instances can
+   * connect to Vertex AI to pass requests for real-time predictions and
+   * insights to the AI. The default value is false. This applies only to Cloud
+   * SQL for MySQL and Cloud SQL for PostgreSQL instances.
+   *
+   * @param bool $enableGoogleMlIntegration
    */
   public function setEnableGoogleMlIntegration($enableGoogleMlIntegration)
   {
@@ -460,7 +949,58 @@ class Settings extends \Google\Collection
     return $this->enableGoogleMlIntegration;
   }
   /**
-   * @param InsightsConfig
+   * Optional. The Microsoft Entra ID configuration for the SQL Server instance.
+   *
+   * @param SqlServerEntraIdConfig $entraidConfig
+   */
+  public function setEntraidConfig(SqlServerEntraIdConfig $entraidConfig)
+  {
+    $this->entraidConfig = $entraidConfig;
+  }
+  /**
+   * @return SqlServerEntraIdConfig
+   */
+  public function getEntraidConfig()
+  {
+    return $this->entraidConfig;
+  }
+  /**
+   * Optional. The final backup configuration for the instance.
+   *
+   * @param FinalBackupConfig $finalBackupConfig
+   */
+  public function setFinalBackupConfig(FinalBackupConfig $finalBackupConfig)
+  {
+    $this->finalBackupConfig = $finalBackupConfig;
+  }
+  /**
+   * @return FinalBackupConfig
+   */
+  public function getFinalBackupConfig()
+  {
+    return $this->finalBackupConfig;
+  }
+  /**
+   * Optional. Input only. Users to be created on the instance during instance
+   * creation.
+   *
+   * @param InitialUsersConfig $initialUsersConfig
+   */
+  public function setInitialUsersConfig(InitialUsersConfig $initialUsersConfig)
+  {
+    $this->initialUsersConfig = $initialUsersConfig;
+  }
+  /**
+   * @return InitialUsersConfig
+   */
+  public function getInitialUsersConfig()
+  {
+    return $this->initialUsersConfig;
+  }
+  /**
+   * Insights configuration, for now relevant only for Postgres.
+   *
+   * @param InsightsConfig $insightsConfig
    */
   public function setInsightsConfig(InsightsConfig $insightsConfig)
   {
@@ -474,7 +1014,11 @@ class Settings extends \Google\Collection
     return $this->insightsConfig;
   }
   /**
-   * @param IpConfiguration
+   * The settings for IP Management. This allows to enable or disable the
+   * instance IP and manage which external networks can connect to the instance.
+   * The IPv4 address cannot be disabled for Second Generation instances.
+   *
+   * @param IpConfiguration $ipConfiguration
    */
   public function setIpConfiguration(IpConfiguration $ipConfiguration)
   {
@@ -488,7 +1032,9 @@ class Settings extends \Google\Collection
     return $this->ipConfiguration;
   }
   /**
-   * @param string
+   * This is always `sql#settings`.
+   *
+   * @param string $kind
    */
   public function setKind($kind)
   {
@@ -502,7 +1048,12 @@ class Settings extends \Google\Collection
     return $this->kind;
   }
   /**
-   * @param LocationPreference
+   * The location preference settings. This allows the instance to be located as
+   * near as possible to either an App Engine app or Compute Engine zone for
+   * better performance. App Engine co-location was only applicable to First
+   * Generation instances.
+   *
+   * @param LocationPreference $locationPreference
    */
   public function setLocationPreference(LocationPreference $locationPreference)
   {
@@ -516,7 +1067,10 @@ class Settings extends \Google\Collection
     return $this->locationPreference;
   }
   /**
-   * @param MaintenanceWindow
+   * The maintenance window for this instance. This specifies when the instance
+   * can be restarted for maintenance purposes.
+   *
+   * @param MaintenanceWindow $maintenanceWindow
    */
   public function setMaintenanceWindow(MaintenanceWindow $maintenanceWindow)
   {
@@ -530,7 +1084,50 @@ class Settings extends \Google\Collection
     return $this->maintenanceWindow;
   }
   /**
-   * @param PasswordValidationPolicy
+   * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is
+   * enabled for the instance. MSDTC is supported only for Cloud SQL for SQL
+   * Server instances that use private services access, with public IP and
+   * Private Service Connect disabled.
+   *
+   * @param bool $msdtcEnabled
+   */
+  public function setMsdtcEnabled($msdtcEnabled)
+  {
+    $this->msdtcEnabled = $msdtcEnabled;
+  }
+  /**
+   * @return bool
+   */
+  public function getMsdtcEnabled()
+  {
+    return $this->msdtcEnabled;
+  }
+  /**
+   * Optional. The RPC authentication mode for Microsoft Distributed Transaction
+   * Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+   *
+   * Accepted values: MSDTC_RPC_AUTH_MODE_UNSPECIFIED,
+   * ALLOW_ONLY_SECURE_RPC_CALLS, FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY,
+   * TURN_OFF_RPC_SECURITY
+   *
+   * @param self::MSDTC_RPC_AUTH_MODE_* $msdtcRpcAuthMode
+   */
+  public function setMsdtcRpcAuthMode($msdtcRpcAuthMode)
+  {
+    $this->msdtcRpcAuthMode = $msdtcRpcAuthMode;
+  }
+  /**
+   * @return self::MSDTC_RPC_AUTH_MODE_*
+   */
+  public function getMsdtcRpcAuthMode()
+  {
+    return $this->msdtcRpcAuthMode;
+  }
+  /**
+   * The local user password validation policy of the instance for PostgreSQL
+   * and MySQL. For SQL Server, see `sql_server_password_validation_policy`.
+   *
+   * @param PasswordValidationPolicy $passwordValidationPolicy
    */
   public function setPasswordValidationPolicy(PasswordValidationPolicy $passwordValidationPolicy)
   {
@@ -544,21 +1141,62 @@ class Settings extends \Google\Collection
     return $this->passwordValidationPolicy;
   }
   /**
-   * @param string
+   * Optional. Configuration for Performance Capture, provides diagnostic
+   * metrics during high load situations.
+   *
+   * @param PerformanceCaptureConfig $performanceCaptureConfig
+   */
+  public function setPerformanceCaptureConfig(PerformanceCaptureConfig $performanceCaptureConfig)
+  {
+    $this->performanceCaptureConfig = $performanceCaptureConfig;
+  }
+  /**
+   * @return PerformanceCaptureConfig
+   */
+  public function getPerformanceCaptureConfig()
+  {
+    return $this->performanceCaptureConfig;
+  }
+  /**
+   * The pricing plan for this instance. This can be either `PER_USE` or
+   * `PACKAGE`. Only `PER_USE` is supported for Second Generation instances.
+   *
+   * Accepted values: SQL_PRICING_PLAN_UNSPECIFIED, PACKAGE, PER_USE
+   *
+   * @param self::PRICING_PLAN_* $pricingPlan
    */
   public function setPricingPlan($pricingPlan)
   {
     $this->pricingPlan = $pricingPlan;
   }
   /**
-   * @return string
+   * @return self::PRICING_PLAN_*
    */
   public function getPricingPlan()
   {
     return $this->pricingPlan;
   }
   /**
-   * @param int
+   * Optional. The read pool auto-scale configuration for the instance.
+   *
+   * @param ReadPoolAutoScaleConfig $readPoolAutoScaleConfig
+   */
+  public function setReadPoolAutoScaleConfig(ReadPoolAutoScaleConfig $readPoolAutoScaleConfig)
+  {
+    $this->readPoolAutoScaleConfig = $readPoolAutoScaleConfig;
+  }
+  /**
+   * @return ReadPoolAutoScaleConfig
+   */
+  public function getReadPoolAutoScaleConfig()
+  {
+    return $this->readPoolAutoScaleConfig;
+  }
+  /**
+   * Optional. Configuration value for recreation of replica after certain
+   * replication lag
+   *
+   * @param int $replicationLagMaxSeconds
    */
   public function setReplicationLagMaxSeconds($replicationLagMaxSeconds)
   {
@@ -572,21 +1210,35 @@ class Settings extends \Google\Collection
     return $this->replicationLagMaxSeconds;
   }
   /**
-   * @param string
+   * The type of replication this instance uses. This can be either
+   * `ASYNCHRONOUS` or `SYNCHRONOUS`. (Deprecated) This property was only
+   * applicable to First Generation instances.
+   *
+   * Accepted values: SQL_REPLICATION_TYPE_UNSPECIFIED, SYNCHRONOUS,
+   * ASYNCHRONOUS
+   *
+   * @deprecated
+   * @param self::REPLICATION_TYPE_* $replicationType
    */
   public function setReplicationType($replicationType)
   {
     $this->replicationType = $replicationType;
   }
   /**
-   * @return string
+   * @deprecated
+   * @return self::REPLICATION_TYPE_*
    */
   public function getReplicationType()
   {
     return $this->replicationType;
   }
   /**
-   * @param bool
+   * Optional. When this parameter is set to true, Cloud SQL retains backups of
+   * the instance even after the instance is deleted. The ON_DEMAND backup will
+   * be retained until customer deletes the backup or the project. The AUTOMATED
+   * backup will be retained based on the backups retention setting.
+   *
+   * @param bool $retainBackupsOnDelete
    */
   public function setRetainBackupsOnDelete($retainBackupsOnDelete)
   {
@@ -600,7 +1252,12 @@ class Settings extends \Google\Collection
     return $this->retainBackupsOnDelete;
   }
   /**
-   * @param string
+   * The version of instance settings. This is a required field for update
+   * method to make sure concurrent updates are handled properly. During update,
+   * use the most recent settingsVersion value for this instance and do not try
+   * to update this value.
+   *
+   * @param string $settingsVersion
    */
   public function setSettingsVersion($settingsVersion)
   {
@@ -614,7 +1271,9 @@ class Settings extends \Google\Collection
     return $this->settingsVersion;
   }
   /**
-   * @param SqlServerAuditConfig
+   * SQL Server specific audit configuration.
+   *
+   * @param SqlServerAuditConfig $sqlServerAuditConfig
    */
   public function setSqlServerAuditConfig(SqlServerAuditConfig $sqlServerAuditConfig)
   {
@@ -628,7 +1287,27 @@ class Settings extends \Google\Collection
     return $this->sqlServerAuditConfig;
   }
   /**
-   * @param bool
+   * Optional. Instance-level password validation policy configuration for SQL
+   * Server local logins.
+   *
+   * @param SqlServerPasswordValidationPolicy $sqlServerPasswordValidationPolicy
+   */
+  public function setSqlServerPasswordValidationPolicy(SqlServerPasswordValidationPolicy $sqlServerPasswordValidationPolicy)
+  {
+    $this->sqlServerPasswordValidationPolicy = $sqlServerPasswordValidationPolicy;
+  }
+  /**
+   * @return SqlServerPasswordValidationPolicy
+   */
+  public function getSqlServerPasswordValidationPolicy()
+  {
+    return $this->sqlServerPasswordValidationPolicy;
+  }
+  /**
+   * Configuration to increase storage size automatically. The default value is
+   * true.
+   *
+   * @param bool $storageAutoResize
    */
   public function setStorageAutoResize($storageAutoResize)
   {
@@ -642,7 +1321,10 @@ class Settings extends \Google\Collection
     return $this->storageAutoResize;
   }
   /**
-   * @param string
+   * The maximum size to which storage capacity can be automatically increased.
+   * The default value is 0, which specifies that there is no limit.
+   *
+   * @param string $storageAutoResizeLimit
    */
   public function setStorageAutoResizeLimit($storageAutoResizeLimit)
   {
@@ -656,7 +1338,10 @@ class Settings extends \Google\Collection
     return $this->storageAutoResizeLimit;
   }
   /**
-   * @param string
+   * The tier (or machine type) for this instance, for example `db-
+   * custom-1-3840`. WARNING: Changing this restarts the instance.
+   *
+   * @param string $tier
    */
   public function setTier($tier)
   {
@@ -670,7 +1355,9 @@ class Settings extends \Google\Collection
     return $this->tier;
   }
   /**
-   * @param string
+   * Server timezone, relevant only for Cloud SQL for SQL Server.
+   *
+   * @param string $timeZone
    */
   public function setTimeZone($timeZone)
   {
@@ -684,7 +1371,10 @@ class Settings extends \Google\Collection
     return $this->timeZone;
   }
   /**
-   * @param string[]
+   * User-provided labels, represented as a dictionary where each label is a
+   * single key value pair.
+   *
+   * @param string[] $userLabels
    */
   public function setUserLabels($userLabels)
   {

@@ -19,25 +19,60 @@ namespace Google\Service\YouTube;
 
 class CuepointSchedule extends \Google\Model
 {
+  public const SCHEDULE_STRATEGY_scheduleStrategyUnspecified = 'scheduleStrategyUnspecified';
   /**
+   * Schedules cuepoints at the same time for all viewers.
+   */
+  public const SCHEDULE_STRATEGY_concurrent = 'concurrent';
+  /**
+   * Schedules cuepoints at an increased rate so viewers receive cuepoints when
+   * eligible.
+   */
+  public const SCHEDULE_STRATEGY_nonConcurrent = 'nonConcurrent';
+  /**
+   * Whether automated midroll ad insertion is enabled (`false` by default).
+   * Required when updating `monetizationDetails` with `adsMonetizationStatus`
+   * set to `on`, except for pause-only updates that specify only
+   * `cuepointSchedule.pauseAdsUntil`. If `false`, other `cuepointSchedule`
+   * fields must be omitted.
+   *
    * @var bool
    */
   public $enabled;
   /**
+   * Pauses automatic cuepoint insertion until this timestamp, in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The timestamp can be at
+   * most 10 minutes in the future and is valid only while the broadcast is
+   * `live` and ads automation is enabled. Setting an empty string or a past
+   * timestamp resumes automatic cuepoint insertion.
+   *
    * @var string
    */
   public $pauseAdsUntil;
   /**
+   * Interval frequency in seconds that api uses to insert cuepoints
+   * automatically.
+   *
+   * @deprecated
    * @var int
    */
   public $repeatIntervalSecs;
   /**
+   * The strategy to use when scheduling cuepoints.
+   *
+   * @deprecated
    * @var string
    */
   public $scheduleStrategy;
 
   /**
-   * @param bool
+   * Whether automated midroll ad insertion is enabled (`false` by default).
+   * Required when updating `monetizationDetails` with `adsMonetizationStatus`
+   * set to `on`, except for pause-only updates that specify only
+   * `cuepointSchedule.pauseAdsUntil`. If `false`, other `cuepointSchedule`
+   * fields must be omitted.
+   *
+   * @param bool $enabled
    */
   public function setEnabled($enabled)
   {
@@ -51,7 +86,13 @@ class CuepointSchedule extends \Google\Model
     return $this->enabled;
   }
   /**
-   * @param string
+   * Pauses automatic cuepoint insertion until this timestamp, in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The timestamp can be at
+   * most 10 minutes in the future and is valid only while the broadcast is
+   * `live` and ads automation is enabled. Setting an empty string or a past
+   * timestamp resumes automatic cuepoint insertion.
+   *
+   * @param string $pauseAdsUntil
    */
   public function setPauseAdsUntil($pauseAdsUntil)
   {
@@ -65,13 +106,18 @@ class CuepointSchedule extends \Google\Model
     return $this->pauseAdsUntil;
   }
   /**
-   * @param int
+   * Interval frequency in seconds that api uses to insert cuepoints
+   * automatically.
+   *
+   * @deprecated
+   * @param int $repeatIntervalSecs
    */
   public function setRepeatIntervalSecs($repeatIntervalSecs)
   {
     $this->repeatIntervalSecs = $repeatIntervalSecs;
   }
   /**
+   * @deprecated
    * @return int
    */
   public function getRepeatIntervalSecs()
@@ -79,14 +125,20 @@ class CuepointSchedule extends \Google\Model
     return $this->repeatIntervalSecs;
   }
   /**
-   * @param string
+   * The strategy to use when scheduling cuepoints.
+   *
+   * Accepted values: scheduleStrategyUnspecified, concurrent, nonConcurrent
+   *
+   * @deprecated
+   * @param self::SCHEDULE_STRATEGY_* $scheduleStrategy
    */
   public function setScheduleStrategy($scheduleStrategy)
   {
     $this->scheduleStrategy = $scheduleStrategy;
   }
   /**
-   * @return string
+   * @deprecated
+   * @return self::SCHEDULE_STRATEGY_*
    */
   public function getScheduleStrategy()
   {

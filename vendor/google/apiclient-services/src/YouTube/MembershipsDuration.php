@@ -20,16 +20,30 @@ namespace Google\Service\YouTube;
 class MembershipsDuration extends \Google\Model
 {
   /**
+   * The date and time when the member's continuous active membership started
+   * across all levels, formatted in UTC ISO 8601 (`YYYY-MM-
+   * DDThh:mm:ss.ssssssZ`). Different periods of that continuous membership
+   * might have been spent at different levels.
+   *
    * @var string
    */
   public $memberSince;
   /**
+   * The cumulative number of complete months (rounded down to the nearest
+   * integer) that the user has been a member across all levels. This total
+   * doesn't imply that the membership was continuous for that entire duration.
+   *
    * @var int
    */
   public $memberTotalDurationMonths;
 
   /**
-   * @param string
+   * The date and time when the member's continuous active membership started
+   * across all levels, formatted in UTC ISO 8601 (`YYYY-MM-
+   * DDThh:mm:ss.ssssssZ`). Different periods of that continuous membership
+   * might have been spent at different levels.
+   *
+   * @param string $memberSince
    */
   public function setMemberSince($memberSince)
   {
@@ -43,7 +57,11 @@ class MembershipsDuration extends \Google\Model
     return $this->memberSince;
   }
   /**
-   * @param int
+   * The cumulative number of complete months (rounded down to the nearest
+   * integer) that the user has been a member across all levels. This total
+   * doesn't imply that the membership was continuous for that entire duration.
+   *
+   * @param int $memberTotalDurationMonths
    */
   public function setMemberTotalDurationMonths($memberTotalDurationMonths)
   {

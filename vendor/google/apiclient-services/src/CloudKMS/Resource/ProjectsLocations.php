@@ -35,7 +35,9 @@ class ProjectsLocations extends \Google\Service\Resource
 {
   /**
    * Generate random bytes using the Cloud KMS randomness source in the provided
-   * location. (locations.generateRandomBytes)
+   * location. # IAM Permissions Authorization requires the following IAM
+   * permission on the specified resource `location`: -
+   * `cloudkms.locations.generateRandomBytes` (locations.generateRandomBytes)
    *
    * @param string $location The project-specific location in which to generate
    * random bytes. For example, "projects/my-project/locations/us-central1".
@@ -80,16 +82,24 @@ class ProjectsLocations extends \Google\Service\Resource
     return $this->call('getEkmConfig', [$params], EkmConfig::class);
   }
   /**
-   * Lists information about the supported locations for this service.
-   * (locations.listProjectsLocations)
+   * Lists information about the supported locations for this service. This method
+   * lists locations based on the resource scope provided in the
+   * ListLocationsRequest.name field: * **Global locations**: If `name` is empty,
+   * the method lists the public locations available to all projects. * **Project-
+   * specific locations**: If `name` follows the format `projects/{project}`, the
+   * method lists locations visible to that specific project. This includes
+   * public, private, or other project-specific locations enabled for the project.
+   * For gRPC and client library implementations, the resource name is passed as
+   * the `name` field. For direct service calls, the resource name is incorporated
+   * into the request path based on the specific service implementation and
+   * version. (locations.listProjectsLocations)
    *
    * @param string $name The resource that owns the locations collection, if
    * applicable.
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string extraLocationTypes Optional. A list of extra location types
-   * that should be used as conditions for controlling the visibility of the
-   * locations.
+   * @opt_param string extraLocationTypes Optional. Do not use this field unless
+   * explicitly documented otherwise. This is primarily for internal usage.
    * @opt_param string filter A filter to narrow down results to a preferred
    * subset. The filtering language accepts strings like `"displayName=tokyo"`,
    * and is documented in more detail in [AIP-160](https://google.aip.dev/160).
@@ -107,10 +117,12 @@ class ProjectsLocations extends \Google\Service\Resource
     return $this->call('list', [$params], ListLocationsResponse::class);
   }
   /**
-   * Updates the EkmConfig singleton resource for a given project and location.
+   * Updates the EkmConfig singleton resource for a given project and location. #
+   * IAM Permissions Authorization requires the following IAM permission on the
+   * specified resource `ekm_config.name`: - `cloudkms.ekmConfigs.update`
    * (locations.updateEkmConfig)
    *
-   * @param string $name Output only. The resource name for the EkmConfig in the
+   * @param string $name Identifier. The resource name for the EkmConfig in the
    * format `projects/locations/ekmConfig`.
    * @param EkmConfig $postBody
    * @param array $optParams Optional parameters.

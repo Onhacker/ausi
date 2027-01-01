@@ -19,13 +19,36 @@ namespace Google\Service\CloudAlloyDBAdmin;
 
 class ReadPoolConfig extends \Google\Model
 {
+  protected $autoScalingConfigType = AutoScalingConfig::class;
+  protected $autoScalingConfigDataType = '';
   /**
+   * Read capacity, i.e. number of nodes in a read pool instance.
+   *
    * @var int
    */
   public $nodeCount;
 
   /**
-   * @param int
+   * Optional. Autoscaling configuration for the read pool instance. If not set,
+   * the read pool instance will not be autoscaled.
+   *
+   * @param AutoScalingConfig $autoScalingConfig
+   */
+  public function setAutoScalingConfig(AutoScalingConfig $autoScalingConfig)
+  {
+    $this->autoScalingConfig = $autoScalingConfig;
+  }
+  /**
+   * @return AutoScalingConfig
+   */
+  public function getAutoScalingConfig()
+  {
+    return $this->autoScalingConfig;
+  }
+  /**
+   * Read capacity, i.e. number of nodes in a read pool instance.
+   *
+   * @param int $nodeCount
    */
   public function setNodeCount($nodeCount)
   {

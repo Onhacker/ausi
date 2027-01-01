@@ -19,11 +19,20 @@ namespace Google\Service\APIhub;
 
 class GoogleCloudApihubV1OperationDetails extends \Google\Model
 {
+  protected $a2aAgentSkillType = GoogleCloudApihubV1A2AAgentSkill::class;
+  protected $a2aAgentSkillDataType = '';
   /**
+   * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is
+   * marked as `true` in the spec.
+   *
    * @var bool
    */
   public $deprecated;
   /**
+   * Optional. Description of the operation behavior. For OpenAPI spec, this
+   * will map to `operation.description` in the spec, in case description is
+   * empty, `operation.summary` will be used.
+   *
    * @var string
    */
   public $description;
@@ -31,9 +40,33 @@ class GoogleCloudApihubV1OperationDetails extends \Google\Model
   protected $documentationDataType = '';
   protected $httpOperationType = GoogleCloudApihubV1HttpOperation::class;
   protected $httpOperationDataType = '';
+  protected $mcpToolType = GoogleCloudApihubV1McpTool::class;
+  protected $mcpToolDataType = '';
 
   /**
-   * @param bool
+   * The A2A Agent Skill Operation, representing a distinct capability or
+   * function declared in an A2A Agent Card. Skill Operations can only be
+   * created by uploading an A2A Agent Card spec (spec_type=a2a-agent-card);
+   * direct creation via CreateApiOperation is rejected.
+   *
+   * @param GoogleCloudApihubV1A2AAgentSkill $a2aAgentSkill
+   */
+  public function setA2aAgentSkill(GoogleCloudApihubV1A2AAgentSkill $a2aAgentSkill)
+  {
+    $this->a2aAgentSkill = $a2aAgentSkill;
+  }
+  /**
+   * @return GoogleCloudApihubV1A2AAgentSkill
+   */
+  public function getA2aAgentSkill()
+  {
+    return $this->a2aAgentSkill;
+  }
+  /**
+   * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is
+   * marked as `true` in the spec.
+   *
+   * @param bool $deprecated
    */
   public function setDeprecated($deprecated)
   {
@@ -47,7 +80,11 @@ class GoogleCloudApihubV1OperationDetails extends \Google\Model
     return $this->deprecated;
   }
   /**
-   * @param string
+   * Optional. Description of the operation behavior. For OpenAPI spec, this
+   * will map to `operation.description` in the spec, in case description is
+   * empty, `operation.summary` will be used.
+   *
+   * @param string $description
    */
   public function setDescription($description)
   {
@@ -61,7 +98,10 @@ class GoogleCloudApihubV1OperationDetails extends \Google\Model
     return $this->description;
   }
   /**
-   * @param GoogleCloudApihubV1Documentation
+   * Optional. Additional external documentation for this operation. For OpenAPI
+   * spec, this will map to `operation.documentation` in the spec.
+   *
+   * @param GoogleCloudApihubV1Documentation $documentation
    */
   public function setDocumentation(GoogleCloudApihubV1Documentation $documentation)
   {
@@ -75,7 +115,9 @@ class GoogleCloudApihubV1OperationDetails extends \Google\Model
     return $this->documentation;
   }
   /**
-   * @param GoogleCloudApihubV1HttpOperation
+   * The HTTP Operation.
+   *
+   * @param GoogleCloudApihubV1HttpOperation $httpOperation
    */
   public function setHttpOperation(GoogleCloudApihubV1HttpOperation $httpOperation)
   {
@@ -87,6 +129,22 @@ class GoogleCloudApihubV1OperationDetails extends \Google\Model
   public function getHttpOperation()
   {
     return $this->httpOperation;
+  }
+  /**
+   * The MCP Tool Operation.
+   *
+   * @param GoogleCloudApihubV1McpTool $mcpTool
+   */
+  public function setMcpTool(GoogleCloudApihubV1McpTool $mcpTool)
+  {
+    $this->mcpTool = $mcpTool;
+  }
+  /**
+   * @return GoogleCloudApihubV1McpTool
+   */
+  public function getMcpTool()
+  {
+    return $this->mcpTool;
   }
 }
 

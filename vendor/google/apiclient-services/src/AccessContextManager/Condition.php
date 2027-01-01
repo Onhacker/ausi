@@ -23,22 +23,49 @@ class Condition extends \Google\Collection
   protected $devicePolicyType = DevicePolicy::class;
   protected $devicePolicyDataType = '';
   /**
+   * CIDR block IP subnetwork specification. May be IPv4 or IPv6. Note that for
+   * a CIDR IP address block, the specified IP address portion must be properly
+   * truncated (that is, all the host bits must be zero) or the input is
+   * considered malformed. For example, `"192.0.2.0/24"` is accepted, but
+   * `"192.0.2.1/24"` is not. Similarly, for IPv6, `"2001:db8::/32"` is
+   * accepted, whereas `"2001:db8::1/32"` is not. The originating IP of a
+   * request must be in one of the listed subnets in order for this `Condition`
+   * to be true. If empty, all IP addresses are allowed.
+   *
    * @var string[]
    */
   public $ipSubnetworks;
   /**
+   * The request must be made by one of the provided user or service accounts.
+   * Groups are not supported. Syntax: `user:{emailid}`
+   * `serviceAccount:{emailid}` If not specified, a request may come from any
+   * user.
+   *
    * @var string[]
    */
   public $members;
   /**
+   * Whether to negate the `Condition`. If `true`, the `Condition` becomes a
+   * NAND over its non-empty fields. Any non-empty field criteria evaluating to
+   * `false` will result in the `Condition` being satisfied. Defaults to
+   * `false`.
+   *
    * @var bool
    */
   public $negate;
   /**
+   * The request must originate from one of the provided countries/regions. Must
+   * be valid ISO 3166-1 alpha-2 codes.
+   *
    * @var string[]
    */
   public $regions;
   /**
+   * A list of other access levels defined in the same `Policy`, referenced by
+   * resource name. Referencing an `AccessLevel` that does not exist is an
+   * error. All access levels listed must be granted for the `Condition` to be
+   * true. Example: `"accessPolicies/MY_POLICY/accessLevels/LEVEL_NAME"`
+   *
    * @var string[]
    */
   public $requiredAccessLevels;
@@ -46,7 +73,10 @@ class Condition extends \Google\Collection
   protected $vpcNetworkSourcesDataType = 'array';
 
   /**
-   * @param DevicePolicy
+   * Device-specific restrictions. All restrictions must hold for the
+   * `Condition` to be true. If not specified, all devices are allowed.
+   *
+   * @param DevicePolicy $devicePolicy
    */
   public function setDevicePolicy(DevicePolicy $devicePolicy)
   {
@@ -60,7 +90,16 @@ class Condition extends \Google\Collection
     return $this->devicePolicy;
   }
   /**
-   * @param string[]
+   * CIDR block IP subnetwork specification. May be IPv4 or IPv6. Note that for
+   * a CIDR IP address block, the specified IP address portion must be properly
+   * truncated (that is, all the host bits must be zero) or the input is
+   * considered malformed. For example, `"192.0.2.0/24"` is accepted, but
+   * `"192.0.2.1/24"` is not. Similarly, for IPv6, `"2001:db8::/32"` is
+   * accepted, whereas `"2001:db8::1/32"` is not. The originating IP of a
+   * request must be in one of the listed subnets in order for this `Condition`
+   * to be true. If empty, all IP addresses are allowed.
+   *
+   * @param string[] $ipSubnetworks
    */
   public function setIpSubnetworks($ipSubnetworks)
   {
@@ -74,7 +113,12 @@ class Condition extends \Google\Collection
     return $this->ipSubnetworks;
   }
   /**
-   * @param string[]
+   * The request must be made by one of the provided user or service accounts.
+   * Groups are not supported. Syntax: `user:{emailid}`
+   * `serviceAccount:{emailid}` If not specified, a request may come from any
+   * user.
+   *
+   * @param string[] $members
    */
   public function setMembers($members)
   {
@@ -88,7 +132,12 @@ class Condition extends \Google\Collection
     return $this->members;
   }
   /**
-   * @param bool
+   * Whether to negate the `Condition`. If `true`, the `Condition` becomes a
+   * NAND over its non-empty fields. Any non-empty field criteria evaluating to
+   * `false` will result in the `Condition` being satisfied. Defaults to
+   * `false`.
+   *
+   * @param bool $negate
    */
   public function setNegate($negate)
   {
@@ -102,7 +151,10 @@ class Condition extends \Google\Collection
     return $this->negate;
   }
   /**
-   * @param string[]
+   * The request must originate from one of the provided countries/regions. Must
+   * be valid ISO 3166-1 alpha-2 codes.
+   *
+   * @param string[] $regions
    */
   public function setRegions($regions)
   {
@@ -116,7 +168,12 @@ class Condition extends \Google\Collection
     return $this->regions;
   }
   /**
-   * @param string[]
+   * A list of other access levels defined in the same `Policy`, referenced by
+   * resource name. Referencing an `AccessLevel` that does not exist is an
+   * error. All access levels listed must be granted for the `Condition` to be
+   * true. Example: `"accessPolicies/MY_POLICY/accessLevels/LEVEL_NAME"`
+   *
+   * @param string[] $requiredAccessLevels
    */
   public function setRequiredAccessLevels($requiredAccessLevels)
   {
@@ -130,7 +187,10 @@ class Condition extends \Google\Collection
     return $this->requiredAccessLevels;
   }
   /**
-   * @param VpcNetworkSource[]
+   * The request must originate from one of the provided VPC networks in Google
+   * Cloud. Cannot specify this field together with `ip_subnetworks`.
+   *
+   * @param VpcNetworkSource[] $vpcNetworkSources
    */
   public function setVpcNetworkSources($vpcNetworkSources)
   {
