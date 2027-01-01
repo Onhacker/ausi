@@ -183,7 +183,7 @@ class Admin_order extends Admin_Controller {
             $params = ['data'=>$payload,'level'=>'M','size'=>6,'savename'=>$png];
             $qr_ok = $this->ciqrcode->generate($params);
         }
-        if (!$qr_ok && !file_exists($png)) { $im=imagecreatetruecolor(240,240); imagepng($im,$png); imagedestroy($im); }
+        if (!$qr_ok && !file_exists($png)) { $im=imagecreatetruecolor(240,240); imagepng($im,$png); unset($im); }
 
         $url_png = base_url('uploads/qris/order_'.$order_id.'.png');
         return $this->_json_ok([

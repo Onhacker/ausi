@@ -237,8 +237,7 @@ class MX_Router extends CI_Router
 	{
 		$suffix = $this->config->item('controller_suffix');
 		
-		$pos = strpos($class, chr($suffix));
-		if ($pos === FALSE)
+		if ($suffix !== NULL && $suffix !== '' && ! str_ends_with($class, (string) $suffix))
 		{
 			$class .= $suffix;
 		}

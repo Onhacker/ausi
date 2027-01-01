@@ -92,7 +92,7 @@ if (!function_exists('osrm_driving_distance_m')) {
       ]);
       $resp = curl_exec($ch);
       $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-      curl_close($ch);
+      unset($ch);
 
       if ($resp && $code >= 200 && $code < 300){
         $j = json_decode($resp, true);

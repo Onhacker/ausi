@@ -50,6 +50,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @author		EllisLab Dev Team
  * @link		https://codeigniter.com/userguide3/general/controllers.html
  */
+// CodeIgniter injects services and model aliases at runtime.
+#[\AllowDynamicProperties]
 class CI_Controller {
 
 	/**

@@ -80,7 +80,7 @@ class Wa_client {
         $body      = curl_exec($ch);
         $curl_err  = curl_error($ch);
         $http_code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+        unset($ch);
 
         if ($curl_err) {
             log_message('error', 'WA send cURL error: '.$curl_err);

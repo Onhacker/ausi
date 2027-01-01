@@ -275,7 +275,7 @@ class Ram_model extends CI_model{
     function engine_nama_menu($link){
         $this->db->where(array("link" => $link, "publish" => "Y", "aktif" => "Y"));
         $res = $this->db->get("modul")->row();
-        return $res->nama_modul;
+        return $res->nama_modul ?? null;
     }
     // done
     function engine_akses_menu($link,$id){

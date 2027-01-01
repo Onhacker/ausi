@@ -528,7 +528,7 @@ function compress_to_target($srcPath, $destPath, $targetKB = 500, $maxW = 1600, 
         imagealphablending($tmp, false);
         imagesavealpha($tmp, true);
         imagecopyresampled($tmp, $img, 0, 0, 0, 0, $nw, $nh, $w, $h);
-        imagedestroy($img);
+        unset($img);
         $img = $tmp; $w = $nw; $h = $nh;
     }
 
@@ -611,7 +611,7 @@ function compress_to_target($srcPath, $destPath, $targetKB = 500, $maxW = 1600, 
     @rename($bestTmp, $destPath);
 
     // Bersih-bersih
-    imagedestroy($img);
+    unset($img);
 
     return ['ok'=>true, 'path'=>$destPath, 'bytes'=>$bestSize, 'kb'=>round($bestSize/1024,1), 'format'=>$outFormat];
 }

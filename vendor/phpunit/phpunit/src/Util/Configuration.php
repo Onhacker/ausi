@@ -152,7 +152,7 @@ class PHPUnit_Util_Configuration
     /**
      * @since  Method available since Release 3.4.0
      */
-    final private function __clone()
+    private function __clone()
     {
     }
 
@@ -488,8 +488,10 @@ class PHPUnit_Util_Configuration
             // See https://github.com/sebastianbergmann/phpunit/issues/277
             switch ($array) {
                 case 'var':
-                    $target = &$GLOBALS;
-                    break;
+                    foreach ($configuration[$array] as $name => $value) {
+                        $GLOBALS[$name] = $value;
+                    }
+                    continue 2;
 
                 case 'server':
                     $target = &$_SERVER;

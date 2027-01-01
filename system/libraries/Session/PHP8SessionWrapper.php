@@ -98,3 +98,10 @@ class CI_SessionWrapper implements SessionHandlerInterface, SessionUpdateTimesta
 		return $this->driver->validateId($id);
 	}
 }
+
+class CI_HexSessionWrapper extends CI_SessionWrapper implements SessionIdInterface {
+	public function create_sid(): string
+	{
+		return bin2hex(random_bytes(20));
+	}
+}

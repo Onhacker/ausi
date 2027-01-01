@@ -387,7 +387,7 @@ if (!$delivery_enabled) {
         Delivery: <strong>Tidak tersedia</strong>
       <?php else: ?>
         <?= htmlspecialchars($delivery_label, ENT_QUOTES, 'UTF-8') ?>
-        <!-- <span class="sub"><?= htmlspecialchars($delivery_status_note, ENT_QUOTES, 'UTF-8') ?></span> -->
+        <!-- <span class="sub"><?= htmlspecialchars($delivery_status_note ?? '', ENT_QUOTES, 'UTF-8') ?></span> -->
       <?php endif; ?>
     </span>
 

@@ -1491,9 +1491,9 @@ private function _jsonx($ok, $msg, $status=200, $extra=[])
             }
 
             $ok = imagepng($qr, $out, 6);
-            imagedestroy($qr);
-            imagedestroy($logo);
-            imagedestroy($logo_resized);
+            unset($qr);
+            unset($logo);
+            unset($logo_resized);
 
             if (!$ok) {
                 log_message('error', 'Gagal menyimpan QR hasil overlay.');
@@ -1952,7 +1952,7 @@ private function _jsonx($ok, $msg, $status=200, $extra=[])
 
         $dir = FCPATH.'uploads/foto/'; // konsisten dengan dokumentasi_list
         if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
-            imagedestroy($src); imagedestroy($dst);
+            unset($src); unset($dst);
             return $this->json_exit(["ok"=>false, "msg"=>"Gagal membuat folder upload"], 500);
         }
         $safeKode = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $kode);
@@ -1961,7 +1961,7 @@ private function _jsonx($ok, $msg, $status=200, $extra=[])
         $full    = $dir.$fname;
 
         $ok = ($ext === 'jpg') ? imagejpeg($dst, $fullTmp, 85) : imagepng($dst, $fullTmp, 6);
-        imagedestroy($src); imagedestroy($dst);
+        unset($src); unset($dst);
         if (!$ok) return $this->json_exit(["ok"=>false, "msg"=>"Gagal menyimpan berkas"], 500);
         @chmod($fullTmp, 0644);
         if (!@rename($fullTmp, $full)) { @unlink($fullTmp); return $this->json_exit(["ok"=>false,"msg"=>"Gagal memindahkan berkas"],500); }

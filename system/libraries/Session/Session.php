@@ -104,7 +104,9 @@ class CI_Session {
 		$this->_config['_sid_regexp'] = $this->_sid_regexp;
 
 		$class   = new $class($this->_config);
-		$wrapper = new CI_SessionWrapper($class);
+		$wrapper = isset($this->_config['_use_hex_sid'])
+			? new CI_HexSessionWrapper($class)
+			: new CI_SessionWrapper($class);
 		if (is_php('5.4'))
 		{
 			session_set_save_handler($wrapper, TRUE);
@@ -421,6 +423,15 @@ class CI_Session {
 			$sid_length         = (int) ini_get('session.sid_length');
 			if (($bits = $sid_length * $bits_per_character) < 160)
 			{
+				// PHP 8.4 deprecates changing session.sid_length. Keep the 160-bit
+				// minimum without changing the host's session configuration.
+				if (PHP_VERSION_ID >= 80400)
+				{
+					$this->_config['_use_hex_sid'] = TRUE;
+					$this->_sid_regexp = '[0-9a-f]{40}';
+					return;
+				}
+
 				// Add as many more characters as necessary to reach at least 160 bits
 				$sid_length += (int) ceil((160 % $bits) / $bits_per_character);
 				ini_set('session.sid_length', $sid_length);

@@ -3182,7 +3182,7 @@ private function _qris_set_amount(string $payload, $amount): string {
     }
     if (!$qr_ok && !file_exists($png)) {
             // fallback kosong agar tidak error jika library tidak ada
-        $im = imagecreatetruecolor(360,360); imagepng($im,$png); imagedestroy($im);
+        $im = imagecreatetruecolor(360,360); imagepng($im,$png); unset($im);
     }
 
         // 4) Overlay logo di tengah (jika ada)
@@ -3238,7 +3238,7 @@ private function _qris_set_amount(string $payload, $amount): string {
             $logoSrc = @imagecreatefromjpeg($logoPath);
         }
         if (!$logoSrc){
-            imagedestroy($qr);
+            unset($qr);
             return;
         }
 
@@ -3278,9 +3278,9 @@ private function _qris_set_amount(string $payload, $amount): string {
         imagepng($qr, $qrPath);
 
         // Bersih-bersih
-        imagedestroy($logoSrc);
-        imagedestroy($logo);
-        imagedestroy($qr);
+        unset($logoSrc);
+        unset($logo);
+        unset($qr);
     }
 
     public function qris_png($ref = null){
@@ -3737,7 +3737,7 @@ public function reverse_geocode()
     $errno  = curl_errno($ch);
     $errstr = curl_error($ch);
     $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    unset($ch);
 
     if ($errno || $status < 200 || $status >= 300 || !$resp) {
         return $this->output
@@ -3900,7 +3900,7 @@ private function _curl_json($url)
 ]);
   $raw  = curl_exec($ch);
   $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-  curl_close($ch);
+  unset($ch);
 
   if ($raw === false || $code >= 400) return null;
   $json = json_decode($raw, true);

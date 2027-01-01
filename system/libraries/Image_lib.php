@@ -833,8 +833,8 @@ class CI_Image_lib {
 		}
 
 		// Kill the file handles
-		imagedestroy($dst_img);
-		imagedestroy($src_img);
+		unset($dst_img);
+		unset($src_img);
 
 		if ($this->dynamic_output !== TRUE)
 		{
@@ -1038,8 +1038,8 @@ class CI_Image_lib {
 		}
 
 		// Kill the file handles
-		imagedestroy($dst_img);
-		imagedestroy($src_img);
+		unset($dst_img);
+		unset($src_img);
 
 		chmod($this->full_dst_path, $this->file_permissions);
 
@@ -1117,7 +1117,7 @@ class CI_Image_lib {
 		}
 
 		// Kill the file handles
-		imagedestroy($src_img);
+		unset($src_img);
 
 		chmod($this->full_dst_path, $this->file_permissions);
 
@@ -1247,8 +1247,8 @@ class CI_Image_lib {
 			return FALSE;
 		}
 
-		imagedestroy($src_img);
-		imagedestroy($wm_img);
+		unset($src_img);
+		unset($wm_img);
 
 		return TRUE;
 	}
@@ -1418,7 +1418,7 @@ class CI_Image_lib {
 			$this->image_save_gd($src_img);
 		}
 
-		imagedestroy($src_img);
+		unset($src_img);
 
 		return TRUE;
 	}

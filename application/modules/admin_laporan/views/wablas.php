@@ -55,7 +55,7 @@
 
   $result = curl_exec($curl);
   $curlErr = curl_error($curl);
-  curl_close($curl);
+  unset($curl);
 
   // decode
   $data = json_decode($result, true);

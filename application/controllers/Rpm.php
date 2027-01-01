@@ -273,10 +273,10 @@ if ($perintah_tambahan !== '') {
         $response = curl_exec($ch);
         if ($response === false) {
             $error = 'cURL error: ' . curl_error($ch);
-            curl_close($ch);
+            unset($ch);
             return null;
         }
-        curl_close($ch);
+        unset($ch);
 
         $data = json_decode($response, true);
         if (isset($data['error']['message'])) {

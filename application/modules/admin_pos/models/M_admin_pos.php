@@ -374,33 +374,38 @@ class M_admin_pos extends CI_Model {
         ]);
         $order_id = (int)$this->db->insert_id();
 
-        // map produk nama (aman jika kasir tidak kirim nama)
-        $need_ids = [];
-        foreach($items as $it){ $need_ids[(int)$it['produk_id']] = true; }
-        $map_nama = [];
-        if ($need_ids){
-            $ids = array_keys($need_ids);
-            $prods = $this->db->select('id,nama')->from('produk')->where_in('id',$ids)->get()->result();
-            foreach($prods as $p){ $map_nama[(int)$p->id] = $p->nama; }
+        // Kunci produk dalam urutan tetap agar pesanan bersamaan tidak memakai stok yang sama.
+        $ids = array_unique(array_map(static fn($it) => (int)($it['produk_id'] ?? 0), $items));
+        $products = [];
+        $rows = $this->db->query('SELECT id,nama,kategori_id FROM produk WHERE id IN ? ORDER BY id FOR UPDATE', [$ids]);
+        if (!$rows) {
+            $this->db->trans_rollback();
+            return ["success"=>false,"title"=>"Gagal","pesan"=>"Gagal memeriksa produk"];
         }
+        foreach ($rows->result() as $row) $products[$row->id] = $row;
 
-        foreach($items as $it){
-            $pid = (int)$it['produk_id'];
-            $qty = (int)$it['qty'];
-            $hrg = (int)$it['harga'];
-            if ($pid<=0 || $qty<=0) continue;
-            // deteksi kategori: dari payload / dari produk
-            $kat = isset($it['id_kategori']) ? (int)$it['id_kategori'] : null;
-            if ($kat === null) {
-                $rowp = $this->db->select('kategori_id')->get_where('produk',['id'=>$pid])->row();
-                if ($rowp) { $kat = (int)$rowp->kategori_id; }  // 1=makanan, 2=minuman
+        foreach ($items as $it) {
+            $pid = (int)($it['produk_id'] ?? 0);
+            $qty = (int)($it['qty'] ?? 0);
+            $hrg = (int)($it['harga'] ?? 0);
+            if (!isset($products[$pid]) || $qty <= 0) {
+                $this->db->trans_rollback();
+                return ["success"=>false,"title"=>"Gagal","pesan"=>"Produk atau jumlah tidak valid"];
+            }
+            $kat = (int)$products[$pid]->kategori_id;
+            if ($kat === 3) {
+                $ok = $this->db->query('UPDATE produk SET stok=stok-? WHERE id=? AND stok>=?', [$qty,$pid,$qty]);
+                if (!$ok || $this->db->affected_rows() !== 1) {
+                    $this->db->trans_rollback();
+                    return ["success"=>false,"title"=>"Gagal","pesan"=>"Stok produk tidak mencukupi"];
+                }
             }
 
             $this->db->insert('pesanan_item', [
                 'pesanan_id'  => $order_id,
                 'produk_id'   => $pid,
                 'id_kategori' => $kat,                 // <— penting utk kitchen/bar
-                'nama'        => $it['nama'] ?? ($map_nama[$pid] ?? null),
+                'nama'        => $it['nama'] ?? $products[$pid]->nama,
                 'qty'         => $qty,
                 'harga'       => $hrg,
                 'subtotal'    => $qty * $hrg,

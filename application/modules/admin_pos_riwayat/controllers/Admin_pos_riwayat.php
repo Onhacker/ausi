@@ -5,6 +5,7 @@ class Admin_pos_riwayat extends Admin_Controller {
 
     public function __construct(){
         parent::__construct();
+        $this->load->helper('pos_amount');
         $this->load->model('M_admin_pos_riwayat','dm');
         cek_session_akses(get_class($this), $this->session->userdata('admin_session')); // jika dipakai
     }
@@ -84,7 +85,7 @@ class Admin_pos_riwayat extends Admin_Controller {
 
             // Uang
             $subtotal = (int)$r->total;
-            $grand    = (int)$r->grand_total;
+            $grand    = (int)pos_paid_amounts($r)->grand_total;
             $subtotal_html = 'Rp '.number_format($subtotal,0,',','.');
             $grand_html    = 'Rp '.number_format($grand,0,',','.');
 
@@ -198,7 +199,7 @@ class Admin_pos_riwayat extends Admin_Controller {
         if (!$bundle){
             echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"Data tidak ditemukan"]); return;
         }
-        $o = $bundle['order'];
+        $o = pos_paid_amounts($bundle['order']);
         $items = $bundle['items'];
 
         // HTML ringkas

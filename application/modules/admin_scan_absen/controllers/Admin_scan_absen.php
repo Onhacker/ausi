@@ -174,7 +174,7 @@ class Admin_scan_absen extends Admin_Controller {
             $img = @imagecreatefromstring($binary);
             if ($img) {
                 $ok = imagejpeg($img, $pathAbs, 86);
-                imagedestroy($img);
+                unset($img);
                 return $ok ? $pathRel : false;
             }
         }

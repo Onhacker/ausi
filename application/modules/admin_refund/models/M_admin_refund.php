@@ -3,15 +3,22 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class M_admin_refund extends CI_Model
 {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->helper('pos_amount');
+    }
+
     public function receipt(int $id): ?array
     {
         // Batasi akumulasi sampai versi ini agar cetak ulang tetap sama.
-        $row = $this->db->query('SELECT r.*, p.nomor, p.grand_total, e.nomor AS reference_no,
+        $row = $this->db->query('SELECT r.*, p.nomor, p.grand_total, p.delivery_fee, p.paid_method, e.nomor AS reference_no,
             e.tanggal, e.metode_bayar, (SELECT SUM(prev.amount) FROM pos_refund prev
             WHERE prev.paid_id=r.paid_id AND prev.version_no<=r.version_no) AS cumulative
             FROM pos_refund r JOIN pesanan_paid p ON p.id=r.paid_id
             JOIN pengeluaran e ON e.id=r.expense_id WHERE r.id=?',[$id])->row();
         if (!$row) return null;
+        $row = pos_paid_amounts($row);
         $items = $this->db->query('SELECT i.qty, p.nama FROM pos_refund_item i
             JOIN pesanan_item_paid p ON p.id=i.item_id WHERE i.refund_id=? ORDER BY i.item_id',[$id])->result();
         return compact('row','items');
@@ -20,6 +27,7 @@ class M_admin_refund extends CI_Model
     public function invoice(int $id, bool $lock = false): array
     {
         $order = $this->db->query('SELECT p.*, s.status AS source_status FROM pesanan_paid p LEFT JOIN pesanan s ON s.id=p.src_id WHERE p.id=?'.($lock ? ' FOR UPDATE' : ''), [$id])->row();
+        if ($order) $order = pos_paid_amounts($order);
         if (!$order || $order->status !== 'paid' || $order->grand_total <= 0) {
             throw new DomainException('Transaksi lunas tidak ditemukan.');
         }

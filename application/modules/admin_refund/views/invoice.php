@@ -2,7 +2,7 @@
 <div class="card mx-auto" style="max-width:850px"><div class="card-body">
 <a href="<?= site_url('admin_pos_riwayat') ?>">← Riwayat POS</a>
 <h4 class="mt-3"><?= $quote?'Konfirmasi refund':'Refund POS' ?> · <?= html_escape($order->nomor ?: '#'.$order->id) ?></h4>
-<p><?= html_escape($order->archived_at.' · '.strtoupper($order->paid_method)) ?></p>
+<p><?= html_escape($order->archived_at.' · '.strtoupper($order->paid_method ?? '')) ?></p>
 <div class="alert alert-info">Total bayar <?= $rp($order->grand_total) ?> · Sudah direfund <?= $rp($order->grand_total-$balance) ?> · <b>Sisa <?= $rp($balance) ?></b></div>
 <?php if ($error): ?><div class="alert alert-danger"><?= html_escape($error) ?></div><?php endif ?>
 <?php if ($balance>0): ?>

@@ -297,11 +297,11 @@ class Admin_meja extends Admin_Controller {
     elseif ($ext==='jpg' || $ext==='jpeg') { $logoSrc = @imagecreatefromjpeg($logoAbs); }
     elseif ($ext==='gif')  { $logoSrc = @imagecreatefromgif($logoAbs); }
     else {
-        imagedestroy($qr);
+        unset($qr);
         return false;
     }
     if (!$logoSrc){
-        imagedestroy($qr);
+        unset($qr);
         return false;
     }
     imagesavealpha($logoSrc, true);
@@ -400,10 +400,10 @@ class Admin_meja extends Admin_Controller {
     imagepng($qr, $qrAbs, 6);
 
     // cleanup
-    imagedestroy($logoSrc);
-    imagedestroy($logoResized);
-    imagedestroy($bg);
-    imagedestroy($qr);
+    unset($logoSrc);
+    unset($logoResized);
+    unset($bg);
+    unset($qr);
 
     return true;
 }

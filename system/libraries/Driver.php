@@ -50,6 +50,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @author		EllisLab Dev Team
  * @link
  */
+// Drivers are attached by adapter name when first loaded.
+#[\AllowDynamicProperties]
 class CI_Driver_Library {
 
 	/**

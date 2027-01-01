@@ -1743,7 +1743,7 @@ private function _overlay_logo_on_png($qrPath, $logoPath, $scale = 0.22){
             $logoSrc = @imagecreatefromjpeg($logoPath);
         }
         if (!$logoSrc){
-            imagedestroy($qr);
+            unset($qr);
             return;
         }
 
@@ -1783,9 +1783,9 @@ private function _overlay_logo_on_png($qrPath, $logoPath, $scale = 0.22){
         imagepng($qr, $qrPath);
 
         // Bersih-bersih
-        imagedestroy($logoSrc);
-        imagedestroy($logo);
-        imagedestroy($qr);
+        unset($logoSrc);
+        unset($logo);
+        unset($qr);
     }
 
 public function pay_qris($token = null){
@@ -1857,7 +1857,7 @@ public function pay_qris($token = null){
     }
     if (!$qr_ok && !file_exists($png)) {
         // fallback kosong supaya view tidak error jika lib QR belum ada
-        $im = imagecreatetruecolor(360,360); imagepng($im,$png); imagedestroy($im);
+        $im = imagecreatetruecolor(360,360); imagepng($im,$png); unset($im);
     }
 
     // 4) Overlay logo di tengah (opsional)

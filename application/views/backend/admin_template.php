@@ -115,7 +115,7 @@ $us = $this->om->user();
       </span>
     </h4>
     <div class="font-13 text-success mb-2 ml-2 text-truncate">
-      <code><?php echo strtoupper($web->meta_deskripsi." ".$us->kota) ?></code>
+      <code><?php echo strtoupper($web->meta_deskripsi." ".($us->kota ?? '')) ?></code>
     </div>
   </div>
 </a>
@@ -184,7 +184,7 @@ $us = $this->om->user();
   }
 
   if (isAdmin && !isMobile()) {
-    fetch("<?= site_url("api/get_menu_desktop?uri=" . $uri) ?>&t=" + Date.now())
+    fetch("<?= site_url("api/get_menu_desktop?uri=" . ($uri ?? '')) ?>&t=" + Date.now())
       .then(res => res.json())
       .then(data => {
         container.innerHTML = data.menu;                 // render menu di header/sidebar

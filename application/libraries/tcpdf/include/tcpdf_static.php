@@ -1863,7 +1863,7 @@ class TCPDF_STATIC {
         curl_setopt_array($crs, $curlopts);
 		curl_exec($crs);
 		$code = curl_getinfo($crs, CURLINFO_HTTP_CODE);
-		curl_close($crs);
+		unset($crs);
 		return ($code == 200);
 	}
 
@@ -1995,7 +1995,7 @@ class TCPDF_STATIC {
 				$curlopts[CURLOPT_URL] = $url;
 				curl_setopt_array($crs, $curlopts);
 				$ret = curl_exec($crs);
-				curl_close($crs);
+				unset($crs);
 				if ($ret !== false) {
 					return $ret;
 				}

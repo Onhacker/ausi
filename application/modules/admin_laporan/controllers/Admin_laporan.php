@@ -11,7 +11,7 @@ class Admin_laporan extends Admin_Controller
         $this->load->helper('menu');
         $this->load->model('M_admin_laporan', 'lm');
 
-        $this->load->config('gemini');
+        $this->load->config('gemini', false, true);
         $this->gemini_api_key = (string) $this->config->item('gemini_api_key');
         $this->gemini_model   = (string) ($this->config->item('gemini_model') ?: 'gemini-2.5-flash');
 
@@ -1043,7 +1043,7 @@ private function _call_gemini(string $prompt): array
         $errno    = curl_errno($ch);
         $error    = curl_error($ch);
         $status   = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+        unset($ch);
 
         log_message('error', 'AI analisa_bisnis attempt '.$attempt.' HTTP '.$status.' RESP: '.substr((string)$response, 0, 1500));
 

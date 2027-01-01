@@ -197,7 +197,7 @@ class Front_model extends CI_model{
 
     function cari_berita($kata){
         $pisah_kata = explode(" ",$kata);
-        $jml_katakan = (integer)count($pisah_kata);
+        $jml_katakan = (int)count($pisah_kata);
         $jml_kata = $jml_katakan-1;
         $cari = "SELECT * FROM berita a join users b on a.username=b.username
                     join kategori c on a.id_kategori=c.id_kategori
