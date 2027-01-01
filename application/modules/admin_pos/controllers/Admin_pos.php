@@ -2708,7 +2708,7 @@ public function gmail_poll()
     $newCount = 0;
   }
 
-  return $this->_json([
+  $response = [
     'ok' => true,
     'meta' => [
       'unread' => $unread,
@@ -2717,7 +2717,20 @@ public function gmail_poll()
       'latest_received_at' => (string)($latest->received_at ?? ''),
       'new_count' => $newCount,
     ]
-  ]);
+  ];
+
+  // Tanpa opsi suara, kontrak gmail_poll tetap seperti semula.
+  $voiceSince = $this->input->get('voice_since');
+  if (is_string($voiceSince) && ctype_digit($voiceSince)) {
+    $this->load->helper('menu');
+    if (user_can_mod('admin_pos')) {
+      require_once APPPATH.'libraries/Qris_voice.php';
+      $response['voice'] = Qris_voice::batch(
+        $this->db, (int)$voiceSince, (int)($latest->id ?? 0), user_can_mod('admin_billiard')
+      );
+    }
+  }
+  return $this->_json($response);
 }
 
 public function change_payment_method()

@@ -666,6 +666,7 @@ admin_data_absen: { a: document.getElementById("quick-data-absen-link") },
 <?php
   $uname = strtolower((string)$this->session->userdata('admin_username'));
   $isKB  = in_array($uname, ['kitchen','bar'], true);
+  $canVoice = !$isKB && user_can_mod('admin_pos');
 ?>
 <?php if (!$isKB): ?>
 
@@ -689,6 +690,17 @@ admin_data_absen: { a: document.getElementById("quick-data-absen-link") },
       </div>
 
       <div class="modal-body">
+        <?php if ($canVoice): ?>
+        <section id="qris-voice" aria-label="Suara QRIS">
+          <div class="qv-line">
+            <strong><i class="mdi mdi-volume-high" aria-hidden="true"></i> Suara QRIS</strong>
+            <button type="button" class="btn btn-sm" id="qris-voice-toggle" aria-pressed="false">Aktifkan</button>
+            <button type="button" class="btn btn-sm" id="qris-voice-test">Tes suara</button>
+            <button type="button" class="btn btn-sm" id="qris-voice-replay" disabled>Ulangi terakhir</button>
+          </div>
+          <small id="qris-voice-status" role="status">Verifikasi kasir tetap manual.</small>
+        </section>
+        <?php endif; ?>
         <!-- Toolbar -->
         <div class="gmail-toolbar">
           <div class="gmail-search">
@@ -811,6 +823,27 @@ admin_data_absen: { a: document.getElementById("quick-data-absen-link") },
 </div>
 
 <style>
+  #qris-voice {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+    background: #f4f8ff;
+    color: #18375c;
+  }
+  #qris-voice .qv-line { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  #qris-voice strong { margin-right:auto; font-size:14px; }
+  #qris-voice strong i { margin-right:4px; }
+  #qris-voice .btn { background:#fff; border:1px solid #ced9e8; color:#204c80; border-radius:8px; min-height:34px; }
+  #qris-voice .btn:focus-visible { outline:2px solid #285bb1; outline-offset:2px; }
+  #qris-voice #qris-voice-toggle { background:#2159a5; color:#fff; border-color:transparent; }
+  #qris-voice.is-on { background:#ecf9f5; border-color:#a6ded0; color:#065c50; }
+  #qris-voice.is-on #qris-voice-toggle { background:#087666; }
+  #qris-voice small { display:block; margin-top:7px; font-size:12px; line-height:1.5; }
+  @media (max-width: 575.98px) {
+    #qris-voice strong { flex-basis:100%; }
+    #qris-voice .btn { flex:auto; padding:6px; font-size:12px; }
+  }
   .fab-gmail{
     position: fixed;
     right: 0;               /* ✅ nempel tepi kanan */
@@ -842,6 +875,9 @@ admin_data_absen: { a: document.getElementById("quick-data-absen-link") },
           title="Cek transaksi QRIS">
     <i class="mdi mdi-gmail"></i>
     <span class="fab-text">Cek Trx QRIS</span>
+    <?php if ($canVoice): ?>
+      <i id="qris-voice-indicator" hidden class="mdi mdi-volume-high" title="Suara QRIS aktif" aria-label="Suara QRIS aktif"></i>
+    <?php endif; ?>
   </button>
 <?php
 $cssFile = FCPATH.'assets/min/gmai.min.css';
@@ -850,6 +886,9 @@ $cssVer  = is_file($cssFile) ? filemtime($cssFile) : time();
 $jsVer   = is_file($jsFile)  ? filemtime($jsFile)  : time();
 ?>
 <link rel="stylesheet" href="<?= base_url('assets/min/gmai.min.css?v='.$cssVer) ?>">
+<?php if ($canVoice): ?>
+<script src="<?= base_url('assets/ausi-qris.js?v='.filemtime(FCPATH.'assets/ausi-qris.js')) ?>"></script>
+<?php endif; ?>
 <script>
 window.GMAIL_CFG = {
   URL_LIST:   <?= json_encode(site_url('admin_pos/gmail_inbox')) ?>,
@@ -952,50 +991,28 @@ window.openGmailInbox = async function(){
   if(!POLL_URL) return;
 
   var key='gmail_last_id_seen';
-  var lastId=parseInt(localStorage.getItem(key)||'0',10)||0;
-  var first=true;
+  var lastId=0, first=true, polling=false;
+  try { lastId=parseInt(localStorage.getItem(key)||'0',10)||0; } catch (_) {}
 
   function doPoll(){
-    $.getJSON(POLL_URL,{since_id:lastId}).done(function(res){
-      if(!res || res.ok!==true) return;
-      var m=res.meta||{};
-      var latestId=parseInt(m.latest_id||0,10)||0;
-      var newCount=parseInt(m.new_count||0,10)||0;
-
-      // if(first){
-      //   if(latestId>0){ lastId=latestId; localStorage.setItem(key,String(lastId)); }
-      //   first=false;
-      //   return;
-      // }
-
-      if(first){
-        // hanya set kalau belum ada data sebelumnya
-        if(!localStorage.getItem(key) && latestId > 0){
-          lastId = latestId;
-          localStorage.setItem(key, String(lastId));
-        }
-        first = false;
-        return;
+    if (polling) return;
+    var params = {since_id:lastId};
+    var voice = w.AusiQris;
+    if (voice) voice.params(params);
+    polling = true;
+    $.getJSON(POLL_URL, params).done(function(res){
+      if (!res || res.ok!==true || !res.meta) return;
+      var latestId=parseInt(res.meta.latest_id||0,10)||0;
+      if (!first && latestId > lastId) {
+        persistToast('📩 Email baru masuk', (latestId-lastId)+' pesan baru diterima', 'success');
       }
-
-      // if(newCount>0 && latestId>lastId){
-      //   persistToast('✅ '+newCount+' email baru masuk', '', 'success');
-      //   lastId=latestId;
-      //   localStorage.setItem(key,String(lastId));
-      // }
-      if(latestId > lastId){
-        var selisih = latestId - lastId;
-
-        persistToast(
-          '📩 Email baru masuk',
-          selisih + ' pesan baru diterima',
-          'success'
-        );
-
-        lastId = latestId;
-        localStorage.setItem(key, String(lastId));
+      if ((!first || !lastId) && latestId > lastId) {
+        lastId=latestId;
+        try { localStorage.setItem(key,String(lastId)); } catch (_) {}
       }
-    });
+      first=false;
+      if (voice) voice.receive(res, persistToast);
+    }).always(function(){ polling=false; });
   }
 
   setInterval(doPoll, 20000);

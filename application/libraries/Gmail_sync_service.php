@@ -1,5 +1,7 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed');
 
+require_once APPPATH.'libraries/Qris_voice.php';
+
 class Gmail_sync_service {
 
   /** @var CI_Controller */
@@ -183,14 +185,14 @@ class Gmail_sync_service {
         $msg = $this->_gmail_api_retry(fn() =>
           $svc->users_messages->get('me', $gid, [
             'format' => 'metadata',
-            'metadataHeaders' => ['From','Subject','Date'],
+            'metadataHeaders' => ['From','Subject','Date','Authentication-Results'],
           ])
         );
 
         $from = $subject = '';
         foreach (($msg->getPayload()->getHeaders() ?: []) as $h){
-          if ($h->getName()==='From')    $from = $h->getValue();
-          if ($h->getName()==='Subject') $subject = $h->getValue();
+          if (strcasecmp($h->getName(), 'From') === 0)    $from = $h->getValue();
+          if (strcasecmp($h->getName(), 'Subject') === 0) $subject = $h->getValue();
         }
 
         $internalMs = (int)$msg->getInternalDate();
@@ -202,9 +204,19 @@ class Gmail_sync_service {
 
         $snippet = (string)$msg->getSnippet();
 
-        $trxRef = null;
-        if (preg_match('/No\s*Referensi:\s*([A-Z0-9]+)/i', $snippet, $mm)) {
-          $trxRef = strtoupper($mm[1]);
+        $raw = json_encode($msg);
+        // Cuplikan Gmail dapat kehilangan status gagal, nominal atau sebagian referensi.
+        // Hanya ambil isi kandidat BNI baru. Jika gagal, inbox tetap berfungsi.
+        if ($internalMs && Qris_voice::recent($receivedAt) && Qris_voice::candidate($subject, $snippet)
+            && Qris_voice::trusted(json_decode($raw, true)['payload']['headers'] ?? [], $subject)) {
+          try {
+            $full = $svc->users_messages->get('me', $gid, ['format'=>'full', 'fields'=>'payload']);
+            $event = Qris_voice::parsePayload($subject, $full->getPayload());
+            if ($event) $raw = json_encode(json_decode($raw, true) + ['ausi_qris'=>$event]);
+            unset($full);
+          } catch (Throwable $e) {
+            log_message('error', 'Detail QRIS tidak dapat dibaca. Periksa inbox secara manual.');
+          }
         }
 
         $ok = $this->CI->db->insert('gmail_inbox', [
@@ -212,11 +224,10 @@ class Gmail_sync_service {
           'from_email'  => $from,
           'subject'     => $subject,
           'snippet'     => $snippet,
-          'raw'         => json_encode($msg),
+          'raw'         => $raw,
           'status'      => 'baru',
           'received_at' => $receivedAt,
           'created_at'  => date('Y-m-d H:i:s'),
-          // 'trx_ref'   => $trxRef, // aktifkan kalau kolom trx_ref ada
         ]);
 
         if ($ok) {
