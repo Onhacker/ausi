@@ -355,11 +355,23 @@ public function struk(){
 
 private function _ensure_db()
 {
-    $conn = $this->db->conn_id ?? null; // mysqli object
-    if (!$conn || (method_exists($conn, 'ping') && !$conn->ping())) {
-        log_message('error', 'DB connection lost, reconnecting...');
-        $this->db->reconnect();
+    $conn = $this->db->conn_id ?? null;
+    if ($conn instanceof mysqli) {
+        // mysqli::ping() dan reconnect() driver lama memicu deprecation pada PHP 8.4+.
+        try {
+            $probe = $conn->query('SELECT 1');
+            if ($probe !== false) {
+                $probe->free();
+                return;
+            }
+        } catch (mysqli_sql_exception $e) {
+            if (!in_array($e->getCode(), [2006, 2013], true)) {
+                throw $e;
+            }
+        }
+        $this->db->close();
     }
+    $this->db->initialize();
 }
 
 private function _db_fail_response_if_any()
