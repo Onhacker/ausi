@@ -66,6 +66,7 @@ pre{margin:0 auto;background:#fff;padding:4mm;width:<?= $paper-8 ?>mm;font:<?= $
 <button onclick="window.print()">Cetak <?= $paper ?> mm</button>
 <a href="intent:<?= rawurlencode("\x1b@".$body."\n\n\n\n\x1dV\x42\x07") ?>#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;">RawBT</a>
 </nav>
-<pre><?= html_escape($body) ?></pre>
+<?php // Pertahankan spasi dan baris struk saat MY_Output memadatkan HTML. ?>
+<pre><?= strtr(html_escape($body), [" " => '&#32;', "\n" => '&#10;']) ?></pre>
 </body>
 </html>
