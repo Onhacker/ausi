@@ -68,9 +68,15 @@ $bkt  = !empty($order->bukti_bayar) ? base_url($order->bukti_bayar) : '';
     <?php endforeach; ?>
   </tbody>
   <tfoot>
+    <?php if (($order->voucher_disc ?? 0) > 0): ?>
+    <tr>
+      <td colspan="2" class="right">Voucher</td>
+      <td class="sub">-Rp <?= number_format((int)$order->voucher_disc,0,',','.') ?></td>
+    </tr>
+    <?php endif; ?>
     <tr>
       <td colspan="2" class="right">Total</td>
-      <td class="sub">Rp <?= number_format((int)$total,0,',','.') ?></td>
+      <td class="sub">Rp <?= number_format((int)($order->grand_total ?? $total),0,',','.') ?></td>
     </tr>
   </tfoot>
 </table>

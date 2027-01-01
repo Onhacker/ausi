@@ -37,6 +37,7 @@ class M_admin_pos extends CI_Model {
 
     public function __construct(){
         parent::__construct();
+        $this->load->helper('pos_amount');
     }
 
     /* =========================
@@ -1430,15 +1431,6 @@ private function _bump_terlaris_for_order($pesanan_id){
 
 /** ================== LOYALTY / VOUCHER CAFE ================== */
 
-/** Normalisasi nomor HP ke msisdn (62...) sederhana */
-private function _norm_phone($s){
-    $s = preg_replace('/\D+/', '', (string)$s); // keep digits only
-    if ($s === '') return '';
-    if (strpos($s, '62') === 0) return $s;
-    if (strpos($s, '0') === 0)  return '62'.substr($s, 1);
-    return $s;
-}
-
 /** Token hex 32 uniq (hindari "token sama semua") */
 private function _rand_token_32(){
     if (function_exists('random_bytes')) {
@@ -1526,7 +1518,7 @@ private function _voucher_cafe_upsert_from_order($order_row, $paid_at)
         // ===== 2) Normalisasi HP =====
         $hp_raw  = isset($order_row->customer_phone) ? $order_row->customer_phone
                  : (isset($order_row->no_hp) ? $order_row->no_hp : '');
-        $hp      = $this->_norm_phone($hp_raw);
+        $hp      = pos_loyalty_phone($hp_raw);
         if ($hp === '') {
             log_message('debug', '[LOYALTY] order ID '.($order_row->id ?? '??').' tanpa HP, skip voucher.');
             return;
@@ -1539,7 +1531,8 @@ private function _voucher_cafe_upsert_from_order($order_row, $paid_at)
         // supaya ANGKA poin di DB = ANGKA poin yang ditulis di WA
         $poin_add = $this->_calc_loyalty_points_order($order_row);
 
-        // Untuk statistik rupiah pekanan, kita masih boleh pakai grand_total/total
+        // Nilai belanja mingguan harus sama dengan dasar nominal refund.
+        $order_row = pos_paid_amounts($order_row);
         if (isset($order_row->grand_total)) {
             $total_rp = (int)$order_row->grand_total;
         } elseif (isset($order_row->total)) {

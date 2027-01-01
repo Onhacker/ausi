@@ -31,7 +31,10 @@
       <?php endforeach; ?>
     </tbody>
     <tfoot>
-      <tr><td colspan="2" class="right" style="text-align:right">Total</td><td class="right" style="text-align:right">Rp <?= number_format((int)$total,0,',','.') ?></td></tr>
+      <?php if (($order->voucher_disc ?? 0) > 0): ?>
+        <tr><td colspan="2" class="right" style="text-align:right">Voucher</td><td class="right" style="text-align:right">-Rp <?= number_format((int)$order->voucher_disc,0,',','.') ?></td></tr>
+      <?php endif; ?>
+      <tr><td colspan="2" class="right" style="text-align:right">Total</td><td class="right" style="text-align:right">Rp <?= number_format((int)($order->grand_total ?? $total),0,',','.') ?></td></tr>
     </tfoot>
   </table>
   <div class="center">Terima kasih 🙏</div>

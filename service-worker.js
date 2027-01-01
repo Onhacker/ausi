@@ -1,6 +1,6 @@
 /* ===== Service Worker (AUSI) — no-504-from-SW ===== */
 
-const CACHE_NAME  = 'ausi-93';                 // ⬅️ bump saat deploy
+const CACHE_NAME  = 'ausi-94';                 // ⬅️ bump saat deploy
 const OFFLINE_URL = '/assets/offline.html';
 const SUPPRESS_5XX = true;                     // true = jangan teruskan 5xx asli ke klien
 
@@ -20,6 +20,7 @@ const urlsToCache = [
   '/developer/manifest?v=1',
   OFFLINE_URL,
 
+  '/assets/ausi-forms.js',
   '/assets/admin/js/jquery-3.1.1.min.js',
   '/assets/admin/js/vendor.min.js',
   '/assets/admin/js/app.min.js',

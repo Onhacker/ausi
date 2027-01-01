@@ -6,7 +6,7 @@
 <div class="alert alert-info">Total bayar <?= $rp($order->grand_total) ?> · Sudah direfund <?= $rp($order->grand_total-$balance) ?> · <b>Sisa <?= $rp($balance) ?></b></div>
 <?php if ($error): ?><div class="alert alert-danger"><?= html_escape($error) ?></div><?php endif ?>
 <?php if ($balance>0): ?>
-<form method="post" action="<?= site_url('admin_refund/invoice/'.$order->id) ?>">
+<?= form_open('admin_refund/invoice/'.$order->id) ?>
 <input type="hidden" name="token" value="<?= html_escape($token) ?>">
 <input type="hidden" name="version" value="<?= count($history) ?>">
 <?php if ($quote): ?>

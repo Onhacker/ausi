@@ -67,6 +67,7 @@
     </div>
 
 
+    <p class="small text-muted mb-0">Metode pembayaran PS dan kursi pijat belum tercatat. Keduanya hanya dihitung saat Anda memilih “Semua”.</p>
     <hr class="my-3">
 
     <!-- Tombol Cetak di bawah, rapi & tidak mepet -->

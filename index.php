@@ -197,6 +197,8 @@ switch (ENVIRONMENT)
 	if (defined('STDIN'))
 	{
 		chdir(dirname(__FILE__));
+		// CLI tidak menerima header Host. Konfigurasi URL situs tetap ditentukan oleh hosting.
+		$_SERVER['HTTP_HOST'] ??= 'localhost';
 	}
 
 	if (($_temp = realpath($system_path)) !== FALSE)

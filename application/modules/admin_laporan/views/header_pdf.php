@@ -25,3 +25,9 @@ $web = $this->om->web_me();
 <div style="font-size:10px; text-align: center;"><?= htmlspecialchars($period, ENT_QUOTES, 'UTF-8') ?>
   <br>
 </div>
+<?php if (!empty($method_note) && ($f['metode'] ?? 'all') !== 'all'): ?>
+<div style="font-size:10px; text-align:center">
+  Filter <b><?= htmlspecialchars(strtoupper($f['metode']), ENT_QUOTES, 'UTF-8') ?></b> mengecualikan PS dan kursi pijat karena metode pembayarannya belum tercatat.
+  Pilih Semua untuk menyertakan keduanya.
+</div>
+<?php endif ?>

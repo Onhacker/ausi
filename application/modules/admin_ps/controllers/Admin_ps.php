@@ -1,7 +1,14 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+require_once APPPATH.'helpers/transaksi_sesi_helper.php';
+
 class Admin_ps extends Admin_Controller {
+
+    use TransaksiSesi;
+
+    private const LAYANAN = 'ps';
+    private const MAKS_SESI = 24;
 
     public function __construct(){
         parent::__construct();
@@ -39,55 +46,6 @@ class Admin_ps extends Admin_Controller {
     private function _normalize_hp($hp){
         $hp = preg_replace('/\D+/', '', (string)$hp);
         return $hp === '' ? null : $hp;
-    }
-
-    /**
-     * Tambah poin voucher PS: 1 baris di table voucher_ps = 1x main.
-     * $sesi = berapa kali main (dari kolom sesi)
-     */
-    /**
- * Tambah poin voucher PS: 1 baris di table voucher_ps = 1x main.
- * $sesi = berapa kali main (dari kolom sesi)
- */
-    private function _insert_voucher_rows($idTransaksi, $hp, $nama, $sesi, $status){
-        $hp   = $this->_normalize_hp($hp);
-        $sesi = (int)$sesi;
-
-        if ($hp === null || $sesi <= 0) return;
-        if ($status === 'batal') return; // kalau langsung batal, tidak dihitung
-
-        // Cek pengaturan: kalau threshold <= 0, program voucher PS NONAKTIF
-        $setting   = $this->_get_setting();
-        $threshold = (int)($setting->free_main_threshold ?? 0);
-        if ($threshold <= 0) {
-            // Tidak menggunakan voucher: tidak usah catat poin sama sekali
-            return;
-        }
-
-        $now = date('Y-m-d H:i:s');
-        for ($i = 0; $i < $sesi; $i++) {
-            $this->db->insert('voucher_ps',[
-                'id_transaksi' => $idTransaksi,
-                'no_hp'        => $hp,
-                'nama'         => $nama,
-                'claime'       => 0,
-                'created_at'   => $now,
-            ]);
-        }
-    }
-
-
-    /**
-     * Hapus poin voucher PS yang sumbernya dari transaksi tertentu
-     * (dipakai saat transaksi dibatalkan / dihapus)
-     */
-    private function _delete_voucher_for_trans($ids){
-        if (!is_array($ids)) { $ids = [$ids]; }
-        $ids = array_values(array_filter(array_map('intval', $ids), function($v){ return $v > 0; }));
-        if (empty($ids)) return;
-
-        $this->db->where_in('id_transaksi', $ids);
-        $this->db->delete('voucher_ps');
     }
 
     /** ===== Pengaturan (Master) ===== */
@@ -220,158 +178,19 @@ class Admin_ps extends Admin_Controller {
     }
 
     public function set_batal(){
-        $id = (int)$this->input->post('id');
-        if($id<=0){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"ID tidak valid"]); return;
-        }
-
-        $row = $this->db->get_where('ps_transaksi',['id_transaksi'=>$id])->row();
-        if(!$row){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"Data tidak ditemukan"]); return;
-        }
-
-        if($row->status==='batal'){
-            echo json_encode(["success"=>true,"title"=>"Info","pesan"=>"Transaksi sudah dibatalkan"]);
-            return;
-        }
-        if($row->status==='selesai'){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"Transaksi sudah Lunas dan tidak bisa dibatalkan"]);
-            return;
-        }
-
-        // hanya boleh batal dari status 'baru'
-        $ok = $this->db->update('ps_transaksi', ['status'=>'batal'], ['id_transaksi'=>$id]);
-
-        if ($ok) {
-            // hapus poin voucher yang berasal dari transaksi ini
-            $this->_delete_voucher_for_trans($id);
-            echo json_encode(["success"=>true,"title"=>"Berhasil","pesan"=>"Transaksi dibatalkan"]);
-        } else {
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"Gagal mengubah status"]);
-        }
+        $this->ubahStatusSesi('batal');
     }
 
-    /** Create (mulai otomatis NOW) */
     public function add(){
-        $p = $this->input->post(NULL, TRUE);
-        $this->load->library('form_validation');
-
-        $this->form_validation->set_rules('nama','Nama','trim|required|min_length[2]|max_length[100]');
-        $this->form_validation->set_rules('no_hp','No. HP','trim|max_length[20]');
-        $this->form_validation->set_rules('durasi_menit','Durasi (menit)','required|integer|greater_than[0]');
-        $this->form_validation->set_rules('status','Status','trim|required|in_list[baru,selesai,batal]');
-        $this->form_validation->set_error_delimiters('<br> ',' ');
-
-        if($this->form_validation->run() !== TRUE){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>validation_errors()]); return;
-        }
-
-        $set      = $this->_get_setting();
-        $dur      = (int)$p['durasi_menit']; // menit (sesi*unit)
-        $unit     = (int)$set->durasi_unit;
-        $sesi     = (int)max(1, ceil($dur / $unit));
-        $harga    = (int)$set->harga_satuan;
-        $total    = $sesi * $harga;
-        $mulaiDt  = date('Y-m-d H:i:s');
-        $selesaiDt= date('Y-m-d H:i:s', strtotime($mulaiDt.' +'.$dur.' minutes'));
-
-        $hpNorm   = $this->_normalize_hp($p['no_hp'] ?? '');
-
-        $ins = [
-            'nama'          => $p['nama'],
-            'no_hp'         => $hpNorm,
-            'durasi_menit'  => $dur,
-            'sesi'          => $sesi,
-            'harga_satuan'  => $harga,
-            'total_harga'   => $total,
-            'mulai'         => $mulaiDt,
-            'selesai'       => $selesaiDt,
-            'status'        => $p['status'],
-            'catatan'       => $p['catatan'] ?? null,
-            'created_at'    => $mulaiDt,  // atau date('Y-m-d H:i:s') lagi
-        ];
-        $ok = $this->db->insert('ps_transaksi',$ins);
-
-        if ($ok) {
-            $idBaru = (int)$this->db->insert_id();
-            // tambahkan poin voucher berdasarkan sesi
-            $this->_insert_voucher_rows($idBaru, $hpNorm, $p['nama'], $sesi, $p['status']);
-
-            echo json_encode(["success"=>true,"title"=>"Berhasil","pesan"=>"Data berhasil disimpan"]);
-        } else {
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"Data gagal disimpan"]);
-        }
+        $this->simpanSesi(false);
     }
 
-    /** Update */
     public function update(){
-        $p  = $this->input->post(NULL, TRUE);
-        $id = (int)($p['id_transaksi'] ?? 0);
-
-        $this->load->library('form_validation');
-        $this->form_validation->set_rules('id_transaksi','ID','required|integer');
-        $this->form_validation->set_rules('nama','Nama','trim|required|min_length[2]|max_length[100]');
-        $this->form_validation->set_rules('no_hp','No. HP','trim|max_length[20]');
-        $this->form_validation->set_rules('durasi_menit','Durasi (menit)','required|integer|greater_than[0]');
-        $this->form_validation->set_rules('status','Status','trim|required|in_list[baru,selesai,batal]');
-        $this->form_validation->set_error_delimiters('<br> ',' ');
-
-        if($this->form_validation->run() !== TRUE){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>validation_errors()]); return;
-        }
-
-        $row = $this->db->get_where('ps_transaksi',['id_transaksi'=>$id])->row();
-        if(!$row){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"Data tidak ditemukan"]); return;
-        }
-
-        $set      = $this->_get_setting();
-        $dur      = (int)$p['durasi_menit'];
-        $unit     = (int)$set->durasi_unit;
-        $sesi     = (int)max(1, ceil($dur / $unit));
-        $harga    = (int)$set->harga_satuan;
-        $total    = $sesi * $harga;
-
-        $mulaiDt   = $row->mulai ?: null;
-        $selesaiDt = $mulaiDt ? date('Y-m-d H:i:s', strtotime($mulaiDt.' +'.$dur.' minutes')) : null;
-
-        $hpNorm    = $this->_normalize_hp($p['no_hp'] ?? '');
-
-        $upd = [
-            'nama'          => $p['nama'],
-            'no_hp'         => $hpNorm,
-            'durasi_menit'  => $dur,
-            'sesi'          => $sesi,
-            'harga_satuan'  => $harga,
-            'total_harga'   => $total,
-            'selesai'       => $selesaiDt,
-            'status'        => $p['status'],
-            'catatan'       => $p['catatan'] ?? null,
-        ];
-        $ok = $this->db->update('ps_transaksi',$upd, ['id_transaksi'=>$id]);
-
-        // NOTE: supaya simple, di sini kita tidak koreksi poin voucher lama.
-        echo json_encode($ok ? ["success"=>true,"title"=>"Berhasil","pesan"=>"Data berhasil diupdate"]
-                             : ["success"=>false,"title"=>"Gagal","pesan"=>"Data gagal diupdate"]);
+        $this->simpanSesi(true);
     }
 
-    /** Set Lunas (Bayar) */
     public function set_lunas(){
-        $id = (int)$this->input->post('id');
-        if($id<=0){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"ID tidak valid"]); return;
-        }
-        $row = $this->db->get_where('ps_transaksi',['id_transaksi'=>$id])->row();
-        if(!$row){
-            echo json_encode(["success"=>false,"title"=>"Gagal","pesan"=>"Data tidak ditemukan"]); return;
-        }
-        if($row->status==='selesai'){
-            echo json_encode(["success"=>true,"title"=>"Info","pesan"=>"Sudah Lunas"]); return;
-        }
-
-        $ok = $this->db->update('ps_transaksi',['status'=>'selesai'],['id_transaksi'=>$id]);
-        echo json_encode($ok ? ["success"=>true,"title"=>"Berhasil","pesan"=>"Transaksi ditandai Lunas"]
-                             : ["success"=>false,"title"=>"Gagal","pesan"=>"Gagal mengubah status"]);
+        $this->ubahStatusSesi('selesai');
     }
 
     /** Delete bulk */
@@ -412,19 +231,7 @@ class Admin_ps extends Admin_Controller {
                 ]));
         }
 
-        // Eksekusi delete transaksi
-        $this->db->where_in('id_transaksi', $ids);
-        $this->db->delete('ps_transaksi');
-        $deleted = $this->db->affected_rows();
-
-        if ($deleted > 0) {
-            // hapus juga poin voucher yang terkait
-            $this->_delete_voucher_for_trans($ids);
-
-            $res = ["success"=>true, "title"=>"Berhasil", "pesan"=>"Data berhasil dihapus"];
-        } else {
-            $res = ["success"=>false, "title"=>"Gagal", "pesan"=>"Data tidak ditemukan atau sudah dihapus."];
-        }
+        $res = $this->hapusSesi($ids);
 
         return $this->output
             ->set_content_type('application/json')

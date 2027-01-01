@@ -2620,13 +2620,21 @@ private function _order_bundle($ref){
     }
 
     $kode_unik   = (int)($order->kode_unik ?? 0);
-    $grand_total = isset($order->grand_total) && (int)$order->grand_total > 0
-    ? (int)$order->grand_total
-    : ((int)$total + (int)$kode_unik);
+    // Rp0 sah jika voucher menutup seluruh belanja. Hanya hitung ulang bila belum tersimpan.
+    $grand_total = $order->grand_total ?? null;
+    if ($grand_total === null || $grand_total === '') {
+        $net = max(0, $total - (int)($order->voucher_disc ?? 0));
+        $fee = ($order->mode ?? '') === 'delivery' ? (int)($order->delivery_fee ?? 0) : 0;
+        $grand_total = $net + $fee + $kode_unik;
+    }
 
         // simpan ke object agar view gampang pakai
     $order->kode_unik   = $kode_unik;
-    $order->grand_total = $grand_total;
+    $order->grand_total = (int)$grand_total;
+    $this->load->helper('pos_amount');
+    // Status ongkir tetap dapat dibedakan dari pesanan yang belum diberi tarif.
+    $order->free_cash_delivery = pos_has_free_cash_delivery($order);
+    $order = pos_paid_amounts($order);
 
         // --- Info meja
     if (!empty($order->meja_nama))      $meja_info = $order->meja_nama;
@@ -2660,7 +2668,7 @@ public function order_success($ref = null){
 
     if ($msisdn !== '') {
         // WAJIB: samakan dengan yang dipakai saat INSERT ke voucher_cafe
-        $hpNorm = $this->_norm_phone($msisdn);
+        $hpNorm = pos_loyalty_phone($msisdn);
 
         $vc = $this->db
             ->get_where('voucher_cafe', ['customer_phone' => $hpNorm])
@@ -2706,13 +2714,6 @@ public function order_success($ref = null){
         'vcExp'     => $vcExp,
     ];
     $this->load->view('order_success_view', $data);
-}
-private function _norm_phone($s){
-    $s = preg_replace('/\D+/', '', (string)$s); // keep digits only
-    if ($s === '') return '';
-    if (strpos($s, '62') === 0) return $s;
-    if (strpos($s, '0') === 0)  return '62'.substr($s, 1);
-    return $s;
 }
 
 // Tambah helper ini (mis. taruh di bawah _nocache_headers)

@@ -83,6 +83,7 @@ public function print_kursi_pijat(){
     $sum  = $this->lm->sum_kursi_pijat($f);
 
     $data = [
+        'method_note' => true,
         'title'  => 'Laporan Kursi Pijat',
         'period' => $this->_period_label($f),
         'rows'   => $rows,
@@ -312,6 +313,7 @@ public function print_laba(){
           - (int)($sumPen['total'] ?? 0);
 
     $data = [
+        'method_note' => true,
         'title'        => 'Laporan Laba',
         'period'       => $this->_period_label($f),
         'sumPos'       => $sumPos,
@@ -729,6 +731,7 @@ public function print_ps(){
     $sum  = $this->lm->sum_ps($f);
 
     $data = [
+        'method_note' => true,
         'title'  => 'Laporan PlayStation (PS)',
         'period' => $this->_period_label($f),
         'rows'   => $rows,

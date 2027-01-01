@@ -105,6 +105,7 @@ $is_dinein     = ($mode === 'dinein');
 $is_delivery   = ($mode === 'delivery');
 
 $delivery_fee    = (int)($order->delivery_fee ?? 0);
+$fee_confirmed   = $delivery_fee > 0 || !empty($order->free_cash_delivery);
 $customer_phone  = trim((string)($order->customer_phone ?? ''));
 $alamat_kirim    = trim((string)($order->alamat_kirim ?? ''));
 // Voucher
@@ -149,7 +150,7 @@ $locked_method = strtolower(trim((string)(
 $show_pay_buttons = (
   !in_array($status, ['paid','canceled'], true)
   && $locked_method === ''
-  && ( ($is_delivery && $delivery_fee > 0) || (!$is_delivery) )
+  && ( ($is_delivery && $fee_confirmed) || (!$is_delivery) )
 );
 
 // Label mode
@@ -286,7 +287,7 @@ list($status_label, $status_class) = status_badge($status);
         </div>
       <?php endif; ?>
 
-        <?php if ($is_delivery && $delivery_fee <= 0): ?>
+        <?php if ($is_delivery && !$fee_confirmed): ?>
           <style type="text/css">
             /* ===== Status Delivery Enhanced (responsive) ===== */
             .status-box{ position:relative; overflow:hidden; }
@@ -778,7 +779,7 @@ list($status_label, $status_class) = status_badge($status);
 
   // Hanya relevan untuk delivery + simpan fee awal dari server
   const IS_DELIVERY = <?= $is_delivery ? 'true' : 'false' ?>;
-  let lastFee = <?= (int)($delivery_fee ?? 0) ?>;
+  let lastFee = <?= $fee_confirmed ? 1 : 0 ?>;
 
   var POLL_MS  = 7000;            // cek tiap 7 detik
   var MAX_MS   = 30*60*1000;      // safety stop 30 menit

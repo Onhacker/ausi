@@ -3,6 +3,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Billiard extends MX_Controller {
 
+  private const SLOT_STATUSES = ['draft', 'menunggu_bayar', 'verifikasi', 'terkonfirmasi', 'free'];
+
   public function __construct(){
     parent::__construct();
     date_default_timezone_set('Asia/Makassar');
@@ -802,34 +804,23 @@ private function _calc_rev(array $cards): string {
     // === TRANSACTION START ===
     $this->db->trans_begin();
 
-    // lock slot aktif
-    $active = ['draft','verifikasi','terkonfirmasi','free'];
-    $sql = "SELECT id_pesanan, tanggal, jam_mulai, jam_selesai, nama, status, updated_at, metode_bayar
-            FROM pesanan_billiard
-            WHERE meja_id = ?
-              AND (tanggal IN (?, ?, ?))
-              AND status IN (".str_repeat('?,', count($active)-1)."?)
-            FOR UPDATE";
-    $params = array_merge([$meja_id, $prev_date, $date, $next_date], $active);
-    $rows = $this->db->query($sql, $params)->result();
+    $rows = $this->_lock_slots($meja_id, [$prev_date, $date, $next_date]);
+    if ($rows === null) {
+      $this->db->trans_rollback();
+      return $this->_json(["success"=>false,"title"=>"Gagal","pesan"=>"Tidak dapat memeriksa jadwal meja."]);
+    }
 
     // bersihkan draft non-cash yang expired
     $late_min = $this->_late_min();
     $now      = time();
     $others   = [];
     foreach ($rows as $o) {
-      $st = strtolower((string)$o->status);
-      $mb = strtolower((string)($o->metode_bayar ?? ''));
-      if (in_array($st, ['draft'], true) && $mb !== 'cash') {
-        $upd = is_numeric($o->updated_at) ? (int)$o->updated_at : (@strtotime((string)$o->updated_at) ?: $now);
-        $deadline = $upd + $late_min * 60;
-        if ($deadline <= $now) {
-          $this->db->where('id_pesanan', (int)$o->id_pesanan)->update('pesanan_billiard', [
-            'status'     => 'batal',
-            'updated_at' => date('Y-m-d H:i:s'),
-          ]);
-          continue;
-        }
+      if ($this->_expired_slot_draft($o, $now, $late_min)) {
+        $this->db->where('id_pesanan', (int)$o->id_pesanan)->update('pesanan_billiard', [
+          'status'     => 'batal',
+          'updated_at' => date('Y-m-d H:i:s'),
+        ]);
+        continue;
       }
       $others[] = $o;
     }
@@ -1648,6 +1639,25 @@ private function _ts_from_updated($updated_at): int {
   return $ts ?: time();
 }
 
+// Kunci pemesanan aktif dalam urutan yang sama saat membuat dan mengubah jadwal.
+private function _lock_slots(int $meja, array $dates): ?array {
+  $query = $this->db->query(
+    'SELECT id_pesanan, tanggal, jam_mulai, jam_selesai, nama, status, updated_at,
+            metode_bayar, edit_count, voucher_code, kode_unik
+     FROM pesanan_billiard WHERE meja_id = ? AND tanggal IN ? AND status IN ?
+     ORDER BY id_pesanan FOR UPDATE',
+    [$meja, $dates, self::SLOT_STATUSES]
+  );
+  return $query ? $query->result() : null;
+}
+
+// Aturan yang sama untuk cek slot saat membuat dan mengubah booking.
+private function _expired_slot_draft(object $row, int $now, int $late_min): bool {
+  return strtolower((string)$row->status) === 'draft'
+    && strtolower((string)($row->metode_bayar ?? '')) !== 'cash'
+    && $this->_ts_from_updated($row->updated_at ?? null) + $late_min * 60 <= $now;
+}
+
 /** Deadline = updated_at + late_min minutes */
 private function _deadline_ts($row): int {
   return $this->_ts_from_updated($row->updated_at ?? null) + ($this->_late_min() * 60);
@@ -2182,19 +2192,6 @@ $grand_total = $subtotal + $kode_unik;
     $prev_date = (new DateTime($date))->modify('-1 day')->format('Y-m-d');
     $next_date = (new DateTime($date))->modify('+1 day')->format('Y-m-d');
 
-    $others = $this->db
-      ->select('id_pesanan, tanggal, jam_mulai, jam_selesai, nama')
-      ->from('pesanan_billiard')
-      ->where('meja_id', $recBook->meja_id)
-      ->group_start()
-        ->where('tanggal', $prev_date)
-        ->or_where('tanggal', $date)
-        ->or_where('tanggal', $next_date)
-      ->group_end()
-      ->where('id_pesanan !=', $recBook->id_pesanan)
-      ->get()
-      ->result();
-
     // helper: buat DateTime dari date + time (terima H:i:s atau H:i)
     $mk_dt = function(string $d, string $t) {
       $dt = DateTime::createFromFormat('Y-m-d H:i:s', $d.' '.$t);
@@ -2210,56 +2207,55 @@ $grand_total = $subtotal + $kode_unik;
       return $this->_json(["success"=>false,"title"=>"Invalid Time","pesan"=>"Waktu tidak valid."]);
     }
     if ($aEnd <= $aStart) $aEnd->modify('+1 day'); // overnight for the new interval
-    $collisions = [];
-    foreach ($others as $o){
-      $bStart = $mk_dt($o->tanggal, $o->jam_mulai);
-      $bEnd   = $mk_dt($o->tanggal, $o->jam_selesai);
-      if (!$bStart || !$bEnd) continue; // skip malformed rows (log jika perlu)
-      if ($bEnd <= $bStart) $bEnd->modify('+1 day');
-
-      // compute overlap
-      $overlapStart = ($aStart > $bStart) ? $aStart : $bStart;
-      $overlapEnd   = ($aEnd < $bEnd) ? $aEnd : $bEnd;
-
-      if ($overlapEnd > $overlapStart) {
-        $overlapMinutes = (int) ceil(($overlapEnd->getTimestamp() - $overlapStart->getTimestamp()) / 60);
-        if ($overlapMinutes > $tol) {
-          $firstName = $o->nama ?? ('#'.$o->id_pesanan);
-          $pesan = "Waktu yang dipilih berbenturan dengan booking lain ({$firstName} — ".substr($o->jam_mulai,0,5)."–".substr($o->jam_selesai,0,5).") lebih dari toleransi ({$tol} menit). Silakan pilih jam lain.";
+    $late_min = $this->_late_min();
+    $failed = ["success"=>false,"title"=>"Gagal","pesan"=>"Tidak dapat memperbarui keranjang. Muat ulang jadwal."];
+    if (!$this->db->trans_begin()) return $this->_json($failed);
+    $committed = false;
+    try {
+      $rows = $this->_lock_slots($recBook->meja_id, [$prev_date, $date, $next_date]);
+      if ($rows === null) return $this->_json($failed);
+      $now = time();
+      $current = null;
+      foreach ($rows as $o) {
+        if ((int)$o->id_pesanan === (int)$recBook->id_pesanan) {
+          $current = $o;
+          continue;
+        }
+        if ($this->_expired_slot_draft($o, $now, $late_min)) continue;
+        $bStart = $mk_dt($o->tanggal, $o->jam_mulai);
+        $bEnd = $mk_dt($o->tanggal, $o->jam_selesai);
+        if (!$bStart || !$bEnd) continue;
+        if ($bEnd <= $bStart) $bEnd->modify('+1 day');
+        $overlap = min($aEnd, $bEnd)->getTimestamp() - max($aStart, $bStart)->getTimestamp();
+        if ($overlap > $tol * 60) {
+          $pesan = "Waktu yang dipilih berbenturan dengan booking lain (".substr($o->jam_mulai,0,5)."–".substr($o->jam_selesai,0,5).") lebih dari toleransi ({$tol} menit). Silakan pilih jam lain.";
           return $this->_json(["success"=>false,"title"=>"Slot Bentrok","pesan"=>$pesan]);
-        } else {
-          // small overlap: allowed but you can record detail to show to user
         }
       }
+      // Jangan menimpa perubahan yang masuk ketika menunggu kunci.
+      if (!$current || $current->status !== $recBook->status || !empty($current->voucher_code)
+          || $current->edit_count !== $recBook->edit_count || $current->kode_unik !== $recBook->kode_unik
+          || $current->updated_at !== $recBook->updated_at || $current->tanggal !== $date) {
+        return $this->_json($failed);
+      }
+      $ok = $this->mbi->update_by_token($token, [
+        'jam_mulai' => $jam_mulai, 'jam_selesai' => $jam_selesai, 'durasi_jam' => $durasi,
+        'harga_per_jam' => $effRate, 'subtotal' => $subtotal, 'grand_total' => $grand_total,
+        'edit_count' => (int)$recBook->edit_count + 1,
+      ]);
+      if (!$ok || $this->db->affected_rows() !== 1 || !$this->db->trans_status()
+          || !$this->db->trans_commit()) return $this->_json($failed);
+      $committed = true;
+    } finally {
+      if (!$committed) $this->db->trans_rollback();
     }
-
-    // ---- Jika sampai sini: tidak ada overlap > tolerance => boleh update ----
-    // $subtotal = (int)$recBook->harga_per_jam * $durasi;
-    $ok = $this->mbi->update_by_token($token, [
-  'jam_mulai'     => $jam_mulai,
-  'jam_selesai'   => $jam_selesai,
-  'durasi_jam'    => $durasi,
-  'harga_per_jam' => $effRate,    // simpan tarif efektif untuk tampilan & WA
-  'subtotal'      => $subtotal,
-   'grand_total'   => $grand_total, 
-  'edit_count'    => ((int)$recBook->edit_count) + 1,
-]);
-
-
-    if (!$ok) return $this->_json(["success"=>false,"title"=>"Gagal","pesan"=>"Tidak dapat memperbarui keranjang."]);
 
     // Hitung sisa setelah increment
     $left = max(0, $lock['max_edit'] - (((int)$recBook->edit_count) + 1));
-    $msg_coll = '';
-    if (!empty($collisions)){
-      // optional: beri tahu ada small overlap yg diizinkan
-      $msg_coll = ' (Perhatian: ada geseran kecil dengan booking lain — drift ≤ '.$tol.' menit.)';
-    }
-
     return $this->_json([
       "success"=>true,
       "title"=>"OK",
-      "pesan"=>"Bookingan diperbarui. Sisa kuota perubahan: {$left}x. Batas waktu ubah: {$lock['cutoff']->format('H:i')} ({$lock['limit_minutes']} menit sebelum mulai).".$msg_coll,
+      "pesan"=>"Bookingan diperbarui. Sisa kuota perubahan: {$left}x. Batas waktu ubah: {$lock['cutoff']->format('H:i')} ({$lock['limit_minutes']} menit sebelum mulai).",
       "redirect_url"=>site_url('billiard/cart').'?t='.urlencode($token),
     ]);
   }
@@ -2856,12 +2852,6 @@ private function _voucher_stats_by_hp(string $no_hp_raw): array {
  * - Bisa testing manual (tambahkan ?no_hp=08xxxxxxxxxx untuk proses 1 nomor)
  */
 public function voucher_issue_job() {
-  // $this->_require_cron_key();
-
-   // file_put_contents(FCPATH.'cron_test.txt', date('c')." JOB TRIGGER\n", FILE_APPEND);
- file_put_contents('/home/u665626191/websites/Xv7HnoWox/public_html/cron_test.log', date('Y-m-d H:i:s')."\n", FILE_APPEND);
-
-
   $this->_nocache_headers();
   $this->_ensure_voucher_table();
 

@@ -14,6 +14,15 @@ class MY_Output extends CI_Output
         if ($this->get_content_type() === 'text/html') {
             // Minify semua <script> dan <style> inline
             $output = $this->minify_html($output);
+            // Muat sebelum skrip halaman. Respons JSON, PDF dan fragmen AJAX tetap utuh.
+            if (config_item('csrf_protection') && preg_match('/<(?:form|script)\b/i', $output)
+                && preg_match('/<head(?:\s[^>]*)?>/i', $output, $head, PREG_OFFSET_CAPTURE)) {
+                $src = html_escape(base_url('assets/ausi-forms.js'));
+                $name = html_escape(config_item('csrf_token_name'));
+                $cookie = html_escape(config_item('cookie_prefix').config_item('csrf_cookie_name'));
+                $script = '<script src="'.$src.'" data-name="'.$name.'" data-cookie="'.$cookie.'"></script>';
+                $output = substr_replace($output, $script, $head[0][1] + strlen($head[0][0]), 0);
+            }
         }
 
         parent::_display($output);

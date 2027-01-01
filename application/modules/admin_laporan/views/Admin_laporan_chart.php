@@ -80,6 +80,7 @@
           <h6 class="mb-1">Filter Aktif</h6>
           <div class="mini-label text-dark" id="infoRange">-</div>
           <div class="mini-label text-dark" id="infoTotal">-</div>
+          <div class="small text-muted">Metode pembayaran PS dan kursi pijat belum tercatat. Keduanya hanya dihitung saat Anda memilih “Semua”.</div>
         </div>
 
         <div class="btn-wrap text-right">

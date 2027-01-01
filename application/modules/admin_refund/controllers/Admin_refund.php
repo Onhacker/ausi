@@ -34,6 +34,7 @@ class Admin_refund extends Admin_Controller
     {
         $data = $this->refund->receipt((int)$id);
         if (!$data) show_404();
+        load_class('Log', 'core')->activity($this->session, 'refund.cetak', (int)$id);
         $data['paper'] = $this->input->get('paper') === '80' ? 80 : 58;
         $data['store'] = $this->om->web_me();
         $this->load->view('receipt',$data);
@@ -55,6 +56,7 @@ class Admin_refund extends Admin_Controller
                 if (!hash_equals($token,(string)($input['token'] ?? ''))) show_error('Sesi tidak valid.',403);
                 if (($input['confirm'] ?? '') === 'yes') {
                     $rid = $this->refund->record($id,$input,$this->session->userdata('admin_username'));
+                    load_class('Log', 'core')->activity($this->session, 'refund.tercatat', (int)$rid);
                     $this->session->set_flashdata('refund_ok',$rid);
                     $this->load->driver('cache',['adapter'=>'file']);
                     $this->cache->save('pengeluaran_ver',time(),365*86400);

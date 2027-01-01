@@ -34,9 +34,12 @@ class Admin_Controller extends MX_Controller {
   }
 
 
-        // Matikan notice di produksi (sesuai style Anda)
-        error_reporting(0);
-        
+        $method = $this->router->fetch_method();
+        if (($this->input->method() === 'post' && !str_starts_with($method, 'get_'))
+            || preg_match('/^(cetak|print|export)/i', $method)) {
+            // Catat permintaan, bukan klaim bahwa transaksi sudah berhasil.
+            load_class('Log', 'core')->activity($this->session, 'request.'.get_class($this).'.'.$method);
+        }
     }
 
     public function render($data){
@@ -113,6 +116,8 @@ class Admin_Controller extends MX_Controller {
             'admin_foto'      => $u->foto ?? null,
         ]);
 
+        load_class('Log', 'core')->activity($this->session, 'login.remember');
+
         // Rotasi token remember (best practice)
         $newToken  = bin2hex(random_bytes(32));
         $newHash   = password_hash($newToken, PASSWORD_DEFAULT);
@@ -127,7 +132,7 @@ class Admin_Controller extends MX_Controller {
             'name'     => 'remember',
             'value'    => $selector.':'.$newToken,
             'expire'   => $newExpiry - time(),
-            'secure'   => !empty($_SERVER['HTTPS']),
+            'secure'   => is_https(),
             'httponly' => true,
             'samesite' => 'Lax',
         ]);

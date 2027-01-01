@@ -2,6 +2,7 @@
   let isSaving = false;
 
 let table;
+let transaksiEdit = null;
 let saveUrl = "<?= site_url(strtolower($controller).'/add'); ?>";
 let SETTING = { harga_satuan: 0, durasi_unit: 1, free_main_threshold: 10 };
 
@@ -24,25 +25,28 @@ function buildSesiOptions(selectedMinutes=null){
     const menit = i*unit;
     $sel.append(`<option value="${menit}">${i} sesi (${menit} menit)</option>`);
   }
-  if(selectedMinutes){
-    if($sel.find(`option[value="${selectedMinutes}"]`).length===0){
-      const i = Math.ceil(selectedMinutes/unit);
-      $sel.append(`<option value="${selectedMinutes}">Custom: ${i} sesi (${selectedMinutes} menit)</option>`);
-    }
-    $sel.val(String(selectedMinutes));
-  }else{
-    $sel.val(String(unit));
+  const target = parseInt(selectedMinutes, 10) || unit;
+  const lama = transaksiEdit && target === Number(transaksiEdit.durasi_menit);
+  let $option = $sel.find(`option[value="${target}"]`);
+  if (!$option.length) {
+    $option = $('<option>').val(target).appendTo($sel);
   }
+  if (lama || !$option.text()) {
+    const sesi = lama ? Number(transaksiEdit.sesi) : Math.ceil(target / unit);
+    $option.text(`${sesi} sesi (${target} menit)${lama ? ' • tersimpan' : ''}`);
+  }
+  $sel.val(String(target));
 }
 
 /* ==== Estimator ==== */
 function updateEstimator(){
   const unit = Math.max(1, parseInt(SETTING.durasi_unit,10));
-  const hs   = Math.max(0, parseInt(SETTING.harga_satuan,10));
   const menit = parseInt($('#durasi_menit').val()||'0',10);
   if(menit>0){
-    const sesi = Math.ceil(menit/unit);
-    const total = sesi * hs;
+    const lama = transaksiEdit && menit === Number(transaksiEdit.durasi_menit);
+    const sesi = lama ? Number(transaksiEdit.sesi) : Math.ceil(menit/unit);
+    const hs = Number(lama ? transaksiEdit.harga_satuan : SETTING.harga_satuan);
+    const total = lama ? Number(transaksiEdit.total_harga) : sesi * hs;
     $('#estimator').html(`Total: <b>${sesi}x</b> sesi × ${formatRupiah(hs)} = <b>${formatRupiah(total)}</b>`);
   } else {
     $('#estimator').empty();
@@ -154,6 +158,8 @@ $(document).ready(function(){
 
 /* ==== Form transaksi ==== */
 function add(){
+  transaksiEdit = null;
+  $('#st_baru, #st_batal').prop('disabled', false);
   saveUrl = "<?= site_url(strtolower($controller).'/add'); ?>";
   $('#form_app')[0].reset();
   buildSesiOptions();
@@ -168,6 +174,8 @@ function edit(id){
   $.getJSON("<?= site_url(strtolower($controller).'/get_one/'); ?>"+id, function(res){
     if(res.success){
       const d = res.data;
+      transaksiEdit = d;
+      $('#st_baru, #st_batal').prop('disabled', d.status === 'selesai');
       $('#id_transaksi').val(d.id_transaksi);
       $('#nama').val(d.nama);
       $('#no_hp').val(d.no_hp || '');

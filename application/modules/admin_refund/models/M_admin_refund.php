@@ -27,6 +27,7 @@ class M_admin_refund extends CI_Model
     public function invoice(int $id, bool $lock = false): array
     {
         $order = $this->db->query('SELECT p.*, s.status AS source_status FROM pesanan_paid p LEFT JOIN pesanan s ON s.id=p.src_id WHERE p.id=?'.($lock ? ' FOR UPDATE' : ''), [$id])->row();
+        $freeCashDelivery = $order && pos_has_free_cash_delivery($order);
         if ($order) $order = pos_paid_amounts($order);
         if (!$order || $order->status !== 'paid' || $order->grand_total <= 0) {
             throw new DomainException('Transaksi lunas tidak ditemukan.');
@@ -39,7 +40,7 @@ class M_admin_refund extends CI_Model
             FROM pesanan_item_paid i WHERE i.pesanan_paid_id=? ORDER BY i.id', [$id])->result();
         if (!$items) throw new DomainException('Detail item arsip tidak tersedia. Periksa invoice sebelum refund.');
         $balance = $order->grand_total - array_sum(array_column($history,'amount'));
-        return compact('order','items','history','balance');
+        return compact('order','items','history','balance','freeCashDelivery');
     }
 
     public function quote(array $invoice, array $input): array
@@ -88,16 +89,25 @@ class M_admin_refund extends CI_Model
         return compact('lines','amount','method','reason','full','deduct');
     }
 
-    private function adjustPoints($o, array $q): int
+    private function adjustPoints($o, array $q, bool $freeCashDelivery): int
     {
-        if (!$o->customer_phone || !$o->paid_at) return 0;
-        $v = $this->db->query('SELECT * FROM voucher_cafe WHERE customer_phone=? AND first_paid_at<=?
-            AND expired_at>? FOR UPDATE', [$o->customer_phone,$o->paid_at,$o->paid_at])->row();
+        $rawPhone = trim((string)($o->customer_phone ?? ''));
+        $phone = pos_loyalty_phone($rawPhone);
+        if ($phone === '' || !$o->paid_at) return 0;
+        // Dahulukan nomor saat kredit poin, dengan cadangan nomor asli untuk data lama.
+        $v = $this->db->query('SELECT * FROM voucher_cafe WHERE customer_phone IN (?,?)
+            AND first_paid_at<=? AND expired_at>? ORDER BY (customer_phone=?) DESC LIMIT 1 FOR UPDATE',
+            [$phone,$rawPhone,$o->paid_at,$o->paid_at,$phone])->row();
         if (!$v) return 0;
         $removed = min((int)$v->points,$q['deduct']);
+        $remaining = max(0,$v->total_rupiah-$q['amount']);
+        // Kredit lama bisa menyertakan Rp1 penanda gratis ongkir. Jangan sentuh transaksi lain.
+        if ($freeCashDelivery && $q['full'] && (int)$v->transaksi_count === 1 && $remaining === 1) {
+            $remaining = 0;
+        }
         $this->db->where('id',$v->id)->update('voucher_cafe',[
             'points'=>$v->points-$removed,
-            'total_rupiah'=>max(0,$v->total_rupiah-$q['amount']),
+            'total_rupiah'=>$remaining,
             'transaksi_count'=>max(0,$v->transaksi_count-(int)$q['full']),
             'updated_at'=>date('Y-m-d H:i:s')
         ]);
@@ -126,7 +136,7 @@ class M_admin_refund extends CI_Model
             $db->insert('pos_refund',[
                 'paid_id'=>$id,'expense_id'=>$expense,'version_no'=>$version,
                 'status'=>$q['full']?'refunded':'partial_refunded','amount'=>$q['amount'],
-                'reason'=>$q['reason'],'operator_name'=>$actor,'points_removed'=>$this->adjustPoints($o,$q)
+                'reason'=>$q['reason'],'operator_name'=>$actor,'points_removed'=>$this->adjustPoints($o,$q,$invoice['freeCashDelivery'])
             ]);
             $refund = $db->insert_id();
             foreach ($q['lines'] as $line) {

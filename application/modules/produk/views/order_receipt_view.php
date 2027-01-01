@@ -73,7 +73,10 @@ $waktu      = $order->created_at ?? $order->tanggal ?? date('Y-m-d H:i:s');
   <?php endforeach; ?>
 
   <div class="line"></div>
-  <div class="row bold"><div>Total</div><div><?= number_format((int)($total ?? $grand),0,',','.') ?></div></div>
+  <?php if (($order->voucher_disc ?? 0) > 0): ?>
+    <div class="row"><div>Voucher</div><div>-<?= number_format((int)$order->voucher_disc,0,',','.') ?></div></div>
+  <?php endif; ?>
+  <div class="row bold"><div>Total</div><div><?= number_format((int)($order->grand_total ?? $total ?? $grand),0,',','.') ?></div></div>
 
   <div class="footer">
     <div class="muted">Terima kasih 🙏</div>

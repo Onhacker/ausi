@@ -211,7 +211,9 @@ class On_login extends MX_Controller {
 					  "admin_foto"      => $rows->foto ?? null          // <— tambahan (jika ada)
 					];
 
-	        	$this->session->set_userdata($data_session);
+                $this->session->sess_regenerate(TRUE);
+                $this->session->set_userdata($data_session);
+                load_class('Log', 'core')->activity($this->session, 'login');
 	        	$token    = bin2hex(random_bytes(32));
 	        	$selector = bin2hex(random_bytes(9));
 	        	$hash     = password_hash($token, PASSWORD_DEFAULT);
@@ -229,7 +231,7 @@ class On_login extends MX_Controller {
 					'name'   => 'remember',
 					'value'  => $selector.':'.$token,
 					  'expire' => $expiry - time(),   // detik
-					  'secure' => !empty($_SERVER['HTTPS']),
+					  'secure' => is_https(),
 					  'httponly' => true,
 					  'samesite' => 'Lax',
 					]);
@@ -408,6 +410,7 @@ class On_login extends MX_Controller {
 
 	public function logout()
 {
+    load_class('Log', 'core')->activity($this->session, 'logout');
     // ambil username dulu sebelum session dihancurkan
     $username = $this->session->userdata('admin_username');
 
@@ -448,7 +451,7 @@ class On_login extends MX_Controller {
     // pastikan cookie CI dihapus (kadang perlu di beberapa env)
     $sess_cookie = $this->config->item('sess_cookie_name');
     if ($sess_cookie && isset($_COOKIE[$sess_cookie])) {
-        setcookie($sess_cookie, '', time() - 3600, '/', '', !empty($_SERVER['HTTPS']), true);
+        setcookie($sess_cookie, '', time() - 3600, '/', '', is_https(), true);
     }
 
     // 4) Redirect ke halaman login

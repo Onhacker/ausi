@@ -28,33 +28,27 @@ class M_admin_laporan extends CI_Model
       grand_total - CASE WHEN COALESCE(delivery_fee,0)=1 AND {$pmExpr}='cash' THEN 1 ELSE 0 END
     ),0)";
 
-    // total & count
-    $this->db->select("COUNT(*) AS cnt, {$SUM_NET} AS total", false)
+    $this->db->select("LOWER(paid_method) AS m, COUNT(*) AS cnt, {$SUM_NET} AS t", false)
              ->from('pesanan_paid');
     $this->_where_date('paid_at', $f);
     if (!empty($f['metode']) && $f['metode'] !== 'all') $this->db->where('LOWER(paid_method)', $f['metode']);
     if (!empty($f['mode'])   && $f['mode']   !== 'all') $this->db->where('LOWER(mode)', $f['mode']);
     if (!empty($f['status']) && $f['status'] !== 'all') $this->db->where('LOWER(status)', $f['status']);
-    $row   = $this->db->get()->row();
-    $count = (int)($row->cnt ?? 0);
-    $total = (int)($row->total ?? 0);
-
-    // by method (pakai SUM_NET yang sama)
-    $by_method = [];
-    $this->db->select("LOWER(paid_method) AS m, {$SUM_NET} AS t", false)
-             ->from('pesanan_paid');
-    $this->_where_date('paid_at', $f);
-    if (!empty($f['mode'])   && $f['mode']   !== 'all') $this->db->where('LOWER(mode)', $f['mode']);
-    if (!empty($f['status']) && $f['status'] !== 'all') $this->db->where('LOWER(status)', $f['status']);
-    $this->db->group_by('LOWER(paid_method)');
-    foreach ($this->db->get()->result() as $r){
-        $by_method[$r->m ?: '-'] = (int)$r->t;
-    }
-
-    return ['count'=>$count,'total'=>$total,'by_method'=>$by_method];
+    return $this->payment_summary($this->db->group_by('LOWER(paid_method)')->get()->result());
 }
 
-
+    // Total dan rincian berasal dari kelompok transaksi yang sama, termasuk saat difilter.
+    private function payment_summary(array $groups): array {
+        $count = $total = 0;
+        $by_method = [];
+        foreach ($groups as $row) {
+            $key = $row->m ?: '-';
+            $count += (int)$row->cnt;
+            $total += (int)$row->t;
+            $by_method[$key] = ($by_method[$key] ?? 0) + (int)$row->t;
+        }
+        return compact('count','total','by_method');
+    }
 
 public function fetch_pos(array $f): array {
     // Metode bayar yang aman (null/empty → '')
@@ -102,28 +96,13 @@ public function fetch_pos(array $f): array {
     }
 
     public function sum_billiard(array $f): array {
-        $this->db->select('COUNT(*) AS cnt, COALESCE(SUM(grand_total),0) AS total', false)
+        $this->db->select('LOWER(metode_bayar) AS m, COUNT(*) AS cnt, COALESCE(SUM(grand_total),0) AS t', false)
                  ->from('billiard_paid');
         $this->_where_date('paid_at', $f);
         if (!empty($f['metode']) && $f['metode'] !== 'all'){
             $this->db->where('LOWER(metode_bayar)', $f['metode']);
         }
-        $row = $this->db->get()->row();
-        $count = (int)($row->cnt ?? 0);
-        $total = (int)($row->total ?? 0);
-
-        $by_method = [];
-        $this->db->select('LOWER(metode_bayar) AS m, COALESCE(SUM(grand_total),0) AS t', false)
-                 ->from('billiard_paid');
-        $this->_where_date('paid_at', $f)->group_by('LOWER(metode_bayar)');
-        if (!empty($f['metode']) && $f['metode'] !== 'all'){
-            // tidak usah tambahkan lagi; sudah di group_by semua
-        }
-        foreach($this->db->get()->result() as $r){
-            $by_method[$r->m ?: '-'] = (int)$r->t;
-        }
-
-        return ['count'=>$count,'total'=>$total,'by_method'=>$by_method];
+        return $this->payment_summary($this->db->group_by('LOWER(metode_bayar)')->get()->result());
     }
 
     /* ================= PENGELUARAN ================= */
@@ -309,6 +288,11 @@ public function fetch_pos(array $f): array {
         return $out;
     }
 
+    // PS dan kursi pijat belum menyimpan metode pembayaran.
+    private function include_unclassified_payments(array $f): bool {
+        return empty($f['metode']) || $f['metode'] === 'all';
+    }
+
     /* ================= KURSI PIJAT ================= */
 
 /**
@@ -327,6 +311,7 @@ private function _map_status_kp(?string $s): ?string {
 }
 
 public function fetch_kursi_pijat(array $f): array {
+    if (!$this->include_unclassified_payments($f)) return [];
     $dateExpr = "COALESCE(selesai, mulai)";
 
     $this->db->select("
@@ -355,6 +340,7 @@ public function fetch_kursi_pijat(array $f): array {
 
 
 public function sum_kursi_pijat(array $f): array {
+    if (!$this->include_unclassified_payments($f)) return ['count'=>0,'total'=>0];
     $dateExpr = "COALESCE(selesai, mulai)";
 
     $this->db->select("COUNT(*) AS cnt, COALESCE(SUM(total_harga),0) AS total", false)
@@ -377,6 +363,7 @@ public function sum_kursi_pijat(array $f): array {
 
 /** Aggregasi harian Kursi Pijat (berdasar COALESCE(selesai, mulai)) */
 public function agg_daily_kursi_pijat(array $f): array {
+    if (!$this->include_unclassified_payments($f)) return [];
     $dateExpr = "COALESCE(selesai, mulai)";
 
     $this->db->select("DATE($dateExpr) AS d, COALESCE(SUM(total_harga),0) AS total", false)
@@ -419,6 +406,7 @@ private function _map_status_ps(?string $s): ?string {
 
 /** Ambil daftar transaksi PS untuk laporan cetak */
 public function fetch_ps(array $f): array {
+    if (!$this->include_unclassified_payments($f)) return [];
     // tanggal berdasarkan selesai kalau ada, kalau tidak pakai mulai
     $dateExpr = "COALESCE(selesai, mulai)";
 
@@ -451,6 +439,7 @@ public function fetch_ps(array $f): array {
 
 /** Summary PS: count & total */
 public function sum_ps(array $f): array {
+    if (!$this->include_unclassified_payments($f)) return ['count'=>0,'total'=>0];
     $dateExpr = "COALESCE(selesai, mulai)";
 
     $this->db->select("COUNT(*) AS cnt, COALESCE(SUM(total_harga),0) AS total", false)
@@ -474,6 +463,7 @@ public function sum_ps(array $f): array {
 
 /** Aggregasi harian PS untuk grafik */
 public function agg_daily_ps(array $f): array {
+    if (!$this->include_unclassified_payments($f)) return [];
     $dateExpr = "COALESCE(selesai, mulai)";
 
     $this->db->select("DATE($dateExpr) AS d, COALESCE(SUM(total_harga),0) AS total", false)
