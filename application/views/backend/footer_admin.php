@@ -887,7 +887,8 @@ $jsVer   = is_file($jsFile)  ? filemtime($jsFile)  : time();
 ?>
 <link rel="stylesheet" href="<?= base_url('assets/min/gmai.min.css?v='.$cssVer) ?>">
 <?php if ($canVoice): ?>
-<script src="<?= base_url('assets/ausi-qris.js?v='.filemtime(FCPATH.'assets/ausi-qris.js')) ?>"></script>
+<?php // Pakai rev agar service worker tidak mengembalikan salinan lama tanpa versi. ?>
+<script src="<?= base_url('assets/ausi-qris.js?rev='.filemtime(FCPATH.'assets/ausi-qris.js')) ?>"></script>
 <?php endif; ?>
 <script>
 window.GMAIL_CFG = {

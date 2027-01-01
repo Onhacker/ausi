@@ -19,6 +19,7 @@
   let cursor = null;
   let last = null;
   let speaking = false;
+  const waiting = new Map();
 
   function unavailable(message) {
     status.textContent = message;
@@ -58,7 +59,7 @@
       speaking = false;
       if (e.error !== 'canceled' && e.error !== 'interrupted') {
         status.textContent = 'Suara belum diputar. Coba Tes suara dan periksa suara Indonesia di perangkat.';
-        if (onFailure && enabled) onFailure();
+        if (onFailure && enabled) onFailure(e);
       }
     }
     try {
@@ -77,19 +78,23 @@
 
   function setEnabled(value) {
     enabled = value;
-    if (!value) last = null;
+    if (!value) {
+      last = null;
+      waiting.clear();
+    }
     if (!value && speaking) {
       synth.cancel();
       speaking = false;
     }
     render();
     status.textContent = value
-      ? 'Suara aktif di browser ini. Tetap verifikasi pembayaran di bank.'
+      ? 'Suara QRIS aktif otomatis di browser ini. Tetap verifikasi pembayaran di bank.'
       : 'Suara nonaktif. Verifikasi kasir tetap manual.';
   }
 
   try {
-    setEnabled(w.localStorage.getItem(preference) === '1');
+    // Browser baru langsung aktif. Hanya pilihan Nonaktifkan yang mematikan suara.
+    setEnabled(w.localStorage.getItem(preference) !== '0');
     const saved = JSON.parse(w.sessionStorage.getItem(cursorKey) || 'null');
     if (enabled && saved && Date.now() - saved.at < 90000 && Number.isSafeInteger(saved.id)) cursor = saved.id;
   } catch (_) {
@@ -105,27 +110,61 @@
     if (enabled) speak('Suara notifikasi kris aktif.');
   });
   w.addEventListener('storage', e => {
-    if (e.key === preference) setEnabled(e.newValue === '1');
+    if (e.key === preference || e.key === null) setEnabled(e.newValue !== '0');
   });
   test.addEventListener('click', () => {
     status.textContent = 'Tes suara Rp23.099 · Tidak ada transaksi.';
     speak('Tes suara kris. Contoh, ' + terbilang(23099) + ' rupiah.');
   });
   replay.addEventListener('click', () => {
-    if (last) speak('Pengulangan. ' + last);
+    if (!last) return;
+    waiting.delete(last.key);
+    speak('Pengulangan. ' + last.text);
   });
+
+  // Sebagian browser menahan audio sampai kasir berinteraksi dengan halaman.
+  // Coba sekali saat interaksi biasa, tanpa membacakan notifikasi yang sudah lama.
+  function resumeVoice(e) {
+    if (!enabled || !waiting.size || e.repeat || e.target === toggle ||
+        e.target === replay || e.target === test) return;
+    const now = Date.now();
+    for (const [key, item] of waiting) {
+      waiting.delete(key);
+      if (now - item.at < 60000) {
+        item.show();
+        speak(item.text, item.warn);
+      }
+    }
+  }
+  w.addEventListener('click', resumeVoice, true);
+  w.addEventListener('keydown', resumeVoice, true);
 
   function announce(event, notify) {
     if (!enabled) return;
     const source = event.source === 'pos' ? 'POS' : 'Biliar';
     const amount = 'Rp' + event.amount.toLocaleString('id-ID');
     const title = 'Email QRIS · ' + source + ' · ' + amount;
-    last = 'Notifikasi kris untuk ' + (source === 'POS' ? 'kafe' : 'biliar') +
+    const text = 'Notifikasi kris untuk ' + (source === 'POS' ? 'kafe' : 'biliar') +
       '. ' + terbilang(event.amount) + ' rupiah. Silakan verifikasi.';
+    last = {key: event.key, text};
     replay.disabled = false;
-    status.textContent = title + ' · Periksa di bank sebelum melunasi.';
-    notify(title, 'Periksa pembayaran di bank sebelum menandai lunas.', 'info');
-    speak(last, () => notify(title, 'Suara belum diputar. Buka Cek Trx QRIS untuk mengulang dan verifikasi di bank.', 'warn'));
+    const show = () => {
+      status.textContent = title + ' · Periksa di bank sebelum melunasi.';
+      notify(title, 'Periksa pembayaran di bank sebelum menandai lunas.', 'info');
+    };
+    const warn = () => notify(title, 'Suara belum diputar. Buka Cek Trx QRIS untuk mengulang dan verifikasi di bank.', 'warn');
+    show();
+    speak(text, err => {
+      if (err.error !== 'not-allowed' && err.name !== 'NotAllowedError') return warn();
+      const message = 'Suara belum diputar. Browser menunggu interaksi. Tetap verifikasi di bank.';
+      status.textContent = title + ' · ' + message;
+      notify(title, message, 'warn');
+      const item = {text, at: Date.now(), show, warn};
+      waiting.set(event.key, item);
+      w.setTimeout(() => {
+        if (waiting.get(event.key) === item) waiting.delete(event.key);
+      }, 60000);
+    });
   }
 
   // Kunci lintas tab pada origin ini. Hanya sidik referensi disimpan, bukan isi email.
